@@ -1,0 +1,504 @@
+# Roadmap Detallado: API de Productos MercadoLibre 
+## Clean Architecture + CQRS Implementation
+
+### 📋 Información General
+
+**Proyecto**: Meli.Products.API - Sistema de catálogo de productos inspirado en MercadoLibre  
+**Arquitectura**: Clean Architecture con CQRS y almacenamiento JSON  
+**Estrategia**: Implementación incremental DOMINIO → DATA → API  
+**Framework**: .NET 8 + ASP.NET Core  
+
+---
+
+## 🎯 FASE 1: FUNDACIONES DEL PROYECTO
+**Objetivo**: Establecer la estructura base del proyecto y configuraciones iniciales
+
+### 1.1 Configuración Inicial del Proyecto
+- [x] **TASK-001**: Validar estructura de solución existente
+  - [x] Verificar `Meli.Products.API.sln`
+  - [x] Confirmar proyectos: API, Domain, Data, UnitTests, IntegrationTests
+  - [x] Validar referencias entre proyectos
+- [x] **TASK-002**: Configurar archivos de proyecto (.csproj)
+  - [x] Actualizar `Meli.Products.Domain.csproj` con referencias necesarias
+  - [x] Actualizar `Meli.Products.Data.csproj` con dependencias
+  - [x] Actualizar `Meli.Products.API.csproj` con NuGet packages
+- [x] **TASK-003**: Configurar global.json para versión .NET 8
+- [x] **TASK-004**: Crear .gitignore específico para .NET
+- [x] **TASK-005**: Documentar estructura en README.md
+
+**Criterios de Aceptación**:
+- Solución compila sin errores
+- Todas las referencias de proyectos están correctas
+- Estructura sigue Clean Architecture
+
+---
+
+## 🏛️ FASE 2: DOMINIO (CORE BUSINESS LOGIC)
+**Objetivo**: Implementar la lógica de negocio y entidades principales
+
+### 2.1 Value Objects Fundamentales
+- [ ] **TASK-006**: Implementar `ProductId` Value Object
+  - [ ] Crear clase `ProductId` con validaciones
+  - [ ] Implementar factory methods `NewId()` y `From(string)`
+  - [ ] Agregar comparaciones y conversiones implícitas
+- [ ] **TASK-007**: Implementar `SellerId` Value Object
+  - [ ] Similar a ProductId pero para vendedores
+- [ ] **TASK-008**: Implementar `Money` Value Object
+  - [ ] Propiedades: Amount (decimal), Currency (string)
+  - [ ] Métodos: Add(), ApplyDiscount()
+  - [ ] Validaciones de moneda y monto
+- [ ] **TASK-009**: Implementar `Rating` Value Object
+  - [ ] Propiedades: Average, Total, Distribution
+  - [ ] Validaciones de rango (0-5 estrellas)
+  - [ ] Factory method `Empty`
+
+### 2.2 Entidades de Dominio
+- [ ] **TASK-010**: Crear clase base `AggregateRoot<T>`
+  - [ ] Implementar `Id` genérico
+  - [ ] Sistema de Domain Events
+  - [ ] Métodos `RaiseDomainEvent()` y `ClearDomainEvents()`
+- [ ] **TASK-011**: Implementar entidad `ProductImage`
+  - [ ] Propiedades: Id, Url, Alt, IsPrimary
+  - [ ] Validaciones de URL y texto
+- [ ] **TASK-012**: Implementar entidad `ProductAttribute`
+  - [ ] Propiedades: Id, Name, Value
+  - [ ] Factory method para crear atributos estándar
+- [ ] **TASK-013**: Implementar entidad `ProductQuestion`
+  - [ ] Propiedades: Id, Text, DateCreated, Status, Answer
+  - [ ] Métodos para responder pregunta
+- [ ] **TASK-014**: Implementar entidad `ProductReview`
+  - [ ] Propiedades: Id, Rating, Comment, DateCreated, UserId
+  - [ ] Validaciones de rating y contenido
+- [ ] **TASK-015**: Implementar entidad `Seller`
+  - [ ] Propiedades: Id, Nickname, IsOfficialStore, Rating, Location
+  - [ ] Métodos para actualizar rating
+
+### 2.3 Agregado Principal: Product
+- [ ] **TASK-016**: Implementar entidad `Product` (Aggregate Root)
+  - [ ] Todas las propiedades según especificación ML
+  - [ ] Constructor privado para serialización
+  - [ ] Factory method `Create()` con validaciones
+- [ ] **TASK-017**: Implementar métodos de negocio en Product (Solo Lectura)
+  - [ ] `RecordView()` - para analytics de vistas
+  - [ ] Métodos de acceso a propiedades
+  - [ ] Validaciones de estado del producto
+- [ ] **TASK-018**: Implementar enumeraciones
+  - [ ] `ProductCondition` (New, Used, Refurbished)
+  - [ ] `ProductStatus` (Active, Paused, Closed)
+  - [ ] `ListingType` (FreeMarket, GoldSpecial, etc.)
+
+### 2.4 Domain Events
+- [ ] **TASK-019**: Crear clase base `DomainEvent`
+  - [ ] Propiedades: Id, OccurredOn
+  - [ ] Interface `IDomainEvent`
+- [ ] **TASK-020**: Implementar eventos específicos (Solo Lectura)
+  - [ ] `ProductViewedEvent` - para analytics de vistas
+  - [ ] `ProductDetailsRequestedEvent` - para tracking de requests
+
+### 2.5 Interfaces de Repositorio
+- [ ] **TASK-021**: Definir `IProductRepository` (Solo Lectura)
+  - [ ] Métodos: GetByIdAsync, GetAllAsync
+  - [ ] Métodos específicos: GetBySellerIdAsync, GetRelatedProductsAsync
+  - [ ] GetProductImagesAsync, GetProductQuestionsAsync
+- [ ] **TASK-022**: Definir `ISellerRepository` (Solo Lectura)
+  - [ ] Métodos: GetByIdAsync, GetSellerProductsAsync
+
+**Criterios de Aceptación Fase 2**:
+- Todas las entidades compilan sin errores
+- Value Objects tienen validaciones implementadas
+- Domain Events funcionan correctamente
+- Interfaces de repositorio están bien definidas
+
+---
+
+## 💾 FASE 3: CAPA DE DATOS (DATA LAYER)
+**Objetivo**: Implementar persistencia en archivos JSON con cache y concurrencia
+
+### 3.1 Servicios de Infraestructura
+- [ ] **TASK-023**: Implementar `IFileService` y `FileService`
+  - [ ] Métodos: ReadAllTextAsync, WriteAllTextAsync, ExistsAsync
+  - [ ] Manejo de excepciones de IO
+  - [ ] Soporte para encoding UTF-8
+- [ ] **TASK-024**: Implementar `IJsonSerializationService`
+  - [ ] Configuración de JsonSerializerOptions
+  - [ ] Métodos: Serialize<T>, Deserialize<T>
+  - [ ] Manejo de errores de serialización
+- [ ] **TASK-025**: Implementar `ICacheService` y `MemoryCacheService`
+  - [ ] Métodos: TryGetValue, Set, Remove, InvalidateByPrefix
+  - [ ] Configuración de expiración
+  - [ ] Thread-safety
+
+### 3.2 Modelos de Datos
+- [ ] **TASK-026**: Crear modelos de datos para JSON
+  - [ ] `ProductDataModel` - modelo para serialización
+  - [ ] `ProductImageDataModel`
+  - [ ] `ProductAttributeDataModel`
+  - [ ] `ProductQuestionDataModel` con `ProductAnswerDataModel`
+  - [ ] `SellerDataModel` con `RatingDataModel`
+  - [ ] `PriceDataModel`
+- [ ] **TASK-027**: Crear `ProductsFileModel`
+  - [ ] Propiedades: Products (List), Metadata
+  - [ ] `FileMetadata` con TotalProducts, LastUpdate, Version
+- [ ] **TASK-028**: Implementar mapeo Domain ↔ DataModel
+  - [ ] Métodos estáticos MapToDataModel y MapToDomainModel
+  - [ ] Manejo de colecciones y objetos complejos
+
+### 3.3 Configuración de Almacenamiento
+- [ ] **TASK-029**: Crear `FileStorageOptions`
+  - [ ] Propiedades: BasePath, ProductsFilePath, CacheExpirationMinutes
+  - [ ] Configuración desde appsettings.json
+- [ ] **TASK-030**: Crear datos de prueba JSON
+  - [ ] Archivo `products.json` con datos realistas de MercadoLibre
+  - [ ] Mínimo 3-5 productos diferentes
+  - [ ] Incluir todos los campos especificados
+
+### 3.4 Implementación de Repositorios (Solo Lectura)
+- [ ] **TASK-031**: Implementar `JsonProductRepository`
+  - [ ] Constructor con DI de servicios
+  - [ ] Implementar `GetByIdAsync` con cache
+  - [ ] Thread-safe para lecturas concurrentes
+- [ ] **TASK-032**: Completar métodos de lectura
+  - [ ] `GetAllAsync` con cache
+  - [ ] `GetBySellerIdAsync`
+  - [ ] `GetRelatedProductsAsync`
+  - [ ] `GetProductImagesAsync`
+  - [ ] `GetProductQuestionsAsync`
+- [ ] **TASK-033**: Implementar inicialización de datos
+  - [ ] Método `InitializeDefaultDataAsync`
+  - [ ] Crear archivo JSON si no existe
+  - [ ] Datos de ejemplo de MercadoLibre
+  - [ ] Validación de integridad de datos
+
+### 3.5 Extensiones y Configuración
+- [ ] **TASK-035**: Crear `ServiceCollectionExtensions`
+  - [ ] Método `AddDataServices()`
+  - [ ] Registrar todos los servicios de datos
+  - [ ] Configurar opciones desde configuración
+
+**Criterios de Aceptación Fase 3**:
+- Repositorios leen correctamente archivos JSON
+- Cache funciona y mejora performance de lectura
+- Lecturas concurrentes son thread-safe
+- Datos de ejemplo cargados automáticamente
+
+---
+
+## 🌐 FASE 4: CAPA DE API (PRESENTATION LAYER)
+**Objetivo**: Crear API REST completa con CQRS, validaciones y documentación
+
+### 4.1 Configuración CQRS con MediatR
+- [ ] **TASK-036**: Configurar MediatR
+  - [ ] Agregar NuGet package MediatR
+  - [ ] Registrar servicios en DI
+  - [ ] Configurar pipeline behaviors si necesario
+- [ ] **TASK-037**: Crear estructura de carpetas Features
+  - [ ] `Features/Products/Queries/`
+  - [ ] `Features/Products/Commands/`
+  - [ ] Organización por característica
+
+### 4.2 DTOs y Modelos de API
+- [ ] **TASK-038**: Implementar DTOs principales
+  - [ ] `ProductDetailDto` - respuesta completa del producto
+  - [ ] `ProductSummaryDto` - resumen para listas
+  - [ ] `ProductImageDto`
+  - [ ] `ProductQuestionDto` con `ProductAnswerDto`
+  - [ ] `SellerDto` con rating información
+- [ ] **TASK-039**: Implementar DTOs de paginación
+  - [ ] `PagedResult<T>` genérico
+  - [ ] `PagedRequest` base para queries
+- [ ] **TASK-040**: Configurar AutoMapper
+  - [ ] `ProductMappingProfile`
+  - [ ] Mapeo Domain → DTO
+  - [ ] Mapeo DTO → Commands
+
+### 4.3 Queries (CQRS Read Side)
+- [ ] **TASK-041**: Implementar `GetProductQuery` y Handler
+  - [ ] Query: solo ProductId
+  - [ ] Handler: obtener producto + registrar vista
+  - [ ] Response: ProductDetailDto completo
+- [ ] **TASK-042**: Implementar `GetProductImagesQuery`
+  - [ ] Solo imágenes del producto
+  - [ ] Incluir ordenamiento (primary first)
+- [ ] **TASK-043**: Implementar `GetProductQuestionsQuery`
+  - [ ] Soporte para paginación
+  - [ ] Filtros por estado (respondidas/no respondidas)
+- [ ] **TASK-044**: Implementar `GetProductReviewsQuery`
+  - [ ] Paginación de reseñas
+  - [ ] Ordenamiento por fecha/rating
+- [ ] **TASK-045**: Implementar `GetRelatedProductsQuery`
+  - [ ] Productos relacionados + "también compraron"
+  - [ ] Limitado a N productos
+- [ ] **TASK-046**: Implementar `GetAllProductsQuery`
+  - [ ] Lista paginada de productos
+  - [ ] Filtros básicos por categoría/vendedor
+
+### 4.4 Commands (CQRS Write Side - Solo Analytics)
+- [ ] **TASK-047**: Implementar `RecordProductViewCommand`
+  - [ ] Registrar vista del producto
+  - [ ] Para analytics básico
+  - [ ] No persiste, solo log o eventos
+
+### 4.5 Validaciones con FluentValidation
+- [ ] **TASK-048**: Implementar validadores para Queries
+  - [ ] `GetProductQueryValidator` - validar ProductId format
+  - [ ] `GetProductQuestionsQueryValidator` - validar paginación
+  - [ ] `GetProductReviewsQueryValidator` - validar parámetros
+- [ ] **TASK-049**: Configurar validación automática
+  - [ ] Integrar FluentValidation con MediatR
+  - [ ] Pipeline behavior para validación de queries
+
+### 4.6 Controllers (Solo Lectura)
+- [ ] **TASK-050**: Implementar `ProductsController`
+  - [ ] `GET /api/products/{id}` - detalle completo
+  - [ ] `GET /api/products/{id}/images` - imágenes
+  - [ ] `GET /api/products/{id}/questions` - preguntas paginadas
+  - [ ] `GET /api/products/{id}/reviews` - reseñas paginadas
+  - [ ] `GET /api/products/{id}/related` - productos relacionados
+  - [ ] `GET /api/products` - lista paginada de productos
+- [ ] **TASK-051**: Implementar endpoint de analytics
+  - [ ] `POST /api/products/{id}/view` - registrar vista (solo log)
+- [ ] **TASK-052**: Agregar atributos y documentación
+  - [ ] Comentarios XML para Swagger
+  - [ ] Atributos ProducesResponseType
+  - [ ] ResponseCache donde aplique
+  - [ ] Rate limiting para endpoints de lectura
+
+### 4.7 Manejo de Errores
+- [ ] **TASK-053**: Implementar `GlobalExceptionHandler`
+  - [ ] Manejo de `NotFoundException`
+  - [ ] Manejo de `ValidationException`
+  - [ ] Manejo de errores de archivo/JSON
+  - [ ] Response con ProblemDetails estándar
+- [ ] **TASK-054**: Crear excepciones personalizadas
+  - [ ] `NotFoundException`
+  - [ ] `ValidationException`
+  - [ ] `DataAccessException`
+
+### 4.8 Middleware y Features
+- [ ] **TASK-055**: Implementar `RequestLoggingMiddleware`
+  - [ ] Log de requests/responses
+  - [ ] Tiempo de procesamiento
+  - [ ] Headers importantes
+- [ ] **TASK-056**: Configurar CORS
+  - [ ] Política permisiva para desarrollo
+  - [ ] Configuración por ambiente
+- [ ] **TASK-057**: Implementar Health Checks
+  - [ ] Health check básico `/health`
+  - [ ] Verificar acceso a archivos JSON
+  - [ ] Status del cache
+  - [ ] Validar integridad de datos
+
+---
+
+## 📚 FASE 5: DOCUMENTACIÓN Y CONFIGURACIÓN
+**Objetivo**: Completar documentación, Swagger y configuraciones
+
+### 5.1 Documentación de API
+- [ ] **TASK-058**: Configurar Swagger/OpenAPI
+  - [ ] Configuración completa en Program.cs
+  - [ ] Incluir comentarios XML
+  - [ ] Ejemplos de request/response
+- [ ] **TASK-059**: Crear filtros de Swagger
+  - [ ] `SwaggerExamplesSchemaFilter`
+  - [ ] Ejemplos realistas de MercadoLibre
+- [ ] **TASK-060**: Documentar endpoints principales
+  - [ ] Descripción de cada endpoint de lectura
+  - [ ] Ejemplos de payloads de respuesta
+  - [ ] Códigos de respuesta esperados
+
+### 5.2 Configuración de Aplicación
+- [ ] **TASK-061**: Completar `Program.cs`
+  - [ ] Configuración de servicios completa
+  - [ ] Pipeline de middleware ordenado
+  - [ ] Configuración por ambiente
+- [ ] **TASK-062**: Configurar `appsettings.json`
+  - [ ] FileStorage configuration
+  - [ ] Logging levels
+  - [ ] Cache settings
+  - [ ] Rate limiting settings
+- [ ] **TASK-063**: Configurar `appsettings.Development.json`
+  - [ ] Configuraciones específicas de desarrollo
+  - [ ] Rutas de archivos de desarrollo
+
+### 5.3 Archivos de Datos
+- [ ] **TASK-064**: Crear archivo `products.json` completo
+  - [ ] Mínimo 5 productos diversos
+  - [ ] Datos realistas de MercadoLibre
+  - [ ] Incluir todos los campos especificados
+- [ ] **TASK-065**: Crear archivo `sellers.json`
+  - [ ] Datos de vendedores relacionados
+  - [ ] Ratings y estadísticas realistas
+
+---
+
+## 🧪 FASE 6: TESTING
+**Objetivo**: Implementar testing completo (unitario e integración)
+
+### 6.1 Tests Unitarios de Dominio
+- [ ] **TASK-066**: Tests para Value Objects
+  - [ ] `MoneyTests` - validaciones y operaciones
+  - [ ] `RatingTests` - cálculos y validaciones
+  - [ ] `ProductIdTests` y `SellerIdTests`
+- [ ] **TASK-067**: Tests para entidad Product
+  - [ ] `ProductTests` - creación y propiedades
+  - [ ] `RecordView` y domain events
+  - [ ] Validaciones de estado
+- [ ] **TASK-068**: Tests para Domain Events
+  - [ ] Verificar que eventos se levantan correctamente
+  - [ ] Propiedades de eventos pobladas
+
+### 6.2 Tests Unitarios de Application
+- [ ] **TASK-069**: Tests para Query Handlers
+  - [ ] `GetProductQueryHandlerTests`
+  - [ ] `GetProductImagesQueryHandlerTests`
+  - [ ] `GetProductQuestionsQueryHandlerTests`
+  - [ ] Mocking de repositorios
+- [ ] **TASK-070**: Tests para Command Handlers
+  - [ ] `RecordProductViewCommandHandlerTests`
+  - [ ] Validaciones de analytics
+
+### 6.3 Tests de Repositorio
+- [ ] **TASK-071**: Tests para `JsonProductRepository`
+  - [ ] Setup con archivos temporales
+  - [ ] Tests de operaciones de lectura
+  - [ ] Tests de cache functionality
+  - [ ] Tests de lecturas concurrentes
+- [ ] **TASK-072**: Tests de servicios de infraestructura
+  - [ ] `FileServiceTests`
+  - [ ] `JsonSerializationServiceTests`
+
+### 6.4 Tests de Integración
+- [ ] **TASK-073**: Setup de Integration Tests
+  - [ ] `WebApplicationFactory` customizado
+  - [ ] Configuración de archivos temporales
+  - [ ] Cleanup automático
+- [ ] **TASK-074**: Tests de Controllers
+  - [ ] `ProductsControllerTests`
+  - [ ] Tests de todos los endpoints de lectura
+  - [ ] Validación de response format
+- [ ] **TASK-075**: Tests de casos edge
+  - [ ] Productos no encontrados
+  - [ ] Validaciones fallidas
+  - [ ] Errores de archivos JSON
+
+---
+
+## 🚀 FASE 7: FINALIZACIÓN Y DEPLOYMENT
+**Objetivo**: Preparar proyecto para entrega y documentación final
+
+### 7.1 Documentación Final
+- [ ] **TASK-076**: Actualizar `README.md`
+  - [ ] Descripción del proyecto (solo lectura)
+  - [ ] Instrucciones de instalación
+  - [ ] Ejemplos de uso de API
+  - [ ] Arquitectura y decisiones técnicas
+- [ ] **TASK-077**: Crear `run.md` detallado
+  - [ ] Comandos para ejecutar el proyecto
+  - [ ] Pre-requisitos .NET 8
+  - [ ] Troubleshooting común
+- [ ] **TASK-078**: Documentar `prompts.md`
+  - [ ] Prompts utilizados con AI
+  - [ ] Proceso de desarrollo
+  - [ ] Iteraciones y mejoras
+
+### 7.2 Performance y Optimización
+- [ ] **TASK-079**: Optimizar cache strategies
+  - [ ] Revisar TTL de cache
+  - [ ] Cache de lectura agresivo
+  - [ ] Memory usage monitoring
+- [ ] **TASK-080**: Optimizar serialización JSON
+  - [ ] Configurar JsonSerializerOptions
+  - [ ] Ignorar propiedades innecesarias
+  - [ ] Optimizar memory allocation
+
+### 7.3 Configuración Final
+- [ ] **TASK-081**: Crear archivo `docker-compose.yml` (opcional)
+  - [ ] Containerización de la aplicación
+  - [ ] Volume para archivos JSON
+- [ ] **TASK-082**: Scripts de deployment
+  - [ ] Script de build y publish
+  - [ ] Inicialización de datos
+
+### 7.4 Validation Final
+- [ ] **TASK-083**: Testing completo end-to-end
+  - [ ] Ejecutar toda la suite de tests
+  - [ ] Verificar cobertura de código
+  - [ ] Tests de performance de lectura
+- [ ] **TASK-084**: Revisión de código final
+  - [ ] Code cleanup y refactoring
+  - [ ] Eliminar código no utilizado
+  - [ ] Verificar coding standards
+
+---
+
+## 📊 Métricas de Progreso
+
+### Por Fase:
+- **Fase 1**: 5 tasks - Fundaciones
+- **Fase 2**: 17 tasks - Dominio (enfoque lectura)
+- **Fase 3**: 11 tasks - Data Layer (solo lectura)
+- **Fase 4**: 16 tasks - API Layer (solo lectura)
+- **Fase 5**: 8 tasks - Documentación
+- **Fase 6**: 10 tasks - Testing
+- **Fase 7**: 9 tasks - Finalización
+
+**Total: 76 tasks**
+
+### Checklist de Milestones:
+- [x] **MILESTONE 1**: Proyecto compila sin errores ✅ COMPLETADO
+- [ ] **MILESTONE 2**: Dominio completo con tests unitarios
+- [ ] **MILESTONE 3**: Repositorios funcionan con archivos JSON
+- [ ] **MILESTONE 4**: API endpoints responden correctamente
+- [ ] **MILESTONE 5**: Tests de integración pasan
+- [ ] **MILESTONE 6**: Documentación completa
+- [ ] **MILESTONE 7**: Proyecto listo para entrega
+
+---
+
+## 🔄 Proceso de Trabajo con AI
+
+### Para cada task:
+1. **Análisis**: Revisar especificaciones y dependencias
+2. **Implementación**: Usar AI para generar código base
+3. **Validación**: Compilar y ejecutar tests
+4. **Refinamiento**: Ajustar según resultados
+5. **Documentación**: Actualizar comentarios y docs
+6. **Checkpoint**: Marcar como completado
+
+### Orden de Prioridad:
+1. **CRÍTICO**: Tasks que bloquean otras tareas
+2. **ALTO**: Core functionality del dominio
+3. **MEDIO**: Features de API y validaciones  
+4. **BAJO**: Optimizaciones y documentación adicional
+
+---
+
+## ✅ Estado del Roadmap
+**Creado**: [FECHA_ACTUAL]  
+**Versión**: 1.1  
+**Estado**: FASE 1 COMPLETADA ✅  
+
+**Próximo Step**: ⏳ **ESPERANDO APROBACIÓN PARA FASE 2** - Dominio (Core Business Logic)
+
+### 📋 Resumen de Progreso:
+- ✅ **FASE 1 COMPLETADA**: Fundaciones del Proyecto (5/5 tasks)
+  - Estructura validada y compilando correctamente
+  - Referencias entre proyectos configuradas (Clean Architecture)
+  - Global.json y .gitignore actualizados
+  - README.md documentado con estructura completa
+- ⏳ **FASE 2 PENDIENTE**: Dominio - esperando aprobación del usuario
+
+---
+
+## 🔍 Enfoque del POC
+
+**IMPORTANTE**: Este POC se enfoca **EXCLUSIVAMENTE** en funcionalidad de **LECTURA** de productos:
+
+- ✅ **GET** endpoints para obtener información de productos
+- ✅ Analytics básico de vistas (solo logging)
+- ✅ Cache agresivo para optimizar lecturas
+- ❌ **NO** endpoints de escritura (POST, PUT, DELETE)
+- ❌ **NO** creación/edición de productos
+- ❌ **NO** persistencia de cambios en JSON
+
+**Objetivo**: Demostrar Clean Architecture + CQRS para un **sistema de consulta** de catálogo de productos estilo MercadoLibre con .NET 8.

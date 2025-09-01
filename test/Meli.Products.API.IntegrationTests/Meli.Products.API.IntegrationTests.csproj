@@ -20,4 +20,10 @@
         <Using Include="Xunit"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Meli.Products.API\Meli.Products.API.csproj" />
+        <ProjectReference Include="..\..\src\Meli.Products.Domain\Meli.Products.Domain.csproj" />
+        <ProjectReference Include="..\..\src\Meli.Products.Data\Meli.Products.Data.csproj" />
+    </ItemGroup>
+
 </Project>

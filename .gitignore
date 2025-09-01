@@ -203,3 +203,26 @@ paket-files/
 # Python Tools for Visual Studio (PTVS)
 __pycache__/
 *.pyc
+
+# Project specific files
+*.user
+*.suo
+*.cache
+*.docstates
+*.userprefs
+
+# Application specific
+appsettings.local.json
+data/products.local.json
+
+# IDE
+.vscode/
+.idea/
+
+# Mac
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
