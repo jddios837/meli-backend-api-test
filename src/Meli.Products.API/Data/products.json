@@ -1,113 +1,235 @@
 {
   "metadata": {
     "totalProducts": 5,
-    "lastUpdate": "2024-01-15T10:00:00Z",
-    "version": "1.0"
+    "totalSellers": 3,
+    "lastUpdated": "2024-01-15T10:00:00Z",
+    "schemaVersion": "1.0.0",
+    "appVersion": "1.0.0",
+    "fileSizeBytes": 52000,
+    "categories": [
+      {
+        "id": "MLA1055",
+        "name": "Celulares y Smartphones",
+        "productCount": 2,
+        "isActive": true
+      },
+      {
+        "id": "MLA1652",
+        "name": "Computación",
+        "productCount": 1,
+        "isActive": true
+      },
+      {
+        "id": "MLA1144",
+        "name": "Consolas y Videojuegos",
+        "productCount": 1,
+        "isActive": true
+      },
+      {
+        "id": "MLA1276",
+        "name": "Audio",
+        "productCount": 1,
+        "isActive": true
+      }
+    ],
+    "statistics": {
+      "activeProducts": 5,
+      "pausedProducts": 0,
+      "closedProducts": 0,
+      "activeSellers": 3,
+      "officialStores": 2,
+      "averageProductRating": 4.7,
+      "averageSellerRating": 4.6,
+      "totalReviews": 7,
+      "totalQuestions": 6,
+      "totalImages": 11,
+      "conditionDistribution": {
+        "New": 5,
+        "Used": 0,
+        "Refurbished": 0
+      },
+      "listingTypeDistribution": {
+        "FreeMarket": 2,
+        "Gold": 0,
+        "GoldPro": 0,
+        "GoldSpecial": 2,
+        "OfficialStore": 1
+      },
+      "priceRanges": [
+        {
+          "minPrice": 0,
+          "maxPrice": 500000,
+          "productCount": 2,
+          "percentage": 40.0
+        },
+        {
+          "minPrice": 500001,
+          "maxPrice": 1500000,
+          "productCount": 2,
+          "percentage": 40.0
+        },
+        {
+          "minPrice": 1500001,
+          "maxPrice": 3000000,
+          "productCount": 1,
+          "percentage": 20.0
+        }
+      ]
+    }
   },
   "products": [
     {
       "id": "MLB123456789",
       "title": "iPhone 15 Pro Max 256GB Titanio Natural",
+      "description": "El iPhone 15 Pro Max redefine la innovación con su revolucionario chip A17 Pro, sistema de cámaras profesional y diseño en titanio. Disfruta de una pantalla Super Retina XDR de 6.7 pulgadas, cámara principal de 48MP con teleobjetivo 5x y la potencia del USB-C. Incluye Dynamic Island, Face ID avanzado y iOS 17 con todas las funciones más recientes. Perfecto para fotografía profesional, gaming y productividad extrema.",
       "price": {
         "amount": 1299999.99,
         "currency": "ARS"
       },
-      "condition": "new",
-      "status": "active",
-      "listingType": "gold_special",
-      "categoryId": "MLA1055",
-      "thumbnail": "http://http2.mlstatic.com/D_123456789-O.jpg",
-      "permalink": "https://articulo.mercadolibre.com.ar/MLB-123456789-iphone-15-pro-max-256gb-titanio-natural-_JM",
-      "seller": {
-        "id": "123456789",
-        "nickname": "APPLE_OFFICIAL",
-        "isOfficialStore": true,
-        "rating": {
-          "average": 4.8,
-          "total": 15420
-        },
-        "location": {
-          "city": "Buenos Aires",
-          "state": "Capital Federal",
-          "country": "Argentina"
-        }
-      },
+      "originalPrice": null,
+      "condition": "New",
+      "status": "Active",
+      "listingType": "GoldSpecial",
       "availableQuantity": 25,
       "soldQuantity": 1250,
-      "freeShipping": true,
-      "acceptsMercadopago": true,
-      "tags": [
-        "good_quality_picture",
-        "immediate_payment",
-        "cart_eligible"
-      ],
+      "sellerId": "123456789",
+      "brand": "Apple",
+      "model": "iPhone 15 Pro Max",
+      "categoryId": "MLA1055",
+      "categoryName": "Celulares y Smartphones",
+      "createdAt": "2024-01-01T10:00:00Z",
+      "lastModified": "2024-01-15T10:00:00Z",
+      "endDate": null,
+      "viewCount": 15420,
+      "rating": {
+        "average": 4.8,
+        "total": 2,
+        "distribution": {
+          "5": 1,
+          "4": 1,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        }
+      },
+      "warrantyInfo": "12 meses de garantía oficial Apple",
+      "hasFreeShipping": true,
+      "shippingInfo": {
+        "freeShipping": true,
+        "mode": "me2",
+        "methods": [
+          {
+            "id": "standard",
+            "name": "Envío estándar",
+            "cost": {
+              "amount": 0,
+              "currency": "ARS"
+            },
+            "estimatedDeliveryDays": 3
+          }
+        ],
+        "localPickup": {
+          "country": "Argentina",
+          "state": "Capital Federal",
+          "city": "Buenos Aires"
+        }
+      },
       "images": [
         {
           "id": "img_001",
           "url": "http://http2.mlstatic.com/D_123456789-O.jpg",
           "alt": "iPhone 15 Pro Max - Vista frontal",
-          "isPrimary": true
+          "isPrimary": true,
+          "order": 0,
+          "createdAt": "2024-01-01T10:00:00Z"
         },
         {
           "id": "img_002",
           "url": "http://http2.mlstatic.com/D_123456789-1.jpg",
           "alt": "iPhone 15 Pro Max - Vista trasera",
-          "isPrimary": false
+          "isPrimary": false,
+          "order": 1,
+          "createdAt": "2024-01-01T10:00:00Z"
         },
         {
           "id": "img_003",
           "url": "http://http2.mlstatic.com/D_123456789-2.jpg",
           "alt": "iPhone 15 Pro Max - Vista lateral",
-          "isPrimary": false
+          "isPrimary": false,
+          "order": 2,
+          "createdAt": "2024-01-01T10:00:00Z"
         }
       ],
       "attributes": [
         {
           "id": "attr_001",
           "name": "Marca",
-          "value": "Apple"
+          "value": "Apple",
+          "unit": null,
+          "isHighlight": true,
+          "order": 1
         },
         {
           "id": "attr_002",
           "name": "Modelo",
-          "value": "iPhone 15 Pro Max"
+          "value": "iPhone 15 Pro Max",
+          "unit": null,
+          "isHighlight": true,
+          "order": 2
         },
         {
           "id": "attr_003",
-          "name": "Capacidad de almacenamiento",
-          "value": "256 GB"
+          "name": "Capacidad De Almacenamiento",
+          "value": "256",
+          "unit": "GB",
+          "isHighlight": true,
+          "order": 3
         },
         {
           "id": "attr_004",
           "name": "Color",
-          "value": "Titanio Natural"
+          "value": "Titanio Natural",
+          "unit": null,
+          "isHighlight": true,
+          "order": 4
         },
         {
           "id": "attr_005",
-          "name": "Tamaño de pantalla",
-          "value": "6.7 pulgadas"
+          "name": "Tamaño De Pantalla",
+          "value": "6.7",
+          "unit": "pulgadas",
+          "isHighlight": false,
+          "order": 10
         }
       ],
       "questions": [
         {
           "id": "q_001",
           "text": "¿El producto incluye cargador y auriculares?",
+          "userNickname": "COMPRADOR123",
           "dateCreated": "2024-01-15T10:30:00Z",
-          "status": "answered",
+          "status": "Answered",
           "answer": {
+            "id": "a_001",
             "text": "Sí, incluye cargador USB-C y auriculares Lightning.",
+            "sellerNickname": "APPLE_OFFICIAL",
             "dateCreated": "2024-01-15T14:20:00Z"
-          }
+          },
+          "isHighlighted": true
         },
         {
           "id": "q_002",
           "text": "¿Hacen envíos a todo el país?",
+          "userNickname": "USUARIO456",
           "dateCreated": "2024-01-14T16:45:00Z",
-          "status": "answered",
+          "status": "Answered",
           "answer": {
+            "id": "a_002",
             "text": "Sí, realizamos envíos a todo el país con Mercado Envíos.",
+            "sellerNickname": "APPLE_OFFICIAL",
             "dateCreated": "2024-01-14T18:30:00Z"
-          }
+          },
+          "isHighlighted": false
         }
       ],
       "reviews": [
@@ -115,99 +237,154 @@
           "id": "rev_001",
           "rating": 5,
           "comment": "Excelente producto, llegó en perfecto estado y muy rápido. La calidad es increíble.",
+          "userNickname": "user_12345",
           "dateCreated": "2024-01-10T16:45:00Z",
-          "userId": "user_12345"
+          "isVerifiedPurchase": true,
+          "helpfulVotes": 8,
+          "status": "Published"
         },
         {
           "id": "rev_002",
           "rating": 4,
           "comment": "Muy bueno, solo que el envío tardó un poco más de lo esperado.",
+          "userNickname": "user_67890",
           "dateCreated": "2024-01-08T12:20:00Z",
-          "userId": "user_67890"
+          "isVerifiedPurchase": true,
+          "helpfulVotes": 3,
+          "status": "Published"
         }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "http://http2.mlstatic.com/D_123456789-O.jpg",
+      "discountPercentage": null,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment",
+        "cart_eligible"
       ]
     },
     {
       "id": "MLB987654321",
       "title": "Samsung Galaxy S24 Ultra 512GB Negro Titanio",
+      "description": "El Samsung Galaxy S24 Ultra combina potencia extrema con inteligencia artificial avanzada. Equipado con el procesador Snapdragon 8 Gen 3, cámara de 200MP con zoom óptico 5x, S Pen integrado y pantalla Dynamic AMOLED 2X de 6.8 pulgadas. Incluye funciones de Galaxy AI, batería de 5000mAh con carga rápida y resistencia IP68. Ideal para productividad, creatividad y entretenimiento premium.",
       "price": {
         "amount": 899999.99,
         "currency": "ARS"
       },
-      "condition": "new",
-      "status": "active",
-      "listingType": "free_market",
-      "categoryId": "MLA1055",
-      "thumbnail": "http://http2.mlstatic.com/D_987654321-O.jpg",
-      "permalink": "https://articulo.mercadolibre.com.ar/MLB-987654321-samsung-galaxy-s24-ultra-512gb-negro-titanio-_JM",
-      "seller": {
-        "id": "987654321",
-        "nickname": "SAMSUNG_STORE",
-        "isOfficialStore": true,
-        "rating": {
-          "average": 4.6,
-          "total": 8930
-        },
-        "location": {
-          "city": "Córdoba",
-          "state": "Córdoba",
-          "country": "Argentina"
-        }
-      },
+      "originalPrice": null,
+      "condition": "New",
+      "status": "Active",
+      "listingType": "FreeMarket",
       "availableQuantity": 15,
       "soldQuantity": 890,
-      "freeShipping": true,
-      "acceptsMercadopago": true,
-      "tags": [
-        "good_quality_picture",
-        "immediate_payment"
-      ],
+      "sellerId": "987654321",
+      "brand": "Samsung",
+      "model": "Galaxy S24 Ultra",
+      "categoryId": "MLA1055",
+      "categoryName": "Celulares y Smartphones",
+      "createdAt": "2024-01-02T10:00:00Z",
+      "lastModified": "2024-01-15T09:30:00Z",
+      "endDate": null,
+      "viewCount": 8930,
+      "rating": {
+        "average": 4.6,
+        "total": 1,
+        "distribution": {
+          "5": 1,
+          "4": 0,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        }
+      },
+      "warrantyInfo": "12 meses de garantía oficial Samsung",
+      "hasFreeShipping": true,
+      "shippingInfo": {
+        "freeShipping": true,
+        "mode": "me2",
+        "methods": [
+          {
+            "id": "standard",
+            "name": "Envío estándar",
+            "cost": {
+              "amount": 0,
+              "currency": "ARS"
+            },
+            "estimatedDeliveryDays": 5
+          }
+        ],
+        "localPickup": {
+          "country": "Argentina",
+          "state": "Córdoba",
+          "city": "Córdoba"
+        }
+      },
       "images": [
         {
           "id": "img_004",
           "url": "http://http2.mlstatic.com/D_987654321-O.jpg",
           "alt": "Samsung Galaxy S24 Ultra - Vista frontal",
-          "isPrimary": true
+          "isPrimary": true,
+          "order": 0,
+          "createdAt": "2024-01-02T10:00:00Z"
         },
         {
           "id": "img_005",
           "url": "http://http2.mlstatic.com/D_987654321-1.jpg",
           "alt": "Samsung Galaxy S24 Ultra - Vista trasera",
-          "isPrimary": false
+          "isPrimary": false,
+          "order": 1,
+          "createdAt": "2024-01-02T10:00:00Z"
         }
       ],
       "attributes": [
         {
           "id": "attr_006",
           "name": "Marca",
-          "value": "Samsung"
+          "value": "Samsung",
+          "unit": null,
+          "isHighlight": true,
+          "order": 1
         },
         {
           "id": "attr_007",
           "name": "Modelo",
-          "value": "Galaxy S24 Ultra"
+          "value": "Galaxy S24 Ultra",
+          "unit": null,
+          "isHighlight": true,
+          "order": 2
         },
         {
           "id": "attr_008",
-          "name": "Capacidad de almacenamiento",
-          "value": "512 GB"
+          "name": "Capacidad De Almacenamiento",
+          "value": "512",
+          "unit": "GB",
+          "isHighlight": true,
+          "order": 3
         },
         {
           "id": "attr_009",
           "name": "Color",
-          "value": "Negro Titanio"
+          "value": "Negro Titanio",
+          "unit": null,
+          "isHighlight": true,
+          "order": 4
         }
       ],
       "questions": [
         {
           "id": "q_003",
           "text": "¿Incluye S Pen?",
+          "userNickname": "PREGUNTADOR789",
           "dateCreated": "2024-01-12T09:15:00Z",
-          "status": "answered",
+          "status": "Answered",
           "answer": {
+            "id": "a_003",
             "text": "Sí, incluye el S Pen en la caja.",
+            "sellerNickname": "SAMSUNG_STORE",
             "dateCreated": "2024-01-12T11:30:00Z"
-          }
+          },
+          "isHighlighted": false
         }
       ],
       "reviews": [
@@ -215,98 +392,151 @@
           "id": "rev_003",
           "rating": 5,
           "comment": "Increíble cámara y rendimiento. El S Pen es muy útil.",
+          "userNickname": "user_11111",
           "dateCreated": "2024-01-09T14:20:00Z",
-          "userId": "user_11111"
+          "isVerifiedPurchase": true,
+          "helpfulVotes": 12,
+          "status": "Published"
         }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "http://http2.mlstatic.com/D_987654321-O.jpg",
+      "discountPercentage": null,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment"
       ]
     },
     {
       "id": "MLB456789123",
       "title": "MacBook Pro 14 pulgadas M3 Pro 512GB Gris Espacial",
+      "description": "El MacBook Pro 14 con chip M3 Pro ofrece rendimiento profesional excepcional para creativos y desarrolladores. Cuenta con pantalla Liquid Retina XDR de 14.2 pulgadas, hasta 18 horas de batería, sistema de cámaras avanzado y audio espacial. Incluye puertos Thunderbolt 4, HDMI, lector de tarjetas SD y MagSafe 3. Perfecto para edición de video 4K, desarrollo de software y diseño gráfico profesional.",
       "price": {
         "amount": 2499999.99,
         "currency": "ARS"
       },
-      "condition": "new",
-      "status": "active",
-      "listingType": "gold_special",
-      "categoryId": "MLA1652",
-      "thumbnail": "http://http2.mlstatic.com/D_456789123-O.jpg",
-      "permalink": "https://articulo.mercadolibre.com.ar/MLB-456789123-macbook-pro-14-pulgadas-m3-pro-512gb-gris-espacial-_JM",
-      "seller": {
-        "id": "123456789",
-        "nickname": "APPLE_OFFICIAL",
-        "isOfficialStore": true,
-        "rating": {
-          "average": 4.8,
-          "total": 15420
-        },
-        "location": {
-          "city": "Buenos Aires",
-          "state": "Capital Federal",
-          "country": "Argentina"
-        }
-      },
+      "originalPrice": null,
+      "condition": "New",
+      "status": "Active",
+      "listingType": "GoldSpecial",
       "availableQuantity": 8,
       "soldQuantity": 320,
-      "freeShipping": true,
-      "acceptsMercadopago": true,
-      "tags": [
-        "good_quality_picture",
-        "immediate_payment",
-        "cart_eligible"
-      ],
+      "sellerId": "123456789",
+      "brand": "Apple",
+      "model": "MacBook Pro 14",
+      "categoryId": "MLA1652",
+      "categoryName": "Computación",
+      "createdAt": "2024-01-03T10:00:00Z",
+      "lastModified": "2024-01-15T08:45:00Z",
+      "endDate": null,
+      "viewCount": 5280,
+      "rating": {
+        "average": 4.8,
+        "total": 1,
+        "distribution": {
+          "5": 1,
+          "4": 0,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        }
+      },
+      "warrantyInfo": "12 meses de garantía oficial Apple",
+      "hasFreeShipping": true,
+      "shippingInfo": {
+        "freeShipping": true,
+        "mode": "me2",
+        "methods": [
+          {
+            "id": "express",
+            "name": "Envío express",
+            "cost": {
+              "amount": 0,
+              "currency": "ARS"
+            },
+            "estimatedDeliveryDays": 2
+          }
+        ],
+        "localPickup": {
+          "country": "Argentina",
+          "state": "Capital Federal",
+          "city": "Buenos Aires"
+        }
+      },
       "images": [
         {
           "id": "img_006",
           "url": "http://http2.mlstatic.com/D_456789123-O.jpg",
           "alt": "MacBook Pro 14 - Vista frontal",
-          "isPrimary": true
+          "isPrimary": true,
+          "order": 0,
+          "createdAt": "2024-01-03T10:00:00Z"
         },
         {
           "id": "img_007",
           "url": "http://http2.mlstatic.com/D_456789123-1.jpg",
           "alt": "MacBook Pro 14 - Vista lateral",
-          "isPrimary": false
+          "isPrimary": false,
+          "order": 1,
+          "createdAt": "2024-01-03T10:00:00Z"
         }
       ],
       "attributes": [
         {
           "id": "attr_010",
           "name": "Marca",
-          "value": "Apple"
+          "value": "Apple",
+          "unit": null,
+          "isHighlight": true,
+          "order": 1
         },
         {
           "id": "attr_011",
           "name": "Modelo",
-          "value": "MacBook Pro 14"
+          "value": "MacBook Pro 14",
+          "unit": null,
+          "isHighlight": true,
+          "order": 2
         },
         {
           "id": "attr_012",
           "name": "Procesador",
-          "value": "M3 Pro"
+          "value": "M3 Pro",
+          "unit": null,
+          "isHighlight": true,
+          "order": 3
         },
         {
           "id": "attr_013",
-          "name": "Capacidad de almacenamiento",
-          "value": "512 GB"
+          "name": "Capacidad De Almacenamiento",
+          "value": "512",
+          "unit": "GB",
+          "isHighlight": true,
+          "order": 4
         },
         {
           "id": "attr_014",
           "name": "Color",
-          "value": "Gris Espacial"
+          "value": "Gris Espacial",
+          "unit": null,
+          "isHighlight": true,
+          "order": 5
         }
       ],
       "questions": [
         {
           "id": "q_004",
           "text": "¿Incluye adaptador de corriente?",
+          "userNickname": "CONSULTOR321",
           "dateCreated": "2024-01-11T15:30:00Z",
-          "status": "answered",
+          "status": "Answered",
           "answer": {
+            "id": "a_004",
             "text": "Sí, incluye el adaptador de corriente MagSafe de 67W.",
+            "sellerNickname": "APPLE_OFFICIAL",
             "dateCreated": "2024-01-11T17:45:00Z"
-          }
+          },
+          "isHighlighted": false
         }
       ],
       "reviews": [
@@ -314,92 +544,144 @@
           "id": "rev_004",
           "rating": 5,
           "comment": "Excelente rendimiento y batería. Perfecto para trabajo profesional.",
+          "userNickname": "user_22222",
           "dateCreated": "2024-01-07T10:15:00Z",
-          "userId": "user_22222"
+          "isVerifiedPurchase": true,
+          "helpfulVotes": 15,
+          "status": "Published"
         }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "http://http2.mlstatic.com/D_456789123-O.jpg",
+      "discountPercentage": null,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment",
+        "cart_eligible"
       ]
     },
     {
       "id": "MLB789123456",
       "title": "PlayStation 5 825GB + God of War Ragnarök",
+      "description": "La consola PlayStation 5 redefine el gaming con su arquitectura personalizada, SSD ultra rápido y gráficos ray-tracing en tiempo real. Incluye el exclusivo juego God of War Ragnarök, control DualSense con retroalimentación háptica avanzada y audio 3D inmersivo. Soporta juegos en 4K hasta 120fps, retrocompatibilidad con PS4 y acceso a PlayStation Plus. La experiencia gaming de próxima generación.",
       "price": {
         "amount": 599999.99,
         "currency": "ARS"
       },
-      "condition": "new",
-      "status": "active",
-      "listingType": "free_market",
-      "categoryId": "MLA1144",
-      "thumbnail": "http://http2.mlstatic.com/D_789123456-O.jpg",
-      "permalink": "https://articulo.mercadolibre.com.ar/MLB-789123456-playstation-5-825gb-god-of-war-ragnarok-_JM",
-      "seller": {
-        "id": "555666777",
-        "nickname": "GAMING_WORLD",
-        "isOfficialStore": false,
-        "rating": {
-          "average": 4.4,
-          "total": 2340
-        },
-        "location": {
-          "city": "Rosario",
-          "state": "Santa Fe",
-          "country": "Argentina"
-        }
-      },
+      "originalPrice": null,
+      "condition": "New",
+      "status": "Active",
+      "listingType": "FreeMarket",
       "availableQuantity": 12,
       "soldQuantity": 180,
-      "freeShipping": false,
-      "acceptsMercadopago": true,
-      "tags": [
-        "good_quality_picture",
-        "immediate_payment"
-      ],
+      "sellerId": "555666777",
+      "brand": "Sony",
+      "model": "PlayStation 5",
+      "categoryId": "MLA1144",
+      "categoryName": "Consolas y Videojuegos",
+      "createdAt": "2024-01-04T10:00:00Z",
+      "lastModified": "2024-01-15T07:20:00Z",
+      "endDate": null,
+      "viewCount": 2340,
+      "rating": {
+        "average": 4.4,
+        "total": 1,
+        "distribution": {
+          "5": 1,
+          "4": 0,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        }
+      },
+      "warrantyInfo": "12 meses de garantía oficial Sony",
+      "hasFreeShipping": false,
+      "shippingInfo": {
+        "freeShipping": false,
+        "mode": "custom",
+        "methods": [
+          {
+            "id": "standard",
+            "name": "Envío estándar",
+            "cost": {
+              "amount": 15000,
+              "currency": "ARS"
+            },
+            "estimatedDeliveryDays": 7
+          }
+        ],
+        "localPickup": {
+          "country": "Argentina",
+          "state": "Santa Fe",
+          "city": "Rosario"
+        }
+      },
       "images": [
         {
           "id": "img_008",
           "url": "http://http2.mlstatic.com/D_789123456-O.jpg",
           "alt": "PlayStation 5 - Consola",
-          "isPrimary": true
+          "isPrimary": true,
+          "order": 0,
+          "createdAt": "2024-01-04T10:00:00Z"
         },
         {
           "id": "img_009",
           "url": "http://http2.mlstatic.com/D_789123456-1.jpg",
           "alt": "PlayStation 5 - Control DualSense",
-          "isPrimary": false
+          "isPrimary": false,
+          "order": 1,
+          "createdAt": "2024-01-04T10:00:00Z"
         }
       ],
       "attributes": [
         {
           "id": "attr_015",
           "name": "Marca",
-          "value": "Sony"
+          "value": "Sony",
+          "unit": null,
+          "isHighlight": true,
+          "order": 1
         },
         {
           "id": "attr_016",
           "name": "Modelo",
-          "value": "PlayStation 5"
+          "value": "PlayStation 5",
+          "unit": null,
+          "isHighlight": true,
+          "order": 2
         },
         {
           "id": "attr_017",
-          "name": "Capacidad de almacenamiento",
-          "value": "825 GB"
+          "name": "Capacidad De Almacenamiento",
+          "value": "825",
+          "unit": "GB",
+          "isHighlight": true,
+          "order": 3
         },
         {
           "id": "attr_018",
-          "name": "Juego incluido",
-          "value": "God of War Ragnarök"
+          "name": "Juego Incluido",
+          "value": "God of War Ragnarök",
+          "unit": null,
+          "isHighlight": true,
+          "order": 4
         }
       ],
       "questions": [
         {
           "id": "q_005",
           "text": "¿Incluye control y cables?",
+          "userNickname": "GAMER456",
           "dateCreated": "2024-01-13T11:20:00Z",
-          "status": "answered",
+          "status": "Answered",
           "answer": {
+            "id": "a_005",
             "text": "Sí, incluye control DualSense, cable HDMI y cable de alimentación.",
+            "sellerNickname": "GAMING_WORLD",
             "dateCreated": "2024-01-13T13:15:00Z"
-          }
+          },
+          "isHighlighted": false
         }
       ],
       "reviews": [
@@ -407,93 +689,143 @@
           "id": "rev_005",
           "rating": 5,
           "comment": "Excelente consola, gráficos increíbles y el juego incluido es espectacular.",
+          "userNickname": "user_33333",
           "dateCreated": "2024-01-06T19:30:00Z",
-          "userId": "user_33333"
+          "isVerifiedPurchase": true,
+          "helpfulVotes": 20,
+          "status": "Published"
         }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "http://http2.mlstatic.com/D_789123456-O.jpg",
+      "discountPercentage": null,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment"
       ]
     },
     {
       "id": "MLB321654987",
       "title": "AirPods Pro 2da Generación con Estuche de Carga MagSafe",
+      "description": "Los AirPods Pro de 2da generación ofrecen audio espacial personalizado, cancelación activa de ruido avanzada y modo de transparencia adaptativa. Incluyen chip H2 para mejor eficiencia, controles táctiles mejorados y hasta 6 horas de reproducción. El estuche MagSafe proporciona carga inalámbrica y localización precisa con Find My. Resistentes al sudor y agua IPX4, perfectos para deporte y uso diario.",
       "price": {
         "amount": 299999.99,
         "currency": "ARS"
       },
-      "condition": "new",
-      "status": "active",
-      "listingType": "free_market",
-      "categoryId": "MLA1276",
-      "thumbnail": "http://http2.mlstatic.com/D_321654987-O.jpg",
-      "permalink": "https://articulo.mercadolibre.com.ar/MLB-321654987-airpods-pro-2da-generacion-estuche-carga-magsafe-_JM",
-      "seller": {
-        "id": "123456789",
-        "nickname": "APPLE_OFFICIAL",
-        "isOfficialStore": true,
-        "rating": {
-          "average": 4.8,
-          "total": 15420
-        },
-        "location": {
-          "city": "Buenos Aires",
-          "state": "Capital Federal",
-          "country": "Argentina"
-        }
-      },
+      "originalPrice": null,
+      "condition": "New",
+      "status": "Active",
+      "listingType": "OfficialStore",
       "availableQuantity": 50,
       "soldQuantity": 2100,
-      "freeShipping": true,
-      "acceptsMercadopago": true,
-      "tags": [
-        "good_quality_picture",
-        "immediate_payment",
-        "cart_eligible"
-      ],
+      "sellerId": "123456789",
+      "brand": "Apple",
+      "model": "AirPods Pro 2da Generación",
+      "categoryId": "MLA1276",
+      "categoryName": "Audio",
+      "createdAt": "2024-01-05T10:00:00Z",
+      "lastModified": "2024-01-15T06:15:00Z",
+      "endDate": null,
+      "viewCount": 25630,
+      "rating": {
+        "average": 4.8,
+        "total": 2,
+        "distribution": {
+          "5": 1,
+          "4": 1,
+          "3": 0,
+          "2": 0,
+          "1": 0
+        }
+      },
+      "warrantyInfo": "12 meses de garantía oficial Apple",
+      "hasFreeShipping": true,
+      "shippingInfo": {
+        "freeShipping": true,
+        "mode": "me2",
+        "methods": [
+          {
+            "id": "express",
+            "name": "Envío express",
+            "cost": {
+              "amount": 0,
+              "currency": "ARS"
+            },
+            "estimatedDeliveryDays": 1
+          }
+        ],
+        "localPickup": {
+          "country": "Argentina",
+          "state": "Capital Federal",
+          "city": "Buenos Aires"
+        }
+      },
       "images": [
         {
           "id": "img_010",
           "url": "http://http2.mlstatic.com/D_321654987-O.jpg",
           "alt": "AirPods Pro 2da Gen - Estuche",
-          "isPrimary": true
+          "isPrimary": true,
+          "order": 0,
+          "createdAt": "2024-01-05T10:00:00Z"
         },
         {
           "id": "img_011",
           "url": "http://http2.mlstatic.com/D_321654987-1.jpg",
           "alt": "AirPods Pro 2da Gen - Auriculares",
-          "isPrimary": false
+          "isPrimary": false,
+          "order": 1,
+          "createdAt": "2024-01-05T10:00:00Z"
         }
       ],
       "attributes": [
         {
           "id": "attr_019",
           "name": "Marca",
-          "value": "Apple"
+          "value": "Apple",
+          "unit": null,
+          "isHighlight": true,
+          "order": 1
         },
         {
           "id": "attr_020",
           "name": "Modelo",
-          "value": "AirPods Pro 2da Generación"
+          "value": "AirPods Pro 2da Generación",
+          "unit": null,
+          "isHighlight": true,
+          "order": 2
         },
         {
           "id": "attr_021",
-          "name": "Tipo de conexión",
-          "value": "Bluetooth"
+          "name": "Tipo De Conexión",
+          "value": "Bluetooth",
+          "unit": null,
+          "isHighlight": true,
+          "order": 3
         },
         {
           "id": "attr_022",
-          "name": "Cancelación de ruido",
-          "value": "Sí"
+          "name": "Cancelación De Ruido",
+          "value": "Sí",
+          "unit": null,
+          "isHighlight": true,
+          "order": 4
         }
       ],
       "questions": [
         {
           "id": "q_006",
           "text": "¿Incluye todos los tips de silicona?",
+          "userNickname": "AUDIOFILO789",
           "dateCreated": "2024-01-14T08:45:00Z",
-          "status": "answered",
+          "status": "Answered",
           "answer": {
+            "id": "a_006",
             "text": "Sí, incluye tips de silicona en 3 tamaños (S, M, L).",
+            "sellerNickname": "APPLE_OFFICIAL",
             "dateCreated": "2024-01-14T10:20:00Z"
-          }
+          },
+          "isHighlighted": false
         }
       ],
       "reviews": [
@@ -501,17 +833,387 @@
           "id": "rev_006",
           "rating": 5,
           "comment": "Excelente calidad de sonido y cancelación de ruido. Muy cómodos.",
+          "userNickname": "user_44444",
           "dateCreated": "2024-01-05T16:10:00Z",
-          "userId": "user_44444"
+          "isVerifiedPurchase": true,
+          "helpfulVotes": 25,
+          "status": "Published"
         },
         {
           "id": "rev_007",
           "rating": 4,
           "comment": "Muy buenos, solo que la batería podría durar un poco más.",
+          "userNickname": "user_55555",
           "dateCreated": "2024-01-04T12:30:00Z",
-          "userId": "user_55555"
+          "isVerifiedPurchase": true,
+          "helpfulVotes": 8,
+          "status": "Published"
         }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "http://http2.mlstatic.com/D_321654987-O.jpg",
+      "discountPercentage": null,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment",
+        "cart_eligible"
       ]
+    }
+  ],
+  "sellers": [
+    {
+      "id": "123456789",
+      "nickname": "APPLE_OFFICIAL",
+      "isOfficialStore": true,
+      "rating": {
+        "average": 4.8,
+        "total": 15420,
+        "distribution": {
+          "5": 12336,
+          "4": 2468,
+          "3": 462,
+          "2": 154,
+          "1": 0
+        }
+      },
+      "location": {
+        "country": "Argentina",
+        "state": "Capital Federal",
+        "city": "Buenos Aires",
+        "zipCode": "C1000",
+        "address": "Av. Corrientes 1234",
+        "latitude": -34.6037,
+        "longitude": -58.3816
+      },
+      "level": "OfficialStore",
+      "totalSales": 25680,
+      "registrationDate": "2020-03-15T10:00:00Z",
+      "isActive": true,
+      "logoUrl": "https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadolibre/logo__large_plus.png",
+      "metrics": {
+        "responseRate": 98.5,
+        "responseTimeHours": 2.5,
+        "cancellationRate": 0.8,
+        "delayRate": 1.2,
+        "productsCount": 1250,
+        "activeProductsCount": 1180,
+        "questionsAnsweredCount": 8940,
+        "totalQuestionsCount": 9120,
+        "lastActiveDate": "2024-01-15T10:00:00Z",
+        "satisfactionRatings": {
+          "communication": 4.9,
+          "shipping": 4.8,
+          "productQuality": 4.9
+        },
+        "monthlyTrends": [
+          {
+            "year": 2024,
+            "month": 1,
+            "salesCount": 1250,
+            "revenue": 85000000.00,
+            "averageRating": 4.8,
+            "questionsAnswered": 450,
+            "responseTimeHours": 2.5
+          }
+        ]
+      },
+      "companyName": "Apple Inc.",
+      "website": "https://www.apple.com",
+      "description": "Tienda oficial de Apple en MercadoLibre Argentina. Productos originales con garantía oficial.",
+      "specialties": [
+        "iPhone",
+        "iPad",
+        "MacBook",
+        "Apple Watch",
+        "AirPods",
+        "Accesorios Apple"
+      ],
+      "settings": {
+        "autoAnswerEnabled": true,
+        "autoAnswerMessage": "¡Hola! Gracias por tu consulta. Te responderemos en breve con toda la información que necesitas.",
+        "vacationMode": false,
+        "vacationStart": null,
+        "vacationEnd": null,
+        "vacationMessage": null,
+        "notifications": {
+          "emailEnabled": true,
+          "smsEnabled": true,
+          "pushEnabled": true,
+          "notifyOnNewQuestions": true,
+          "notifyOnNewSales": true,
+          "notifyOnReviews": true
+        },
+        "businessHours": [
+          {
+            "dayOfWeek": 1,
+            "openTime": "09:00",
+            "closeTime": "18:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 2,
+            "openTime": "09:00",
+            "closeTime": "18:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 3,
+            "openTime": "09:00",
+            "closeTime": "18:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 4,
+            "openTime": "09:00",
+            "closeTime": "18:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 5,
+            "openTime": "09:00",
+            "closeTime": "18:00",
+            "isOpen": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "987654321",
+      "nickname": "SAMSUNG_STORE",
+      "isOfficialStore": true,
+      "rating": {
+        "average": 4.6,
+        "total": 8930,
+        "distribution": {
+          "5": 6258,
+          "4": 1786,
+          "3": 625,
+          "2": 179,
+          "1": 82
+        }
+      },
+      "location": {
+        "country": "Argentina",
+        "state": "Córdoba",
+        "city": "Córdoba",
+        "zipCode": "X5000",
+        "address": "Av. Colón 5678",
+        "latitude": -31.4201,
+        "longitude": -64.1888
+      },
+      "level": "OfficialStore",
+      "totalSales": 15420,
+      "registrationDate": "2021-06-20T10:00:00Z",
+      "isActive": true,
+      "logoUrl": "https://http2.mlstatic.com/frontend-assets/ui-navigation/5.18.9/mercadolibre/logo__large_plus.png",
+      "metrics": {
+        "responseRate": 95.2,
+        "responseTimeHours": 4.2,
+        "cancellationRate": 1.5,
+        "delayRate": 2.8,
+        "productsCount": 890,
+        "activeProductsCount": 820,
+        "questionsAnsweredCount": 5240,
+        "totalQuestionsCount": 5500,
+        "lastActiveDate": "2024-01-15T09:30:00Z",
+        "satisfactionRatings": {
+          "communication": 4.5,
+          "shipping": 4.6,
+          "productQuality": 4.7
+        },
+        "monthlyTrends": [
+          {
+            "year": 2024,
+            "month": 1,
+            "salesCount": 890,
+            "revenue": 45000000.00,
+            "averageRating": 4.6,
+            "questionsAnswered": 280,
+            "responseTimeHours": 4.2
+          }
+        ]
+      },
+      "companyName": "Samsung Electronics Argentina",
+      "website": "https://www.samsung.com/ar/",
+      "description": "Tienda oficial de Samsung en MercadoLibre Argentina. Tecnología de vanguardia con garantía oficial.",
+      "specialties": [
+        "Galaxy",
+        "Smartphones",
+        "Tablets",
+        "Smart TV",
+        "Electrodomésticos",
+        "Accesorios Samsung"
+      ],
+      "settings": {
+        "autoAnswerEnabled": true,
+        "autoAnswerMessage": "¡Hola! Somos Samsung Store oficial. Te responderemos tu consulta a la brevedad.",
+        "vacationMode": false,
+        "vacationStart": null,
+        "vacationEnd": null,
+        "vacationMessage": null,
+        "notifications": {
+          "emailEnabled": true,
+          "smsEnabled": false,
+          "pushEnabled": true,
+          "notifyOnNewQuestions": true,
+          "notifyOnNewSales": true,
+          "notifyOnReviews": true
+        },
+        "businessHours": [
+          {
+            "dayOfWeek": 1,
+            "openTime": "08:30",
+            "closeTime": "17:30",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 2,
+            "openTime": "08:30",
+            "closeTime": "17:30",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 3,
+            "openTime": "08:30",
+            "closeTime": "17:30",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 4,
+            "openTime": "08:30",
+            "closeTime": "17:30",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 5,
+            "openTime": "08:30",
+            "closeTime": "17:30",
+            "isOpen": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "555666777",
+      "nickname": "GAMING_WORLD",
+      "isOfficialStore": false,
+      "rating": {
+        "average": 4.4,
+        "total": 2340,
+        "distribution": {
+          "5": 1404,
+          "4": 585,
+          "3": 234,
+          "2": 94,
+          "1": 23
+        }
+      },
+      "location": {
+        "country": "Argentina",
+        "state": "Santa Fe",
+        "city": "Rosario",
+        "zipCode": "S2000",
+        "address": "San Martín 9876",
+        "latitude": -32.9468,
+        "longitude": -60.6393
+      },
+      "level": "Gold",
+      "totalSales": 3280,
+      "registrationDate": "2019-11-10T10:00:00Z",
+      "isActive": true,
+      "logoUrl": null,
+      "metrics": {
+        "responseRate": 89.5,
+        "responseTimeHours": 8.5,
+        "cancellationRate": 3.2,
+        "delayRate": 5.8,
+        "productsCount": 450,
+        "activeProductsCount": 380,
+        "questionsAnsweredCount": 1850,
+        "totalQuestionsCount": 2070,
+        "lastActiveDate": "2024-01-15T07:20:00Z",
+        "satisfactionRatings": {
+          "communication": 4.2,
+          "shipping": 4.3,
+          "productQuality": 4.5
+        },
+        "monthlyTrends": [
+          {
+            "year": 2024,
+            "month": 1,
+            "salesCount": 180,
+            "revenue": 12000000.00,
+            "averageRating": 4.4,
+            "questionsAnswered": 85,
+            "responseTimeHours": 8.5
+          }
+        ]
+      },
+      "companyName": "Gaming World S.R.L.",
+      "website": "https://www.gamingworld.com.ar",
+      "description": "Especialistas en gaming y entretenimiento. Consolas, juegos y accesorios de las mejores marcas.",
+      "specialties": [
+        "PlayStation",
+        "Xbox",
+        "Nintendo",
+        "PC Gaming",
+        "Juegos",
+        "Accesorios Gaming"
+      ],
+      "settings": {
+        "autoAnswerEnabled": false,
+        "autoAnswerMessage": null,
+        "vacationMode": false,
+        "vacationStart": null,
+        "vacationEnd": null,
+        "vacationMessage": null,
+        "notifications": {
+          "emailEnabled": true,
+          "smsEnabled": false,
+          "pushEnabled": false,
+          "notifyOnNewQuestions": true,
+          "notifyOnNewSales": true,
+          "notifyOnReviews": false
+        },
+        "businessHours": [
+          {
+            "dayOfWeek": 1,
+            "openTime": "10:00",
+            "closeTime": "19:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 2,
+            "openTime": "10:00",
+            "closeTime": "19:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 3,
+            "openTime": "10:00",
+            "closeTime": "19:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 4,
+            "openTime": "10:00",
+            "closeTime": "19:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 5,
+            "openTime": "10:00",
+            "closeTime": "19:00",
+            "isOpen": true
+          },
+          {
+            "dayOfWeek": 6,
+            "openTime": "10:00",
+            "closeTime": "15:00",
+            "isOpen": true
+          }
+        ]
+      }
     }
   ]
 }

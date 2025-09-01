@@ -1,0 +1,84 @@
+{
+  "metadata": {
+    "totalSellers": 3,
+    "lastUpdate": "2024-01-15T10:00:00Z",
+    "version": "1.0"
+  },
+  "sellers": [
+    {
+      "id": "123456789",
+      "nickname": "APPLE_OFFICIAL",
+      "isOfficialStore": true,
+      "rating": {
+        "average": 4.8,
+        "total": 15420
+      },
+      "location": {
+        "city": "Buenos Aires",
+        "state": "Capital Federal",
+        "country": "Argentina"
+      },
+      "stats": {
+        "totalSales": 125000,
+        "totalProducts": 45,
+        "memberSince": "2020-03-15T00:00:00Z"
+      },
+      "description": "Tienda oficial de Apple en MercadoLibre. Productos originales con garantía oficial.",
+      "tags": [
+        "official_store",
+        "premium_seller",
+        "fast_shipping"
+      ]
+    },
+    {
+      "id": "987654321",
+      "nickname": "SAMSUNG_STORE",
+      "isOfficialStore": true,
+      "rating": {
+        "average": 4.6,
+        "total": 8930
+      },
+      "location": {
+        "city": "Córdoba",
+        "state": "Córdoba",
+        "country": "Argentina"
+      },
+      "stats": {
+        "totalSales": 78000,
+        "totalProducts": 32,
+        "memberSince": "2021-01-20T00:00:00Z"
+      },
+      "description": "Tienda oficial de Samsung. Tecnología de última generación con garantía oficial.",
+      "tags": [
+        "official_store",
+        "premium_seller",
+        "tech_specialist"
+      ]
+    },
+    {
+      "id": "555666777",
+      "nickname": "GAMING_WORLD",
+      "isOfficialStore": false,
+      "rating": {
+        "average": 4.4,
+        "total": 2340
+      },
+      "location": {
+        "city": "Rosario",
+        "state": "Santa Fe",
+        "country": "Argentina"
+      },
+      "stats": {
+        "totalSales": 15600,
+        "totalProducts": 18,
+        "memberSince": "2022-06-10T00:00:00Z"
+      },
+      "description": "Especialistas en gaming y tecnología. Los mejores precios en consolas y accesorios.",
+      "tags": [
+        "gaming_specialist",
+        "competitive_prices",
+        "fast_shipping"
+      ]
+    }
+  ]
+}

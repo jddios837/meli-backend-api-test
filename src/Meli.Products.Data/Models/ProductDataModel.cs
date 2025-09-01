@@ -22,6 +22,9 @@ public class ProductDataModel
 
     // Información del vendedor
     public string SellerId { get; set; } = string.Empty;
+    
+    // Información completa del vendedor (estructura del JSON)
+    public SellerInfoDataModel? Seller { get; set; }
 
     // Información de marca y modelo
     public string? Brand { get; set; }
@@ -111,4 +114,16 @@ public class SellerLocationDataModel
     public string? Address { get; set; }
     public double? Latitude { get; set; }
     public double? Longitude { get; set; }
+}
+
+/// <summary>
+/// Modelo de datos para información del vendedor (estructura del JSON)
+/// </summary>
+public class SellerInfoDataModel
+{
+    public string Id { get; set; } = string.Empty;
+    public string Nickname { get; set; } = string.Empty;
+    public bool IsOfficialStore { get; set; }
+    public RatingDataModel? Rating { get; set; }
+    public SellerLocationDataModel? Location { get; set; }
 }

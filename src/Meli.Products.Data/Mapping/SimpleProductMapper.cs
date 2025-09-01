@@ -37,6 +37,14 @@ public static class SimpleProductMapper
 
             // Vendedor
             SellerId = product.SellerId.Value,
+            Seller = new SellerInfoDataModel
+            {
+                Id = product.SellerId.Value,
+                Nickname = "UNKNOWN", // Placeholder - en una implementación real se obtendría del repositorio de vendedores
+                IsOfficialStore = false, // Placeholder
+                Rating = null, // Se podría obtener del repositorio de vendedores
+                Location = null // Se podría obtener del repositorio de vendedores
+            },
 
             // Marca y modelo
             Brand = product.Brand,
@@ -138,22 +146,44 @@ public static class SimpleProductMapper
         ArgumentNullException.ThrowIfNull(dataModel);
 
         var productId = ProductId.From(dataModel.Id);
-        var sellerId = SellerId.From(dataModel.SellerId);
+        
+        // Obtener el SellerId desde la estructura anidada o el campo plano
+        var sellerIdValue = !string.IsNullOrEmpty(dataModel.SellerId) 
+            ? dataModel.SellerId 
+            : dataModel.Seller?.Id ?? string.Empty;
+            
+        if (string.IsNullOrEmpty(sellerIdValue))
+            throw new InvalidOperationException($"No se pudo obtener SellerId para el producto {dataModel.Id}");
+            
+        var sellerId = SellerId.From(sellerIdValue);
         var price = Money.Create(dataModel.Price.Amount, dataModel.Price.Currency);
         var condition = ParseProductCondition(dataModel.Condition);
         var listingType = ParseListingType(dataModel.ListingType);
 
         try
         {
+            // Debug logging para CategoryName
+            Console.WriteLine($"DEBUG: Producto {dataModel.Id} - CategoryId: '{dataModel.CategoryId}', CategoryName: '{dataModel.CategoryName}'");
+            
+            // Validar CategoryName antes de crear el producto
+            var categoryName = !string.IsNullOrWhiteSpace(dataModel.CategoryName) 
+                ? dataModel.CategoryName 
+                : "Categoría General"; // Fallback
+            
+            // Generar descripción por defecto si no existe en el JSON
+            var description = !string.IsNullOrWhiteSpace(dataModel.Description) 
+                ? dataModel.Description 
+                : GenerateDefaultDescription(dataModel);
+
             // Crear el producto usando el factory method disponible
             var product = Product.Create(
                 dataModel.Title,
-                dataModel.Description,
+                description,
                 price,
                 condition,
                 sellerId,
                 dataModel.CategoryId,
-                dataModel.CategoryName,
+                categoryName,
                 listingType
             );
 
@@ -241,6 +271,58 @@ public static class SimpleProductMapper
             "refurbished" => ProductCondition.Refurbished,
             _ => Enum.TryParse<ProductCondition>(condition, true, out var result) ? result : ProductCondition.New
         };
+    }
+
+    /// <summary>
+    /// Genera una descripción por defecto cuando no está disponible en el JSON
+    /// </summary>
+    private static string GenerateDefaultDescription(ProductDataModel dataModel)
+    {
+        var description = new List<string>();
+        
+        // Usar el título como base
+        description.Add($"Producto: {dataModel.Title}");
+        
+        // Agregar información de la categoría
+        if (!string.IsNullOrEmpty(dataModel.CategoryName))
+        {
+            description.Add($"Categoría: {dataModel.CategoryName}");
+        }
+        
+        // Agregar información de marca y modelo si están disponibles
+        if (!string.IsNullOrEmpty(dataModel.Brand))
+        {
+            description.Add($"Marca: {dataModel.Brand}");
+        }
+        
+        if (!string.IsNullOrEmpty(dataModel.Model))
+        {
+            description.Add($"Modelo: {dataModel.Model}");
+        }
+        
+        // Agregar información de condición
+        var conditionText = dataModel.Condition.ToLower() switch
+        {
+            "new" => "Nuevo",
+            "used" => "Usado",
+            "refurbished" => "Reacondicionado",
+            _ => dataModel.Condition
+        };
+        description.Add($"Condición: {conditionText}");
+        
+        // Agregar atributos principales si están disponibles
+        var mainAttributes = dataModel.Attributes?
+            .Take(3)
+            .Select(attr => $"{attr.Name}: {attr.Value}")
+            .ToList();
+            
+        if (mainAttributes?.Any() == true)
+        {
+            description.Add("Características principales:");
+            description.AddRange(mainAttributes.Select(attr => $"• {attr}"));
+        }
+        
+        return string.Join("\n", description);
     }
 
     /// <summary>

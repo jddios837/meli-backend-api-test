@@ -65,3 +65,9 @@ Actualiza el documento @3 road-map-by-ai.md cada vez que termines una tarea, tam
 verifica el Checklist de Milestones y el Estado del Roadmap
 
 ¡NO AVANCES A LA SIGUIENTE FASE SIN PREGUNTARME Y QUE PUEDA PROBARLO POR MI PARTE!
+
+
+
+-Necesito que hagas una revision a detalle entre los archivos JSON en data y el proyecto API y tambien @Meli.Products.Domain/ y @Meli.Products.Data/ ya que la data de ejemplo para las pruebas debe cumplir a detalles con las propiedades que se definieron en el Dominio y la Data, tabmien para la parte de la @Infrastructure/ y @Features/ 
+
+Ajusta los archivos JSON con data de prueba para cumplir los requerimientos definidos previamente

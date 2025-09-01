@@ -1,6 +1,11 @@
-@Meli.Products.API_HostAddress = http://localhost:5281
+@Meli.Products.API_HostAddress = https://localhost:7145
 
-GET {{Meli.Products.API_HostAddress}}/weatherforecast/
+GET {{Meli.Products.API_HostAddress}}/api/Products/MLB123456789
+Accept: application/json
+
+###
+
+GET {{Meli.Products.API_HostAddress}}/api/Products
 Accept: application/json
 
 ###
