@@ -338,27 +338,28 @@
 **Objetivo**: Implementar testing completo (unitario e integración)
 
 ### 6.1 Tests Unitarios de Dominio
-- [ ] **TASK-066**: Tests para Value Objects
-  - [ ] `MoneyTests` - validaciones y operaciones
-  - [ ] `RatingTests` - cálculos y validaciones
-  - [ ] `ProductIdTests` y `SellerIdTests`
-- [ ] **TASK-067**: Tests para entidad Product
-  - [ ] `ProductTests` - creación y propiedades
-  - [ ] `RecordView` y domain events
-  - [ ] Validaciones de estado
-- [ ] **TASK-068**: Tests para Domain Events
-  - [ ] Verificar que eventos se levantan correctamente
-  - [ ] Propiedades de eventos pobladas
+- [x] **TASK-066**: Tests para Value Objects
+  - [x] `MoneyTests` - validaciones y operaciones
+  - [x] `RatingTests` - cálculos y validaciones
+  - [x] `ProductIdTests` y `SellerIdTests`
+- [x] **TASK-067**: Tests para entidad Product
+  - [x] `ProductTests` - creación y propiedades
+  - [x] `RecordView` y domain events
+  - [x] Validaciones de estado
+- [x] **TASK-068**: Tests para Domain Events
+  - [x] Verificar que eventos se levantan correctamente
+  - [x] Propiedades de eventos pobladas
 
 ### 6.2 Tests Unitarios de Application
-- [ ] **TASK-069**: Tests para Query Handlers
-  - [ ] `GetProductQueryHandlerTests`
-  - [ ] `GetProductImagesQueryHandlerTests`
-  - [ ] `GetProductQuestionsQueryHandlerTests`
-  - [ ] Mocking de repositorios
-- [ ] **TASK-070**: Tests para Command Handlers
-  - [ ] `RecordProductViewCommandHandlerTests`
-  - [ ] Validaciones de analytics
+- [x] **TASK-069**: Tests para Query Handlers
+  - [x] `GetProductQueryHandlerTests`
+  - [x] `GetProductImagesQueryHandlerTests`
+  - [x] `GetProductQuestionsQueryHandlerTests`
+  - [x] `GetAllProductsQueryHandlerTests`
+  - [x] Mocking de repositorios
+- [x] **TASK-070**: Tests para Command Handlers
+  - [x] `RecordProductViewCommandHandlerTests`
+  - [x] Validaciones de analytics
 
 ### 6.3 Tests de Repositorio
 - [ ] **TASK-071**: Tests para `JsonProductRepository`
@@ -478,10 +479,10 @@
 
 ## ✅ Estado del Roadmap
 **Creado**: [FECHA_ACTUAL]  
-**Versión**: 1.4  
-**Estado**: FASE 5 COMPLETADA ✅  
+**Versión**: 1.5  
+**Estado**: FASE 6 EN PROGRESO 🚧  
 
-**Próximo Step**: ✅ **FASE 5 COMPLETADA** - Documentación completa, Swagger configurado y archivos de datos JSON creados
+**Próximo Step**: 🚧 **FASE 6 EN PROGRESO** - Tests unitarios de dominio completados, continuando con tests de Application
 
 ### 📋 Resumen de Progreso:
 - ✅ **FASE 1 COMPLETADA**: Fundaciones del Proyecto (5/5 tasks)
@@ -530,6 +531,14 @@
   - Archivos de datos JSON creados: products.json (5 productos) y sellers.json (3 vendedores)
   - Documentación de endpoints con ejemplos de request/response
   - Configuración por ambiente implementada
+
+- 🚧 **FASE 6 EN PROGRESO**: Testing (5/10 tasks completadas)
+  - Tests unitarios de dominio completados: MoneyTests, RatingTests, ProductIdTests, SellerIdTests
+  - Tests de entidad Product implementados: creación, propiedades, domain events
+  - Tests de Domain Events: ProductViewedEvent, ProductDetailsRequestedEvent
+  - Tests de Application completados: Query Handlers y Command Handlers con mocking completo
+  - Configuración de proyecto de tests con FluentAssertions, Moq, AutoFixture
+  - Pendiente: tests de repositorio e integración
 
 ---
 
