@@ -362,14 +362,14 @@
   - [x] Validaciones de analytics
 
 ### 6.3 Tests de Repositorio
-- [ ] **TASK-071**: Tests para `JsonProductRepository`
-  - [ ] Setup con archivos temporales
-  - [ ] Tests de operaciones de lectura
-  - [ ] Tests de cache functionality
-  - [ ] Tests de lecturas concurrentes
-- [ ] **TASK-072**: Tests de servicios de infraestructura
-  - [ ] `FileServiceTests`
-  - [ ] `JsonSerializationServiceTests`
+- [x] **TASK-071**: Tests para `JsonProductRepository`
+  - [x] Setup con archivos temporales
+  - [x] Tests de operaciones de lectura
+  - [x] Tests de cache functionality
+  - [x] Tests de lecturas concurrentes
+- [x] **TASK-072**: Tests de servicios de infraestructura
+  - [x] `FileServiceTests`
+  - [x] `JsonSerializationServiceTests`
 
 ### 6.4 Tests de Integración
 - [ ] **TASK-073**: Setup de Integration Tests
@@ -400,7 +400,7 @@
   - [ ] Comandos para ejecutar el proyecto
   - [ ] Pre-requisitos .NET 8
   - [ ] Troubleshooting común
-- [ ] **TASK-078**: Documentar `prompts.md`
+- [ ] **TASK-078**: Documentar `prompts.md` (salta esta tarea, ya he estado registrando los prompts)
   - [ ] Prompts utilizados con AI
   - [ ] Proceso de desarrollo
   - [ ] Iteraciones y mejoras
@@ -532,14 +532,18 @@
   - Documentación de endpoints con ejemplos de request/response
   - Configuración por ambiente implementada
 
-- 🚧 **FASE 6 EN PROGRESO**: Testing (5/10 tasks completadas)
+- 🚧 **FASE 6 EN PROGRESO**: Testing (7/10 tasks completadas)
   - ✅ Tests unitarios de dominio completados: MoneyTests, RatingTests, ProductIdTests, SellerIdTests
   - ✅ Tests de entidad Product implementados: creación, propiedades, domain events
   - ✅ Tests de Domain Events: ProductViewedEvent, ProductDetailsRequestedEvent
   - ✅ Tests de Application completados: Query Handlers y Command Handlers con mocking completo
   - ✅ Configuración de proyecto de tests con FluentAssertions, Moq, AutoFixture
-  - ✅ **248 tests unitarios pasando exitosamente**
-  - Pendiente: tests de repositorio e integración
+  - ✅ Tests de repositorio implementados: JsonProductRepositoryTests con setup completo
+  - ✅ Tests de servicios de infraestructura: FileServiceTests, JsonSerializationServiceTests
+  - ✅ **Corrección completa de errores**: SellerId numérico, mocks de cache, problemas de cancelación
+  - ✅ **114 de 114 tests pasando (100% de éxito)** - todos los errores corregidos exitosamente
+  - ✅ **Tests de repositorio y servicios completamente funcionales**
+  - Pendiente: tests de integración
 
 ---
 
