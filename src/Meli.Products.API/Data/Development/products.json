@@ -1,0 +1,2132 @@
+﻿{
+  "products": [
+    {
+      "id": "MLU123456789",
+      "title": "Samsung Galaxy S24 Ultra 256GB Titanium Black",
+      "description": "El smartphone más avanzado de Samsung con S Pen integrado, cámara de 200MP, pantalla Dynamic AMOLED 2X de 6.8\" y procesador Snapdragon 8 Gen 3. Incluye 12GB de RAM y 256GB de almacenamiento. Resistente al agua IP68.",
+      "price": {
+        "amount": 1299999,
+        "currency": "ARS"
+      },
+      "originalPrice": {
+        "amount": 1499999,
+        "currency": "ARS"
+      },
+      "condition": "New",
+      "status": "Active",
+      "listingType": "GoldSpecial",
+      "availableQuantity": 15,
+      "soldQuantity": 342,
+      "sellerId": "SELL001",
+      "brand": "Samsung",
+      "model": "Galaxy S24 Ultra",
+      "categoryId": "MLU1000",
+      "categoryName": "Celulares y Smartphones",
+      "createdAt": "2024-10-04T21:00:51.7861337+00:00",
+      "lastModified": "2024-10-04T21:00:51.7861337+00:00",
+      "viewCount": 3080,
+      "rating": {
+        "average": 4.3,
+        "total": 53,
+        "distribution": {
+          "5": 70,
+          "4": 16,
+          "3": 6,
+          "2": 2,
+          "1": 0
+        }
+      },
+      "hasFreeShipping": true,
+      "images": [
+        {
+          "id": "9ab790aa-d8fd-449d-8076-f7f32bc9df3a",
+          "url": "https://http2.mlstatic.com/D_NQ_NP_2X_123456-MLA1234567890-012024-F.webp",
+          "isPrimary": true,
+          "width": 1200,
+          "height": 1200,
+          "sortOrder": 1
+        },
+        {
+          "id": "4f757d82-77d8-49f8-ac56-6c41e900b352",
+          "url": "https://http2.mlstatic.com/D_NQ_NP_2X_789012-MLA0987654321-012024-F.webp",
+          "isPrimary": false,
+          "width": 1200,
+          "height": 1200,
+          "sortOrder": 2
+        }
+      ],
+      "attributes": [
+        {
+          "id": "c7f6eacb-34b1-4fd1-8f68-0bcfb6736b11",
+          "name": "Memoria RAM",
+          "value": "12 GB",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "97afe358-6872-42e5-945d-b9af584fc7ce",
+          "name": "Almacenamiento",
+          "value": "256 GB",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 2
+        },
+        {
+          "id": "d33a07c2-82ef-4f8a-b08b-a2676b308af1",
+          "name": "Pantalla",
+          "value": "6.8 pulgadas",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 3
+        },
+        {
+          "id": "b52aeae3-0a2f-41af-917b-4e1e80fcf354",
+          "name": "Cámara principal",
+          "value": "200 MP",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 4
+        },
+        {
+          "id": "2b09650b-f9b4-441b-814f-b6e48159681f",
+          "name": "Batería",
+          "value": "5000 mAh",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 5
+        },
+        {
+          "id": "ce295e90-280e-4a9c-bef6-ca00db3855cf",
+          "name": "Sistema operativo",
+          "value": "Android 14",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 6
+        }
+      ],
+      "questions": [
+        {
+          "id": "f3e98c6b-9720-407d-8fec-a3d84dde00e1",
+          "text": "¿Incluye cargador en la caja?",
+          "dateCreated": "2024-10-28T21:00:51.7861337+00:00",
+          "userId": "USER8460",
+          "userNickname": "USUARIO286",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, incluye cargador rápido de 45W",
+            "dateCreated": "2024-10-30T18:00:51.7861337+00:00",
+            "answeredBy": "SELL001",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        },
+        {
+          "id": "d41943bc-0710-4166-ae64-0d5df0bebee7",
+          "text": "¿Tiene garantía oficial?",
+          "dateCreated": "2024-10-17T21:00:51.7861337+00:00",
+          "userId": "USER9044",
+          "userNickname": "USUARIO932",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, 12 meses de garantía oficial Samsung",
+            "dateCreated": "2024-10-18T04:00:51.7861337+00:00",
+            "answeredBy": "SELL001",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        },
+        {
+          "id": "98b748cd-7144-4018-9ef8-b51f3cd3b27d",
+          "text": "¿Es libre para todas las compañías?",
+          "dateCreated": "2024-10-17T21:00:51.7861337+00:00",
+          "userId": "USER5656",
+          "userNickname": "USUARIO314",
+          "status": "pending",
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        }
+      ],
+      "reviews": [
+        {
+          "id": "8cf28c97-d1ac-40fa-952f-8851e034cf53",
+          "rating": 5,
+          "comment": "Producto original, muy buen estado. Recomendado.",
+          "dateCreated": "2024-10-15T21:00:51.7861337+00:00",
+          "userId": "USER2690",
+          "userNickname": "COMPRADOR948",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 4,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "51e158c5-48cb-4cd0-80a4-399e6c0820e8",
+          "rating": 5,
+          "comment": "Muy buena atención del vendedor, producto como nuevo.",
+          "dateCreated": "2024-10-27T21:00:51.7861337+00:00",
+          "userId": "USER5463",
+          "userNickname": "COMPRADOR467",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "d2dbf224-e4b6-4929-9fd0-27e684f25df2",
+          "rating": 4,
+          "comment": "Todo perfecto, vendedor muy confiable.",
+          "dateCreated": "2024-10-31T21:00:51.7861337+00:00",
+          "userId": "USER1523",
+          "userNickname": "COMPRADOR323",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "9b4caa68-da47-4a85-813e-a9b52db5f738",
+          "rating": 4,
+          "comment": "Excelente producto, muy buena calidad. Lo recomiendo.",
+          "dateCreated": "2024-10-31T21:00:51.7861337+00:00",
+          "userId": "USER7969",
+          "userNickname": "COMPRADOR912",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 6,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "2b9d6c6c-5e11-469d-9eeb-f319f1fb2f01",
+          "rating": 5,
+          "comment": "Llegó en perfectas condiciones, súper rápido el envío.",
+          "dateCreated": "2024-10-27T21:00:51.7861337+00:00",
+          "userId": "USER4511",
+          "userNickname": "COMPRADOR798",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "ad8a01ea-1d13-4b40-867a-72beeb0f52ff",
+          "rating": 3,
+          "comment": "Funciona perfecto, muy conforme con la compra.",
+          "dateCreated": "2024-10-16T21:00:51.7861337+00:00",
+          "userId": "USER6998",
+          "userNickname": "COMPRADOR393",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "3c861d10-c5c2-4c63-b30f-5823be2c7460",
+          "rating": 3,
+          "comment": "Excelente producto, muy buena calidad. Lo recomiendo.",
+          "dateCreated": "2024-11-07T21:00:51.7861337+00:00",
+          "userId": "USER7369",
+          "userNickname": "COMPRADOR789",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 5,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "49624033-db64-45d9-b094-f7b61073b4e9",
+          "rating": 5,
+          "comment": "Tal como se describe en la publicación. Muy conforme con la compra.",
+          "dateCreated": "2024-10-29T21:00:51.7861337+00:00",
+          "userId": "USER2180",
+          "userNickname": "COMPRADOR385",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_123456-MLA1234567890-012024-F.webp",
+      "discountPercentage": 13,
+      "tags": [
+        "samsung",
+        "galaxy",
+        "ultra",
+        "256gb",
+        "titanium",
+        "celulares y smartphones"
+      ]
+    },
+    {
+      "id": "MLU987654321",
+      "title": "Notebook Gamer ASUS ROG Strix G15 RTX 4060 16GB RAM 512GB SSD",
+      "description": "Notebook gamer de alto rendimiento con procesador AMD Ryzen 7, placa de video NVIDIA GeForce RTX 4060, 16GB de RAM DDR4 y SSD de 512GB. Pantalla de 15.6\" Full HD 144Hz. Perfecto para gaming y diseño.",
+      "price": {
+        "amount": 1850000,
+        "currency": "ARS"
+      },
+      "condition": "New",
+      "status": "Active",
+      "listingType": "FreeMarket",
+      "availableQuantity": 8,
+      "soldQuantity": 127,
+      "sellerId": "SELL003",
+      "brand": "ASUS",
+      "model": "ROG Strix G15",
+      "categoryId": "MLU1001",
+      "categoryName": "Computación",
+      "createdAt": "2025-03-02T21:00:51.7910712+00:00",
+      "lastModified": "2025-03-08T21:00:51.7910712+00:00",
+      "viewCount": 3617,
+      "rating": {
+        "average": 5.0,
+        "total": 189,
+        "distribution": {
+          "5": 68,
+          "4": 15,
+          "3": 6,
+          "2": 2,
+          "1": 1
+        }
+      },
+      "hasFreeShipping": false,
+      "images": [
+        {
+          "id": "37c9b614-8a87-44b8-a0f9-457688c704f2",
+          "url": "https://http2.mlstatic.com/D_NQ_NP_2X_654321-MLA6543210987-032024-F.webp",
+          "isPrimary": true,
+          "width": 1200,
+          "height": 1200,
+          "sortOrder": 1
+        }
+      ],
+      "attributes": [
+        {
+          "id": "82d5cadc-f1e1-41af-a259-21a2d5a43ba5",
+          "name": "Procesador",
+          "value": "AMD Ryzen 7 6800H",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "d5a35330-637b-439a-a8dc-bad30e2ca331",
+          "name": "Placa de video",
+          "value": "NVIDIA GeForce RTX 4060",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 2
+        },
+        {
+          "id": "9ccd77b9-211d-4010-adbb-9869be0e029b",
+          "name": "Memoria RAM",
+          "value": "16 GB DDR4",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 3
+        },
+        {
+          "id": "6880b18d-d69c-4f22-874f-e56eeea327f9",
+          "name": "Almacenamiento",
+          "value": "512 GB SSD",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 4
+        },
+        {
+          "id": "6b0482e2-ab7a-4b21-8440-24601b767798",
+          "name": "Pantalla",
+          "value": "15.6\" Full HD 144Hz",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 5
+        },
+        {
+          "id": "9a5644d2-b434-4e00-8125-d66ae6eff326",
+          "name": "Sistema operativo",
+          "value": "Windows 11 Home",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 6
+        }
+      ],
+      "questions": [
+        {
+          "id": "24c00007-399b-45b4-91c7-85cdabc67062",
+          "text": "¿Se puede ampliar la RAM?",
+          "dateCreated": "2025-03-16T21:00:51.7910712+00:00",
+          "userId": "USER7885",
+          "userNickname": "USUARIO260",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, tiene slots disponibles hasta 32GB",
+            "dateCreated": "2025-03-18T11:00:51.7910712+00:00",
+            "answeredBy": "SELL003",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        },
+        {
+          "id": "d280ab8f-ed15-4887-9a95-f0eca87f81b9",
+          "text": "¿Incluye mouse gamer?",
+          "dateCreated": "2025-03-14T21:00:51.7910712+00:00",
+          "userId": "USER1391",
+          "userNickname": "USUARIO626",
+          "status": "answered",
+          "answer": {
+            "text": "No, se vende por separado",
+            "dateCreated": "2025-03-16T09:00:51.7910712+00:00",
+            "answeredBy": "SELL003",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        }
+      ],
+      "reviews": [
+        {
+          "id": "d324b261-ac2b-4c58-8874-761381764575",
+          "rating": 4,
+          "comment": "Muy buena atención del vendedor, producto como nuevo.",
+          "dateCreated": "2025-04-29T21:00:51.7910712+00:00",
+          "userId": "USER5243",
+          "userNickname": "COMPRADOR938",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 2,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "8a414f72-560c-4513-b117-1d514d8fad1b",
+          "rating": 4,
+          "comment": "Producto original, muy buen estado. Recomendado.",
+          "dateCreated": "2025-03-31T21:00:51.7910712+00:00",
+          "userId": "USER2819",
+          "userNickname": "COMPRADOR407",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "45aad6a1-e6b8-46ec-8be9-bd7a4e2382f3",
+          "rating": 4,
+          "comment": "Funciona perfecto, muy conforme con la compra.",
+          "dateCreated": "2025-04-16T21:00:51.7910712+00:00",
+          "userId": "USER5129",
+          "userNickname": "COMPRADOR708",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 6,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "58413059-b4a2-4486-892a-c1d23cf6aeab",
+          "rating": 5,
+          "comment": "Funciona perfecto, muy conforme con la compra.",
+          "dateCreated": "2025-03-26T21:00:51.7910712+00:00",
+          "userId": "USER3375",
+          "userNickname": "COMPRADOR270",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "dd424d7e-49d9-46b9-8355-a7e2a18f3f46",
+          "rating": 4,
+          "comment": "Funciona perfecto, muy conforme con la compra.",
+          "dateCreated": "2025-04-19T21:00:51.7910712+00:00",
+          "userId": "USER4533",
+          "userNickname": "COMPRADOR693",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "04a640e3-fdd1-41c4-8d09-bfe0aedb3509",
+          "rating": 5,
+          "comment": "Excelente producto, muy buena calidad. Lo recomiendo.",
+          "dateCreated": "2025-04-25T21:00:51.7910712+00:00",
+          "userId": "USER3517",
+          "userNickname": "COMPRADOR671",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 7,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "cd8a5034-fa6d-49e3-9628-dd46c7f4725f",
+          "rating": 4,
+          "comment": "Tal como se describe en la publicación. Muy conforme con la compra.",
+          "dateCreated": "2025-03-06T21:00:51.7910712+00:00",
+          "userId": "USER6942",
+          "userNickname": "COMPRADOR874",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 5,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "693fb3c1-19c1-4ba6-a206-44fd62e4a625",
+          "rating": 3,
+          "comment": "Todo perfecto, vendedor muy confiable.",
+          "dateCreated": "2025-03-16T21:00:51.7910712+00:00",
+          "userId": "USER7213",
+          "userNickname": "COMPRADOR146",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 8,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_654321-MLA6543210987-032024-F.webp",
+      "tags": [
+        "asus",
+        "notebook",
+        "gamer",
+        "strix",
+        "4060",
+        "computación"
+      ]
+    },
+    {
+      "id": "MLU456789123",
+      "title": "Smart TV LG 55\" 4K UHD OLED55C3PSA Magic Remote AI ThinQ",
+      "description": "Smart TV OLED de 55 pulgadas con resolución 4K Ultra HD, tecnología webOS 23, Magic Remote con puntero, inteligencia artificial ThinQ AI, Dolby Vision IQ y Dolby Atmos. Compatible con todas las plataformas de streaming.",
+      "price": {
+        "amount": 1650000,
+        "currency": "ARS"
+      },
+      "originalPrice": {
+        "amount": 1850000,
+        "currency": "ARS"
+      },
+      "condition": "New",
+      "status": "Active",
+      "listingType": "GoldSpecial",
+      "availableQuantity": 3,
+      "soldQuantity": 89,
+      "sellerId": "SELL002",
+      "brand": "LG",
+      "model": "OLED55C3PSA",
+      "categoryId": "MLU1002",
+      "categoryName": "Electrónica, Audio y Video",
+      "createdAt": "2024-09-13T21:00:51.791384+00:00",
+      "lastModified": "2024-09-21T21:00:51.791384+00:00",
+      "viewCount": 1714,
+      "rating": {
+        "average": 4.5,
+        "total": 156,
+        "distribution": {
+          "5": 66,
+          "4": 20,
+          "3": 4,
+          "2": 3,
+          "1": 1
+        }
+      },
+      "hasFreeShipping": true,
+      "images": [
+        {
+          "id": "ba9f1567-e8ff-4f96-b7c4-175220fa1427",
+          "url": "https://http2.mlstatic.com/D_NQ_NP_2X_789123-MLA7891234560-042024-F.webp",
+          "isPrimary": true,
+          "width": 1200,
+          "height": 1200,
+          "sortOrder": 1
+        },
+        {
+          "id": "9633c5bf-b3ea-4c03-888f-456626b2a454",
+          "url": "https://http2.mlstatic.com/D_NQ_NP_2X_456789-MLA4567891230-042024-F.webp",
+          "isPrimary": false,
+          "width": 1200,
+          "height": 1200,
+          "sortOrder": 2
+        }
+      ],
+      "attributes": [
+        {
+          "id": "8cd1393b-c0d8-454f-b806-0069615ed365",
+          "name": "Tamaño de pantalla",
+          "value": "55 pulgadas",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "ba18d235-06ad-4b9a-8d78-841c0ac693bf",
+          "name": "Resolución",
+          "value": "4K Ultra HD (3840x2160)",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 2
+        },
+        {
+          "id": "0cc4bb95-336f-4cda-ab85-9a173e9be1f9",
+          "name": "Tecnología",
+          "value": "OLED",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 3
+        },
+        {
+          "id": "ce156685-3a0b-4996-bce2-8a56d0d030f9",
+          "name": "Sistema operativo",
+          "value": "webOS 23",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 4
+        },
+        {
+          "id": "d9cc1f67-cf0d-4a1a-b695-1186b9a58bef",
+          "name": "HDR",
+          "value": "Dolby Vision IQ",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 5
+        },
+        {
+          "id": "b6d322e0-30f5-48d7-b336-452b75406762",
+          "name": "Audio",
+          "value": "Dolby Atmos",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 6
+        }
+      ],
+      "questions": [
+        {
+          "id": "20a34588-8f11-45c7-a773-26735b8d378d",
+          "text": "¿Viene con soporte de pared?",
+          "dateCreated": "2024-09-23T21:00:51.791384+00:00",
+          "userId": "USER2200",
+          "userNickname": "USUARIO196",
+          "status": "answered",
+          "answer": {
+            "text": "No, se vende por separado",
+            "dateCreated": "2024-09-24T14:00:51.791384+00:00",
+            "answeredBy": "SELL002",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        },
+        {
+          "id": "07a2cf73-e805-4378-a417-f809c14a0441",
+          "text": "¿Tiene Netflix y YouTube?",
+          "dateCreated": "2024-10-12T21:00:51.791384+00:00",
+          "userId": "USER4138",
+          "userNickname": "USUARIO516",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, incluye todas las apps de streaming principales",
+            "dateCreated": "2024-10-13T09:00:51.791384+00:00",
+            "answeredBy": "SELL002",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        },
+        {
+          "id": "94a58762-9251-44c1-a221-a9df10b82aac",
+          "text": "¿Cuánto consume de energía?",
+          "dateCreated": "2024-09-27T21:00:51.791384+00:00",
+          "userId": "USER6783",
+          "userNickname": "USUARIO816",
+          "status": "pending",
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        }
+      ],
+      "reviews": [
+        {
+          "id": "540980de-c328-4d85-ae78-531cf96705f0",
+          "rating": 4,
+          "comment": "Funciona perfecto, muy conforme con la compra.",
+          "dateCreated": "2024-10-08T21:00:51.791384+00:00",
+          "userId": "USER8350",
+          "userNickname": "COMPRADOR613",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 2,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "e8b67aab-27d6-4f49-84df-aae62193c5a8",
+          "rating": 4,
+          "comment": "Cumple con las expectativas, entrega rápida.",
+          "dateCreated": "2024-09-15T21:00:51.791384+00:00",
+          "userId": "USER2751",
+          "userNickname": "COMPRADOR449",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "57250162-d5d6-4f88-bbf9-517731e100eb",
+          "rating": 4,
+          "comment": "Tal como se describe en la publicación. Muy conforme con la compra.",
+          "dateCreated": "2024-10-16T21:00:51.791384+00:00",
+          "userId": "USER5742",
+          "userNickname": "COMPRADOR412",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 9,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "bc0a4778-08dd-4193-89f1-83ddea64a8fa",
+          "rating": 3,
+          "comment": "Excelente producto, muy buena calidad. Lo recomiendo.",
+          "dateCreated": "2024-10-26T21:00:51.791384+00:00",
+          "userId": "USER8659",
+          "userNickname": "COMPRADOR701",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 9,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "7b9eddf5-b24a-4725-8bb4-81530883409b",
+          "rating": 4,
+          "comment": "Tal como se describe en la publicación. Muy conforme con la compra.",
+          "dateCreated": "2024-09-24T21:00:51.791384+00:00",
+          "userId": "USER8265",
+          "userNickname": "COMPRADOR219",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "c05497df-758d-420c-9825-5fb9808f555e",
+          "rating": 4,
+          "comment": "Llegó bien embalado y en tiempo. Sin problemas.",
+          "dateCreated": "2024-10-09T21:00:51.791384+00:00",
+          "userId": "USER8957",
+          "userNickname": "COMPRADOR438",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_789123-MLA7891234560-042024-F.webp",
+      "discountPercentage": 11,
+      "tags": [
+        "lg",
+        "smart",
+        "oled55c3psa",
+        "magic",
+        "remote",
+        "thinq",
+        "electrónica, audio y video"
+      ]
+    },
+    {
+      "id": "MLU789123456",
+      "title": "Zapatillas Nike Air Max 270 React Hombre Running Originales",
+      "description": "Zapatillas Nike Air Max 270 React para hombre, ideales para running y uso diario. Tecnología React foam para máxima comodidad, unidad Air Max visible en el talón. Material transpirable y diseño moderno. Disponible en varios talles.",
+      "price": {
+        "amount": 185000,
+        "currency": "ARS"
+      },
+      "originalPrice": {
+        "amount": 210000,
+        "currency": "ARS"
+      },
+      "condition": "New",
+      "status": "Active",
+      "listingType": "ClassicMarket",
+      "availableQuantity": 25,
+      "soldQuantity": 156,
+      "sellerId": "SELL004",
+      "brand": "Nike",
+      "model": "Air Max 270 React",
+      "categoryId": "MLU1003",
+      "categoryName": "Ropa, Bolsas y Calzado",
+      "createdAt": "2025-05-21T21:00:51.7914485+00:00",
+      "lastModified": "2025-05-30T21:00:51.7914485+00:00",
+      "viewCount": 954,
+      "rating": {
+        "average": 4.1,
+        "total": 45,
+        "distribution": {
+          "5": 75,
+          "4": 19,
+          "3": 3,
+          "2": 2,
+          "1": 1
+        }
+      },
+      "hasFreeShipping": true,
+      "images": [
+        {
+          "id": "3b668040-6b6c-4298-a443-87fe8f17d069",
+          "url": "https://http2.mlstatic.com/D_NQ_NP_2X_321456-MLA3214567890-052024-F.webp",
+          "isPrimary": true,
+          "width": 1200,
+          "height": 1200,
+          "sortOrder": 1
+        }
+      ],
+      "attributes": [
+        {
+          "id": "4a4b12fd-a38d-4301-b36c-204ead17c559",
+          "name": "Marca",
+          "value": "Nike",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "84cb14a9-f0bb-47d5-be37-672d55714cd2",
+          "name": "Modelo",
+          "value": "Air Max 270 React",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 2
+        },
+        {
+          "id": "6e4e3a9f-a683-4094-ad05-f25bf1eb5e36",
+          "name": "Género",
+          "value": "Hombre",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 3
+        },
+        {
+          "id": "7c6c869f-02af-4f25-85be-3810ea2d9fb4",
+          "name": "Material",
+          "value": "Sintético y textil",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 4
+        },
+        {
+          "id": "8d2bd0ad-6adf-425a-8a63-8cbcc5cd84f6",
+          "name": "Tipo de cierre",
+          "value": "Cordones",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 5
+        },
+        {
+          "id": "679f233b-8e58-4189-8bd1-c352babb7aba",
+          "name": "Actividad",
+          "value": "Running / Casual",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 6
+        }
+      ],
+      "questions": [
+        {
+          "id": "70f99974-4a42-47a4-bc45-deb32196bff6",
+          "text": "¿Qué talles tienen disponibles?",
+          "dateCreated": "2025-06-11T21:00:51.7914485+00:00",
+          "userId": "USER7299",
+          "userNickname": "USUARIO851",
+          "status": "answered",
+          "answer": {
+            "text": "Tenemos del 39 al 45, consulta stock por mensaje",
+            "dateCreated": "2025-06-13T05:00:51.7914485+00:00",
+            "answeredBy": "SELL004",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        },
+        {
+          "id": "2ad9bb84-e1ce-4c83-8f0e-51f83078b1ad",
+          "text": "¿Son originales?",
+          "dateCreated": "2025-06-11T21:00:51.7914485+00:00",
+          "userId": "USER9375",
+          "userNickname": "USUARIO333",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, 100% originales con garantía Nike",
+            "dateCreated": "2025-06-13T20:00:51.7914485+00:00",
+            "answeredBy": "SELL004",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        },
+        {
+          "id": "8bde30bc-bae2-432a-b1fc-5b4db21834a2",
+          "text": "¿Hacen envíos al interior?",
+          "dateCreated": "2025-06-09T21:00:51.7914485+00:00",
+          "userId": "USER7049",
+          "userNickname": "USUARIO167",
+          "status": "pending",
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        }
+      ],
+      "reviews": [
+        {
+          "id": "b0514bfe-d2e2-4744-bb89-60a97b35c6dd",
+          "rating": 3,
+          "comment": "Buen producto, buena relación precio-calidad.",
+          "dateCreated": "2025-06-10T21:00:51.7914485+00:00",
+          "userId": "USER4543",
+          "userNickname": "COMPRADOR340",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 8,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "021c282b-074e-4e85-884f-b52e8ae864be",
+          "rating": 4,
+          "comment": "Muy buena atención del vendedor, producto como nuevo.",
+          "dateCreated": "2025-07-06T21:00:51.7914485+00:00",
+          "userId": "USER5476",
+          "userNickname": "COMPRADOR669",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 2,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "a7b9a69f-60dd-40d6-810b-be1c86ef3b28",
+          "rating": 5,
+          "comment": "Todo perfecto, vendedor muy confiable.",
+          "dateCreated": "2025-07-16T21:00:51.7914485+00:00",
+          "userId": "USER1051",
+          "userNickname": "COMPRADOR486",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 2,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "e062ac84-35bd-45c4-9610-423720500310",
+          "rating": 4,
+          "comment": "Muy buena atención del vendedor, producto como nuevo.",
+          "dateCreated": "2025-05-26T21:00:51.7914485+00:00",
+          "userId": "USER5173",
+          "userNickname": "COMPRADOR144",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 1,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "a3c76a0e-80bc-4303-9e27-8eff2e97ca84",
+          "rating": 3,
+          "comment": "Cumple con las expectativas, entrega rápida.",
+          "dateCreated": "2025-06-19T21:00:51.7914485+00:00",
+          "userId": "USER5778",
+          "userNickname": "COMPRADOR611",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 7,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "883e7737-0488-482f-9e9f-1e23f1141ef2",
+          "rating": 5,
+          "comment": "Funciona perfecto, muy conforme con la compra.",
+          "dateCreated": "2025-05-30T21:00:51.7914485+00:00",
+          "userId": "USER5106",
+          "userNickname": "COMPRADOR914",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 7,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "375def9b-e643-4c0e-b4f2-153e95f9bbaf",
+          "rating": 5,
+          "comment": "Todo perfecto, vendedor muy confiable.",
+          "dateCreated": "2025-06-01T21:00:51.7914485+00:00",
+          "userId": "USER3189",
+          "userNickname": "COMPRADOR977",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 8,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "8fc10ec5-e5d5-4316-93e2-becc019f45fc",
+          "rating": 5,
+          "comment": "Tal como se describe en la publicación. Muy conforme con la compra.",
+          "dateCreated": "2025-05-25T21:00:51.7914485+00:00",
+          "userId": "USER6171",
+          "userNickname": "COMPRADOR893",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 2,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "2505256c-08d7-4f58-8865-3066917d0f56",
+          "rating": 5,
+          "comment": "Tal como se describe en la publicación. Muy conforme con la compra.",
+          "dateCreated": "2025-06-23T21:00:51.7914485+00:00",
+          "userId": "USER4019",
+          "userNickname": "COMPRADOR332",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "135b3d95-1605-4417-95be-11d4f22a639c",
+          "rating": 4,
+          "comment": "Llegó bien embalado y en tiempo. Sin problemas.",
+          "dateCreated": "2025-06-06T21:00:51.7914485+00:00",
+          "userId": "USER2923",
+          "userNickname": "COMPRADOR381",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 6,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "abba2563-6f45-4e99-8e0f-606a6d18b013",
+          "rating": 3,
+          "comment": "Funciona perfecto, muy conforme con la compra.",
+          "dateCreated": "2025-06-01T21:00:51.7914485+00:00",
+          "userId": "USER1173",
+          "userNickname": "COMPRADOR811",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 6,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "4fc9d5af-cd68-4310-9c47-18c4279275ee",
+          "rating": 3,
+          "comment": "Buen producto, buena relación precio-calidad.",
+          "dateCreated": "2025-06-25T21:00:51.7914485+00:00",
+          "userId": "USER2329",
+          "userNickname": "COMPRADOR231",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_321456-MLA3214567890-052024-F.webp",
+      "discountPercentage": 12,
+      "tags": [
+        "nike",
+        "zapatillas",
+        "react",
+        "hombre",
+        "running",
+        "ropa, bolsas y calzado"
+      ]
+    },
+    {
+      "id": "MLU654321987",
+      "title": "Libro 'Clean Architecture' Robert C. Martin - Arquitectura Limpia",
+      "description": "Libro 'Clean Architecture: A Craftsman's Guide to Software Structure and Design' por Robert C. Martin (Uncle Bob). Guía completa sobre arquitectura de software limpia y buenas prácticas de desarrollo. Edición en español, tapa blanda, 464 páginas.",
+      "price": {
+        "amount": 35900,
+        "currency": "ARS"
+      },
+      "condition": "New",
+      "status": "Active",
+      "listingType": "FreeMarket",
+      "availableQuantity": 12,
+      "soldQuantity": 47,
+      "sellerId": "SELL005",
+      "brand": "Anaya Multimedia",
+      "model": "Clean Architecture",
+      "categoryId": "MLU1004",
+      "categoryName": "Libros, Revistas y Comics",
+      "createdAt": "2025-03-15T21:00:51.7914991+00:00",
+      "lastModified": "2025-03-23T21:00:51.7914991+00:00",
+      "viewCount": 3330,
+      "rating": {
+        "average": 4.4,
+        "total": 161,
+        "distribution": {
+          "5": 78,
+          "4": 19,
+          "3": 5,
+          "2": 1,
+          "1": 2
+        }
+      },
+      "hasFreeShipping": true,
+      "images": [
+        {
+          "id": "cff2f504-3240-469b-a7ab-175395dd64f6",
+          "url": "https://http2.mlstatic.com/D_NQ_NP_2X_987654-MLA9876543210-062024-F.webp",
+          "isPrimary": true,
+          "width": 1200,
+          "height": 1200,
+          "sortOrder": 1
+        }
+      ],
+      "attributes": [
+        {
+          "id": "056c3e6e-a767-4649-8c70-b1cded641d59",
+          "name": "Autor",
+          "value": "Robert C. Martin",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "4945f610-7078-4bd0-8c48-d5d4d8e7acda",
+          "name": "Editorial",
+          "value": "Anaya Multimedia",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 2
+        },
+        {
+          "id": "3e00b344-faca-4311-a76a-124559d5810b",
+          "name": "Idioma",
+          "value": "Español",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 3
+        },
+        {
+          "id": "238d4b0d-a5b3-4dd9-b272-55b76a741d01",
+          "name": "Páginas",
+          "value": "464",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 4
+        },
+        {
+          "id": "de716d90-faa5-4589-9acf-70260bb5a7c0",
+          "name": "Formato",
+          "value": "Tapa blanda",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 5
+        },
+        {
+          "id": "a5bd0a80-9437-48fd-b44b-a9a0d63297f5",
+          "name": "ISBN",
+          "value": "978-8441540323",
+          "attributeGroupId": "",
+          "attributeGroupName": "",
+          "type": "text",
+          "isRequired": false,
+          "isVisible": true,
+          "sortOrder": 6
+        }
+      ],
+      "questions": [
+        {
+          "id": "712ebc9c-47a3-45ce-9380-05b90008961e",
+          "text": "¿Está en español?",
+          "dateCreated": "2025-03-30T21:00:51.7914991+00:00",
+          "userId": "USER8619",
+          "userNickname": "USUARIO566",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, traducción completa al español",
+            "dateCreated": "2025-03-31T01:00:51.7914991+00:00",
+            "answeredBy": "SELL005",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        },
+        {
+          "id": "9ad2c2f7-b4d9-438e-809e-a4e0fa2a7ff4",
+          "text": "¿Incluye ejemplos de código?",
+          "dateCreated": "2025-04-09T21:00:51.7914991+00:00",
+          "userId": "USER7946",
+          "userNickname": "USUARIO931",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, incluye ejemplos en varios lenguajes de programación",
+            "dateCreated": "2025-04-10T03:00:51.7914991+00:00",
+            "answeredBy": "SELL005",
+            "isFromSeller": true,
+            "likesCount": 0,
+            "isDeleted": false
+          },
+          "isFromBuyer": true,
+          "likesCount": 0,
+          "isDeleted": false
+        }
+      ],
+      "reviews": [
+        {
+          "id": "b39e5488-32fb-4dc0-946c-c5bbf2cb633a",
+          "rating": 5,
+          "comment": "Buen producto, buena relación precio-calidad.",
+          "dateCreated": "2025-03-18T21:00:51.7914991+00:00",
+          "userId": "USER7868",
+          "userNickname": "COMPRADOR345",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 7,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "3754a7d2-068d-4fa0-a7a9-a0e46b8cf4e2",
+          "rating": 5,
+          "comment": "Llegó bien embalado y en tiempo. Sin problemas.",
+          "dateCreated": "2025-04-07T21:00:51.7914991+00:00",
+          "userId": "USER6000",
+          "userNickname": "COMPRADOR266",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "4077b59a-b716-4777-ac85-f4046cea88a6",
+          "rating": 4,
+          "comment": "Excelente producto, muy buena calidad. Lo recomiendo.",
+          "dateCreated": "2025-04-22T21:00:51.7914991+00:00",
+          "userId": "USER3981",
+          "userNickname": "COMPRADOR591",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 7,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "7b4ab125-1007-486d-9682-a746d6a5b9ad",
+          "rating": 3,
+          "comment": "Excelente producto, muy buena calidad. Lo recomiendo.",
+          "dateCreated": "2025-04-08T21:00:51.7914991+00:00",
+          "userId": "USER5536",
+          "userNickname": "COMPRADOR285",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 8,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "95145823-9400-4fd3-9ecd-67eba06417f0",
+          "rating": 3,
+          "comment": "Funciona perfecto, muy conforme con la compra.",
+          "dateCreated": "2025-04-18T21:00:51.7914991+00:00",
+          "userId": "USER2283",
+          "userNickname": "COMPRADOR619",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "95ee3954-6a5a-440b-8239-1ce30ec38429",
+          "rating": 4,
+          "comment": "Llegó bien embalado y en tiempo. Sin problemas.",
+          "dateCreated": "2025-03-29T21:00:51.7914991+00:00",
+          "userId": "USER8728",
+          "userNickname": "COMPRADOR673",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 0,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "0d884e06-4b34-4f9e-bc50-f0db9ee12dbe",
+          "rating": 5,
+          "comment": "Llegó bien embalado y en tiempo. Sin problemas.",
+          "dateCreated": "2025-03-22T21:00:51.7914991+00:00",
+          "userId": "USER1054",
+          "userNickname": "COMPRADOR988",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 6,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "e2d39801-54d8-48fb-a8cc-6815dd6dd521",
+          "rating": 3,
+          "comment": "Muy buena atención del vendedor, producto como nuevo.",
+          "dateCreated": "2025-04-26T21:00:51.7914991+00:00",
+          "userId": "USER8838",
+          "userNickname": "COMPRADOR842",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 8,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "e87ff84c-25b2-468f-a292-c6ed8d3183a4",
+          "rating": 5,
+          "comment": "Muy buena atención del vendedor, producto como nuevo.",
+          "dateCreated": "2025-04-02T21:00:51.7914991+00:00",
+          "userId": "USER1455",
+          "userNickname": "COMPRADOR874",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 1,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "0851bbaf-7ff1-4347-997e-ee328ff0e40b",
+          "rating": 4,
+          "comment": "Todo perfecto, vendedor muy confiable.",
+          "dateCreated": "2025-03-27T21:00:51.7914991+00:00",
+          "userId": "USER2362",
+          "userNickname": "COMPRADOR701",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "ad56c90b-e9f0-4188-8d7c-f20b359eac02",
+          "rating": 3,
+          "comment": "Llegó bien embalado y en tiempo. Sin problemas.",
+          "dateCreated": "2025-04-01T21:00:51.7914991+00:00",
+          "userId": "USER4027",
+          "userNickname": "COMPRADOR165",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 3,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "e0162d1e-2a70-4e38-ad96-efd9c934bbaf",
+          "rating": 5,
+          "comment": "Llegó bien embalado y en tiempo. Sin problemas.",
+          "dateCreated": "2025-04-07T21:00:51.7914991+00:00",
+          "userId": "USER6494",
+          "userNickname": "COMPRADOR532",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 6,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "5c94aa2b-9121-413c-aeee-95116d36bc47",
+          "rating": 4,
+          "comment": "Excelente producto, muy buena calidad. Lo recomiendo.",
+          "dateCreated": "2025-03-17T21:00:51.7914991+00:00",
+          "userId": "USER8021",
+          "userNickname": "COMPRADOR526",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 4,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "73b85b33-0b7d-4aab-824f-bb32f06d3fef",
+          "rating": 3,
+          "comment": "Tal como se describe en la publicación. Muy conforme con la compra.",
+          "dateCreated": "2025-03-21T21:00:51.7914991+00:00",
+          "userId": "USER7666",
+          "userNickname": "COMPRADOR327",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 8,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "d2e5a4e7-cfe7-4670-9d91-0a96581d6219",
+          "rating": 5,
+          "comment": "Todo perfecto, vendedor muy confiable.",
+          "dateCreated": "2025-05-11T21:00:51.7914991+00:00",
+          "userId": "USER2093",
+          "userNickname": "COMPRADOR520",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 1,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        },
+        {
+          "id": "3929b2f7-ba99-4c8e-969e-45e26890119d",
+          "rating": 5,
+          "comment": "Cumple con las expectativas, entrega rápida.",
+          "dateCreated": "2025-03-29T21:00:51.7914991+00:00",
+          "userId": "USER7925",
+          "userNickname": "COMPRADOR808",
+          "isVerifiedPurchase": true,
+          "helpfulCount": 1,
+          "notHelpfulCount": 0,
+          "isDeleted": false,
+          "isApproved": true
+        }
+      ],
+      "isAvailable": true,
+      "primaryImageUrl": "https://http2.mlstatic.com/D_NQ_NP_2X_987654-MLA9876543210-062024-F.webp",
+      "tags": [
+        "anaya multimedia",
+        "libro",
+        "'clean",
+        "architecture'",
+        "robert",
+        "martin",
+        "libros, revistas y comics"
+      ]
+    }
+  ],
+  "sellers": [
+    {
+      "id": "SELL001",
+      "nickname": "TechMaster",
+      "isOfficialStore": true,
+      "rating": {
+        "average": 4.0,
+        "total": 2738,
+        "distribution": {
+          "5": 77,
+          "4": 21,
+          "3": 5,
+          "2": 3,
+          "1": 1
+        }
+      },
+      "location": {
+        "country": "Argentina",
+        "state": "Buenos Aires",
+        "city": "Capital Federal",
+        "zipCode": "1694"
+      },
+      "level": "Platinum",
+      "totalSales": 15420,
+      "registrationDate": "2018-09-01T21:00:51.7701008+00:00",
+      "isActive": true,
+      "logoUrl": "https://http2.mlstatic.com/D_NQ_NP_965302-O.jpg",
+      "metrics": {
+        "responseRate": 99.9,
+        "responseTimeHours": 6.2,
+        "cancellationRate": 1.84,
+        "delayRate": 8.55,
+        "productsCount": 409,
+        "activeProductsCount": 174,
+        "questionsAnsweredCount": 1841,
+        "totalQuestionsCount": 1573,
+        "lastActiveDate": "2025-08-31T21:00:51.7705583+00:00",
+        "satisfactionRatings": {},
+        "monthlyTrends": []
+      },
+      "companyName": "TechMaster S.A.",
+      "website": "https://www.techmaster.com.ar",
+      "description": "Vendedor especializado en tecnología y electrónicos",
+      "specialties": [
+        "Celulares",
+        "Computación",
+        "Audio",
+        "Smart TV"
+      ],
+      "settings": {
+        "autoAnswerEnabled": true,
+        "vacationMode": false,
+        "notifications": {
+          "emailEnabled": true,
+          "smsEnabled": false,
+          "pushEnabled": true,
+          "notifyOnNewQuestions": true,
+          "notifyOnNewSales": true,
+          "notifyOnReviews": true
+        },
+        "businessHours": []
+      }
+    },
+    {
+      "id": "SELL002",
+      "nickname": "ElectroHogar",
+      "isOfficialStore": false,
+      "rating": {
+        "average": 4.7,
+        "total": 2291,
+        "distribution": {
+          "5": 75,
+          "4": 19,
+          "3": 7,
+          "2": 2,
+          "1": 1
+        }
+      },
+      "location": {
+        "country": "Argentina",
+        "state": "Buenos Aires",
+        "city": "La Plata",
+        "zipCode": "1695"
+      },
+      "level": "Gold",
+      "totalSales": 8950,
+      "registrationDate": "2024-09-01T21:00:51.7826569+00:00",
+      "isActive": true,
+      "metrics": {
+        "responseRate": 90.0,
+        "responseTimeHours": 19.0,
+        "cancellationRate": 2.06,
+        "delayRate": 7.00,
+        "productsCount": 79,
+        "activeProductsCount": 248,
+        "questionsAnsweredCount": 1252,
+        "totalQuestionsCount": 361,
+        "lastActiveDate": "2025-08-26T21:00:51.7826773+00:00",
+        "satisfactionRatings": {},
+        "monthlyTrends": []
+      },
+      "description": "Vendedor especializado en electrodomésticos y hogar",
+      "specialties": [
+        "Electrodomésticos",
+        "Hogar",
+        "Cocina",
+        "Climatización"
+      ],
+      "settings": {
+        "autoAnswerEnabled": true,
+        "vacationMode": false,
+        "notifications": {
+          "emailEnabled": true,
+          "smsEnabled": false,
+          "pushEnabled": true,
+          "notifyOnNewQuestions": true,
+          "notifyOnNewSales": true,
+          "notifyOnReviews": true
+        },
+        "businessHours": []
+      }
+    },
+    {
+      "id": "SELL003",
+      "nickname": "Gaming_Zone",
+      "isOfficialStore": false,
+      "rating": {
+        "average": 4.6,
+        "total": 2647,
+        "distribution": {
+          "5": 76,
+          "4": 22,
+          "3": 3,
+          "2": 1,
+          "1": 2
+        }
+      },
+      "location": {
+        "country": "Argentina",
+        "state": "Córdoba",
+        "city": "Córdoba",
+        "zipCode": "8963"
+      },
+      "level": "Silver",
+      "totalSales": 3240,
+      "registrationDate": "2020-09-01T21:00:51.7826865+00:00",
+      "isActive": true,
+      "metrics": {
+        "responseRate": 95.2,
+        "responseTimeHours": 23.9,
+        "cancellationRate": 4.65,
+        "delayRate": 5.54,
+        "productsCount": 255,
+        "activeProductsCount": 420,
+        "questionsAnsweredCount": 1775,
+        "totalQuestionsCount": 541,
+        "lastActiveDate": "2025-09-01T21:00:51.7826873+00:00",
+        "satisfactionRatings": {},
+        "monthlyTrends": []
+      },
+      "description": "Vendedor especializado en gaming y entretenimiento",
+      "specialties": [
+        "Consolas",
+        "Videojuegos",
+        "PC Gamer",
+        "Accesorios Gaming"
+      ],
+      "settings": {
+        "autoAnswerEnabled": true,
+        "vacationMode": false,
+        "notifications": {
+          "emailEnabled": true,
+          "smsEnabled": false,
+          "pushEnabled": true,
+          "notifyOnNewQuestions": true,
+          "notifyOnNewSales": true,
+          "notifyOnReviews": true
+        },
+        "businessHours": []
+      }
+    },
+    {
+      "id": "SELL004",
+      "nickname": "FashionStore_BA",
+      "isOfficialStore": true,
+      "rating": {
+        "average": 4.7,
+        "total": 3390,
+        "distribution": {
+          "5": 69,
+          "4": 16,
+          "3": 6,
+          "2": 2,
+          "1": 0
+        }
+      },
+      "location": {
+        "country": "Argentina",
+        "state": "Buenos Aires",
+        "city": "Capital Federal",
+        "zipCode": "2597"
+      },
+      "level": "Platinum",
+      "totalSales": 22100,
+      "registrationDate": "2020-09-01T21:00:51.7826915+00:00",
+      "isActive": true,
+      "logoUrl": "https://http2.mlstatic.com/D_NQ_NP_553279-O.jpg",
+      "metrics": {
+        "responseRate": 98.4,
+        "responseTimeHours": 20.8,
+        "cancellationRate": 0.16,
+        "delayRate": 0.82,
+        "productsCount": 68,
+        "activeProductsCount": 340,
+        "questionsAnsweredCount": 1091,
+        "totalQuestionsCount": 2160,
+        "lastActiveDate": "2025-08-28T21:00:51.7826998+00:00",
+        "satisfactionRatings": {},
+        "monthlyTrends": []
+      },
+      "companyName": "FashionStore_BA S.A.",
+      "website": "https://www.fashionstore_ba.com.ar",
+      "description": "Vendedor especializado en moda y accesorios",
+      "specialties": [
+        "Ropa",
+        "Calzado",
+        "Accesorios",
+        "Bijouterie"
+      ],
+      "settings": {
+        "autoAnswerEnabled": true,
+        "vacationMode": false,
+        "notifications": {
+          "emailEnabled": true,
+          "smsEnabled": false,
+          "pushEnabled": true,
+          "notifyOnNewQuestions": true,
+          "notifyOnNewSales": true,
+          "notifyOnReviews": true
+        },
+        "businessHours": []
+      }
+    },
+    {
+      "id": "SELL005",
+      "nickname": "LibreriaOnline",
+      "isOfficialStore": false,
+      "rating": {
+        "average": 4.4,
+        "total": 2876,
+        "distribution": {
+          "5": 73,
+          "4": 17,
+          "3": 5,
+          "2": 1,
+          "1": 1
+        }
+      },
+      "location": {
+        "country": "Argentina",
+        "state": "Santa Fe",
+        "city": "Rosario",
+        "zipCode": "3396"
+      },
+      "level": "Bronze",
+      "totalSales": 890,
+      "registrationDate": "2023-09-01T21:00:51.7827059+00:00",
+      "isActive": true,
+      "metrics": {
+        "responseRate": 88.5,
+        "responseTimeHours": 1.7,
+        "cancellationRate": 3.71,
+        "delayRate": 1.72,
+        "productsCount": 287,
+        "activeProductsCount": 382,
+        "questionsAnsweredCount": 1749,
+        "totalQuestionsCount": 164,
+        "lastActiveDate": "2025-08-30T21:00:51.7827068+00:00",
+        "satisfactionRatings": {},
+        "monthlyTrends": []
+      },
+      "description": "Vendedor especializado en libros y educación",
+      "specialties": [
+        "Libros",
+        "Educación",
+        "Papelería",
+        "Arte"
+      ],
+      "settings": {
+        "autoAnswerEnabled": false,
+        "vacationMode": false,
+        "notifications": {
+          "emailEnabled": true,
+          "smsEnabled": false,
+          "pushEnabled": true,
+          "notifyOnNewQuestions": true,
+          "notifyOnNewSales": true,
+          "notifyOnReviews": true
+        },
+        "businessHours": []
+      }
+    }
+  ],
+  "metadata": {
+    "totalProducts": 5,
+    "totalSellers": 5,
+    "lastUpdated": "2025-09-01T21:00:51.7922351+00:00",
+    "schemaVersion": "1.0.0",
+    "appVersion": "1.0.0",
+    "fileSizeBytes": 0,
+    "categories": [
+      {
+        "id": "MLU1000",
+        "name": "Celulares y Smartphones",
+        "productCount": 1,
+        "isActive": true
+      },
+      {
+        "id": "MLU1001",
+        "name": "Computación",
+        "productCount": 1,
+        "isActive": true
+      },
+      {
+        "id": "MLU1002",
+        "name": "Electrónica, Audio y Video",
+        "productCount": 1,
+        "isActive": true
+      },
+      {
+        "id": "MLU1003",
+        "name": "Ropa, Bolsas y Calzado",
+        "productCount": 1,
+        "isActive": true
+      },
+      {
+        "id": "MLU1004",
+        "name": "Libros, Revistas y Comics",
+        "productCount": 1,
+        "isActive": true
+      }
+    ],
+    "statistics": {
+      "activeProducts": 5,
+      "pausedProducts": 0,
+      "closedProducts": 0,
+      "activeSellers": 5,
+      "officialStores": 2,
+      "averageProductRating": 4.46,
+      "averageSellerRating": 4.48,
+      "totalReviews": 50,
+      "totalQuestions": 13,
+      "totalImages": 7,
+      "conditionDistribution": {
+        "new": 5
+      },
+      "listingTypeDistribution": {
+        "goldSpecial": 2,
+        "freeMarket": 2,
+        "classicMarket": 1
+      },
+      "priceRanges": [
+        {
+          "minPrice": 0,
+          "maxPrice": 50000,
+          "productCount": 1,
+          "percentage": 20.0
+        },
+        {
+          "minPrice": 50000,
+          "maxPrice": 200000,
+          "productCount": 1,
+          "percentage": 20.0
+        },
+        {
+          "minPrice": 200000,
+          "maxPrice": 500000,
+          "productCount": 0,
+          "percentage": 0
+        },
+        {
+          "minPrice": 500000,
+          "maxPrice": 79228162514264337593543950335,
+          "productCount": 3,
+          "percentage": 60.0
+        }
+      ]
+    }
+  },
+  "indexingInfo": {
+    "createdAt": "2025-09-01T21:00:51.8085938+00:00",
+    "keywordIndex": {
+      "samsung": [
+        "MLU123456789"
+      ],
+      "galaxy": [
+        "MLU123456789"
+      ],
+      "ultra": [
+        "MLU123456789",
+        "MLU456789123"
+      ],
+      "256gb": [
+        "MLU123456789"
+      ],
+      "titanium": [
+        "MLU123456789"
+      ],
+      "black": [
+        "MLU123456789"
+      ],
+      "smartphone": [
+        "MLU123456789"
+      ],
+      "avanzado": [
+        "MLU123456789"
+      ],
+      "integrado": [
+        "MLU123456789"
+      ],
+      "cámara": [
+        "MLU123456789"
+      ],
+      "notebook": [
+        "MLU987654321"
+      ],
+      "gamer": [
+        "MLU987654321"
+      ],
+      "asus": [
+        "MLU987654321"
+      ],
+      "strix": [
+        "MLU987654321"
+      ],
+      "4060": [
+        "MLU987654321"
+      ],
+      "16gb": [
+        "MLU987654321"
+      ],
+      "512gb": [
+        "MLU987654321"
+      ],
+      "alto": [
+        "MLU987654321"
+      ],
+      "rendimiento": [
+        "MLU987654321"
+      ],
+      "procesador": [
+        "MLU987654321"
+      ],
+      "smart": [
+        "MLU456789123"
+      ],
+      "oled55c3psa": [
+        "MLU456789123"
+      ],
+      "magic": [
+        "MLU456789123"
+      ],
+      "remote": [
+        "MLU456789123"
+      ],
+      "thinq": [
+        "MLU456789123"
+      ],
+      "oled": [
+        "MLU456789123"
+      ],
+      "pulgadas": [
+        "MLU456789123"
+      ],
+      "resolución": [
+        "MLU456789123"
+      ],
+      "tecnología": [
+        "MLU456789123",
+        "MLU789123456"
+      ],
+      "zapatillas": [
+        "MLU789123456"
+      ],
+      "nike": [
+        "MLU789123456"
+      ],
+      "react": [
+        "MLU789123456"
+      ],
+      "hombre": [
+        "MLU789123456"
+      ],
+      "running": [
+        "MLU789123456"
+      ],
+      "originales": [
+        "MLU789123456"
+      ],
+      "para": [
+        "MLU789123456"
+      ],
+      "ideales": [
+        "MLU789123456"
+      ],
+      "diario": [
+        "MLU789123456"
+      ],
+      "libro": [
+        "MLU654321987"
+      ],
+      "'clean": [
+        "MLU654321987"
+      ],
+      "architecture'": [
+        "MLU654321987"
+      ],
+      "robert": [
+        "MLU654321987"
+      ],
+      "martin": [
+        "MLU654321987"
+      ],
+      "arquitectura": [
+        "MLU654321987"
+      ],
+      "limpia": [
+        "MLU654321987"
+      ],
+      "architecture:": [
+        "MLU654321987"
+      ],
+      "craftsman's": [
+        "MLU654321987"
+      ],
+      "guide": [
+        "MLU654321987"
+      ]
+    },
+    "categoryIndex": {
+      "mlU1000": [
+        "MLU123456789"
+      ],
+      "mlU1001": [
+        "MLU987654321"
+      ],
+      "mlU1002": [
+        "MLU456789123"
+      ],
+      "mlU1003": [
+        "MLU789123456"
+      ],
+      "mlU1004": [
+        "MLU654321987"
+      ]
+    },
+    "sellerIndex": {
+      "selL001": [
+        "MLU123456789"
+      ],
+      "selL003": [
+        "MLU987654321"
+      ],
+      "selL002": [
+        "MLU456789123"
+      ],
+      "selL004": [
+        "MLU789123456"
+      ],
+      "selL005": [
+        "MLU654321987"
+      ]
+    },
+    "brandIndex": {
+      "samsung": [
+        "MLU123456789"
+      ],
+      "asus": [
+        "MLU987654321"
+      ],
+      "lg": [
+        "MLU456789123"
+      ],
+      "nike": [
+        "MLU789123456"
+      ],
+      "anaya Multimedia": [
+        "MLU654321987"
+      ]
+    },
+    "priceRangeIndex": {}
+  }
+}

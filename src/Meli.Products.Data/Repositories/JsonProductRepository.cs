@@ -208,6 +208,19 @@ public class JsonProductRepository : IProductRepository
             async ct =>
             {
                 var products = await LoadAllProductsAsync(ct);
+                
+                // Log detallado para debugging
+                _logger.LogDebug("Buscando producto {ProductId} en {ProductCount} productos cargados", productId.Value, products.Count);
+                _logger.LogDebug("IDs de productos disponibles: {ProductIds}", string.Join(", ", products.Select(p => p.Id)));
+                
+                // Log detallado del primer producto para debugging
+                if (products.Any())
+                {
+                    var firstProduct = products.First();
+                    _logger.LogDebug("Primer producto - ID: {Id}, Title: {Title}, Status: {Status}, Condition: {Condition}, ListingType: {ListingType}", 
+                        firstProduct.Id, firstProduct.Title, firstProduct.Status, firstProduct.Condition, firstProduct.ListingType);
+                }
+                
                 var productData = products.FirstOrDefault(p => p.Id == productId.Value);
                 
                 if (productData == null)
@@ -216,9 +229,21 @@ public class JsonProductRepository : IProductRepository
                     return null;
                 }
 
-                var product = SimpleProductMapper.MapToDomainModel(productData);
-                _logger.LogDebug("Producto encontrado: {ProductId} - {Title}", productId.Value, product.Title);
-                return product;
+                _logger.LogDebug("Producto encontrado en datos: {ProductId} - {Title} - Status: {Status}", 
+                    productData.Id, productData.Title, productData.Status);
+
+                try
+                {
+                    var product = SimpleProductMapper.MapToDomainModel(productData);
+                    _logger.LogDebug("Producto mapeado exitosamente: {ProductId} - {Title} - Status: {Status}", 
+                        productId.Value, product.Title, product.Status);
+                    return product;
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Error al mapear producto {ProductId}: {Message}", productId.Value, ex.Message);
+                    return null;
+                }
             },
             _options.CacheExpirationMinutes,
             cancellationToken
@@ -234,7 +259,7 @@ public class JsonProductRepository : IProductRepository
         var products = await LoadAllProductsAsync(cancellationToken);
         
         var pagedProducts = products
-            .Where(p => p.Status == "Active")
+            .Where(p => p.Status == "active")
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .Select(SimpleProductMapper.MapToDomainModel)
@@ -263,7 +288,7 @@ public class JsonProductRepository : IProductRepository
                 var products = await LoadAllProductsAsync(ct);
                 
                 var sellerProducts = products
-                    .Where(p => p.SellerId == sellerId.Value && p.Status == "Active")
+                    .Where(p => p.SellerId == sellerId.Value && p.Status == "active")
                     .Skip((pageNumber - 1) * pageSize)
                     .Take(pageSize)
                     .Select(SimpleProductMapper.MapToDomainModel)
@@ -294,7 +319,7 @@ public class JsonProductRepository : IProductRepository
         var relatedProducts = products
             .Where(p => p.Id != productId.Value && 
                        p.CategoryId == sourceProduct.CategoryId && 
-                       p.Status == "Active")
+                       p.Status == "active")
             .Take(limit)
             .Select(SimpleProductMapper.MapToDomainModel)
             .ToList();
@@ -363,7 +388,7 @@ public class JsonProductRepository : IProductRepository
         var searchTermLower = searchTerm.ToLower();
 
         var filteredProducts = products
-            .Where(p => p.Status == "Active" &&
+            .Where(p => p.Status == "active" &&
                        (p.Title.ToLower().Contains(searchTermLower) ||
                         p.Description.ToLower().Contains(searchTermLower) ||
                         (p.Brand?.ToLower().Contains(searchTermLower) == true) ||
@@ -392,7 +417,7 @@ public class JsonProductRepository : IProductRepository
                 var products = await LoadAllProductsAsync(ct);
                 
                 var categoryProducts = products
-                    .Where(p => p.CategoryId == categoryId && p.Status == "Active")
+                    .Where(p => p.CategoryId == categoryId && p.Status == "active")
                     .Skip((pageNumber - 1) * pageSize)
                     .Take(pageSize)
                     .Select(SimpleProductMapper.MapToDomainModel)
@@ -410,7 +435,7 @@ public class JsonProductRepository : IProductRepository
     {
         var products = await LoadAllProductsAsync(cancellationToken);
         
-        var query = products.Where(p => p.Status == "Active");
+        var query = products.Where(p => p.Status == "active");
 
         if (!string.IsNullOrWhiteSpace(searchTerm))
         {

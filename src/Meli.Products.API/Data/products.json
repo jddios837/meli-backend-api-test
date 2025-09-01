@@ -1,0 +1,517 @@
+{
+  "metadata": {
+    "totalProducts": 5,
+    "lastUpdate": "2024-01-15T10:00:00Z",
+    "version": "1.0"
+  },
+  "products": [
+    {
+      "id": "MLB123456789",
+      "title": "iPhone 15 Pro Max 256GB Titanio Natural",
+      "price": {
+        "amount": 1299999.99,
+        "currency": "ARS"
+      },
+      "condition": "new",
+      "status": "active",
+      "listingType": "gold_special",
+      "categoryId": "MLA1055",
+      "thumbnail": "http://http2.mlstatic.com/D_123456789-O.jpg",
+      "permalink": "https://articulo.mercadolibre.com.ar/MLB-123456789-iphone-15-pro-max-256gb-titanio-natural-_JM",
+      "seller": {
+        "id": "123456789",
+        "nickname": "APPLE_OFFICIAL",
+        "isOfficialStore": true,
+        "rating": {
+          "average": 4.8,
+          "total": 15420
+        },
+        "location": {
+          "city": "Buenos Aires",
+          "state": "Capital Federal",
+          "country": "Argentina"
+        }
+      },
+      "availableQuantity": 25,
+      "soldQuantity": 1250,
+      "freeShipping": true,
+      "acceptsMercadopago": true,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment",
+        "cart_eligible"
+      ],
+      "images": [
+        {
+          "id": "img_001",
+          "url": "http://http2.mlstatic.com/D_123456789-O.jpg",
+          "alt": "iPhone 15 Pro Max - Vista frontal",
+          "isPrimary": true
+        },
+        {
+          "id": "img_002",
+          "url": "http://http2.mlstatic.com/D_123456789-1.jpg",
+          "alt": "iPhone 15 Pro Max - Vista trasera",
+          "isPrimary": false
+        },
+        {
+          "id": "img_003",
+          "url": "http://http2.mlstatic.com/D_123456789-2.jpg",
+          "alt": "iPhone 15 Pro Max - Vista lateral",
+          "isPrimary": false
+        }
+      ],
+      "attributes": [
+        {
+          "id": "attr_001",
+          "name": "Marca",
+          "value": "Apple"
+        },
+        {
+          "id": "attr_002",
+          "name": "Modelo",
+          "value": "iPhone 15 Pro Max"
+        },
+        {
+          "id": "attr_003",
+          "name": "Capacidad de almacenamiento",
+          "value": "256 GB"
+        },
+        {
+          "id": "attr_004",
+          "name": "Color",
+          "value": "Titanio Natural"
+        },
+        {
+          "id": "attr_005",
+          "name": "Tamaño de pantalla",
+          "value": "6.7 pulgadas"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_001",
+          "text": "¿El producto incluye cargador y auriculares?",
+          "dateCreated": "2024-01-15T10:30:00Z",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, incluye cargador USB-C y auriculares Lightning.",
+            "dateCreated": "2024-01-15T14:20:00Z"
+          }
+        },
+        {
+          "id": "q_002",
+          "text": "¿Hacen envíos a todo el país?",
+          "dateCreated": "2024-01-14T16:45:00Z",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, realizamos envíos a todo el país con Mercado Envíos.",
+            "dateCreated": "2024-01-14T18:30:00Z"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev_001",
+          "rating": 5,
+          "comment": "Excelente producto, llegó en perfecto estado y muy rápido. La calidad es increíble.",
+          "dateCreated": "2024-01-10T16:45:00Z",
+          "userId": "user_12345"
+        },
+        {
+          "id": "rev_002",
+          "rating": 4,
+          "comment": "Muy bueno, solo que el envío tardó un poco más de lo esperado.",
+          "dateCreated": "2024-01-08T12:20:00Z",
+          "userId": "user_67890"
+        }
+      ]
+    },
+    {
+      "id": "MLB987654321",
+      "title": "Samsung Galaxy S24 Ultra 512GB Negro Titanio",
+      "price": {
+        "amount": 899999.99,
+        "currency": "ARS"
+      },
+      "condition": "new",
+      "status": "active",
+      "listingType": "free_market",
+      "categoryId": "MLA1055",
+      "thumbnail": "http://http2.mlstatic.com/D_987654321-O.jpg",
+      "permalink": "https://articulo.mercadolibre.com.ar/MLB-987654321-samsung-galaxy-s24-ultra-512gb-negro-titanio-_JM",
+      "seller": {
+        "id": "987654321",
+        "nickname": "SAMSUNG_STORE",
+        "isOfficialStore": true,
+        "rating": {
+          "average": 4.6,
+          "total": 8930
+        },
+        "location": {
+          "city": "Córdoba",
+          "state": "Córdoba",
+          "country": "Argentina"
+        }
+      },
+      "availableQuantity": 15,
+      "soldQuantity": 890,
+      "freeShipping": true,
+      "acceptsMercadopago": true,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment"
+      ],
+      "images": [
+        {
+          "id": "img_004",
+          "url": "http://http2.mlstatic.com/D_987654321-O.jpg",
+          "alt": "Samsung Galaxy S24 Ultra - Vista frontal",
+          "isPrimary": true
+        },
+        {
+          "id": "img_005",
+          "url": "http://http2.mlstatic.com/D_987654321-1.jpg",
+          "alt": "Samsung Galaxy S24 Ultra - Vista trasera",
+          "isPrimary": false
+        }
+      ],
+      "attributes": [
+        {
+          "id": "attr_006",
+          "name": "Marca",
+          "value": "Samsung"
+        },
+        {
+          "id": "attr_007",
+          "name": "Modelo",
+          "value": "Galaxy S24 Ultra"
+        },
+        {
+          "id": "attr_008",
+          "name": "Capacidad de almacenamiento",
+          "value": "512 GB"
+        },
+        {
+          "id": "attr_009",
+          "name": "Color",
+          "value": "Negro Titanio"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_003",
+          "text": "¿Incluye S Pen?",
+          "dateCreated": "2024-01-12T09:15:00Z",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, incluye el S Pen en la caja.",
+            "dateCreated": "2024-01-12T11:30:00Z"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev_003",
+          "rating": 5,
+          "comment": "Increíble cámara y rendimiento. El S Pen es muy útil.",
+          "dateCreated": "2024-01-09T14:20:00Z",
+          "userId": "user_11111"
+        }
+      ]
+    },
+    {
+      "id": "MLB456789123",
+      "title": "MacBook Pro 14 pulgadas M3 Pro 512GB Gris Espacial",
+      "price": {
+        "amount": 2499999.99,
+        "currency": "ARS"
+      },
+      "condition": "new",
+      "status": "active",
+      "listingType": "gold_special",
+      "categoryId": "MLA1652",
+      "thumbnail": "http://http2.mlstatic.com/D_456789123-O.jpg",
+      "permalink": "https://articulo.mercadolibre.com.ar/MLB-456789123-macbook-pro-14-pulgadas-m3-pro-512gb-gris-espacial-_JM",
+      "seller": {
+        "id": "123456789",
+        "nickname": "APPLE_OFFICIAL",
+        "isOfficialStore": true,
+        "rating": {
+          "average": 4.8,
+          "total": 15420
+        },
+        "location": {
+          "city": "Buenos Aires",
+          "state": "Capital Federal",
+          "country": "Argentina"
+        }
+      },
+      "availableQuantity": 8,
+      "soldQuantity": 320,
+      "freeShipping": true,
+      "acceptsMercadopago": true,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment",
+        "cart_eligible"
+      ],
+      "images": [
+        {
+          "id": "img_006",
+          "url": "http://http2.mlstatic.com/D_456789123-O.jpg",
+          "alt": "MacBook Pro 14 - Vista frontal",
+          "isPrimary": true
+        },
+        {
+          "id": "img_007",
+          "url": "http://http2.mlstatic.com/D_456789123-1.jpg",
+          "alt": "MacBook Pro 14 - Vista lateral",
+          "isPrimary": false
+        }
+      ],
+      "attributes": [
+        {
+          "id": "attr_010",
+          "name": "Marca",
+          "value": "Apple"
+        },
+        {
+          "id": "attr_011",
+          "name": "Modelo",
+          "value": "MacBook Pro 14"
+        },
+        {
+          "id": "attr_012",
+          "name": "Procesador",
+          "value": "M3 Pro"
+        },
+        {
+          "id": "attr_013",
+          "name": "Capacidad de almacenamiento",
+          "value": "512 GB"
+        },
+        {
+          "id": "attr_014",
+          "name": "Color",
+          "value": "Gris Espacial"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_004",
+          "text": "¿Incluye adaptador de corriente?",
+          "dateCreated": "2024-01-11T15:30:00Z",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, incluye el adaptador de corriente MagSafe de 67W.",
+            "dateCreated": "2024-01-11T17:45:00Z"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev_004",
+          "rating": 5,
+          "comment": "Excelente rendimiento y batería. Perfecto para trabajo profesional.",
+          "dateCreated": "2024-01-07T10:15:00Z",
+          "userId": "user_22222"
+        }
+      ]
+    },
+    {
+      "id": "MLB789123456",
+      "title": "PlayStation 5 825GB + God of War Ragnarök",
+      "price": {
+        "amount": 599999.99,
+        "currency": "ARS"
+      },
+      "condition": "new",
+      "status": "active",
+      "listingType": "free_market",
+      "categoryId": "MLA1144",
+      "thumbnail": "http://http2.mlstatic.com/D_789123456-O.jpg",
+      "permalink": "https://articulo.mercadolibre.com.ar/MLB-789123456-playstation-5-825gb-god-of-war-ragnarok-_JM",
+      "seller": {
+        "id": "555666777",
+        "nickname": "GAMING_WORLD",
+        "isOfficialStore": false,
+        "rating": {
+          "average": 4.4,
+          "total": 2340
+        },
+        "location": {
+          "city": "Rosario",
+          "state": "Santa Fe",
+          "country": "Argentina"
+        }
+      },
+      "availableQuantity": 12,
+      "soldQuantity": 180,
+      "freeShipping": false,
+      "acceptsMercadopago": true,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment"
+      ],
+      "images": [
+        {
+          "id": "img_008",
+          "url": "http://http2.mlstatic.com/D_789123456-O.jpg",
+          "alt": "PlayStation 5 - Consola",
+          "isPrimary": true
+        },
+        {
+          "id": "img_009",
+          "url": "http://http2.mlstatic.com/D_789123456-1.jpg",
+          "alt": "PlayStation 5 - Control DualSense",
+          "isPrimary": false
+        }
+      ],
+      "attributes": [
+        {
+          "id": "attr_015",
+          "name": "Marca",
+          "value": "Sony"
+        },
+        {
+          "id": "attr_016",
+          "name": "Modelo",
+          "value": "PlayStation 5"
+        },
+        {
+          "id": "attr_017",
+          "name": "Capacidad de almacenamiento",
+          "value": "825 GB"
+        },
+        {
+          "id": "attr_018",
+          "name": "Juego incluido",
+          "value": "God of War Ragnarök"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_005",
+          "text": "¿Incluye control y cables?",
+          "dateCreated": "2024-01-13T11:20:00Z",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, incluye control DualSense, cable HDMI y cable de alimentación.",
+            "dateCreated": "2024-01-13T13:15:00Z"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev_005",
+          "rating": 5,
+          "comment": "Excelente consola, gráficos increíbles y el juego incluido es espectacular.",
+          "dateCreated": "2024-01-06T19:30:00Z",
+          "userId": "user_33333"
+        }
+      ]
+    },
+    {
+      "id": "MLB321654987",
+      "title": "AirPods Pro 2da Generación con Estuche de Carga MagSafe",
+      "price": {
+        "amount": 299999.99,
+        "currency": "ARS"
+      },
+      "condition": "new",
+      "status": "active",
+      "listingType": "free_market",
+      "categoryId": "MLA1276",
+      "thumbnail": "http://http2.mlstatic.com/D_321654987-O.jpg",
+      "permalink": "https://articulo.mercadolibre.com.ar/MLB-321654987-airpods-pro-2da-generacion-estuche-carga-magsafe-_JM",
+      "seller": {
+        "id": "123456789",
+        "nickname": "APPLE_OFFICIAL",
+        "isOfficialStore": true,
+        "rating": {
+          "average": 4.8,
+          "total": 15420
+        },
+        "location": {
+          "city": "Buenos Aires",
+          "state": "Capital Federal",
+          "country": "Argentina"
+        }
+      },
+      "availableQuantity": 50,
+      "soldQuantity": 2100,
+      "freeShipping": true,
+      "acceptsMercadopago": true,
+      "tags": [
+        "good_quality_picture",
+        "immediate_payment",
+        "cart_eligible"
+      ],
+      "images": [
+        {
+          "id": "img_010",
+          "url": "http://http2.mlstatic.com/D_321654987-O.jpg",
+          "alt": "AirPods Pro 2da Gen - Estuche",
+          "isPrimary": true
+        },
+        {
+          "id": "img_011",
+          "url": "http://http2.mlstatic.com/D_321654987-1.jpg",
+          "alt": "AirPods Pro 2da Gen - Auriculares",
+          "isPrimary": false
+        }
+      ],
+      "attributes": [
+        {
+          "id": "attr_019",
+          "name": "Marca",
+          "value": "Apple"
+        },
+        {
+          "id": "attr_020",
+          "name": "Modelo",
+          "value": "AirPods Pro 2da Generación"
+        },
+        {
+          "id": "attr_021",
+          "name": "Tipo de conexión",
+          "value": "Bluetooth"
+        },
+        {
+          "id": "attr_022",
+          "name": "Cancelación de ruido",
+          "value": "Sí"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q_006",
+          "text": "¿Incluye todos los tips de silicona?",
+          "dateCreated": "2024-01-14T08:45:00Z",
+          "status": "answered",
+          "answer": {
+            "text": "Sí, incluye tips de silicona en 3 tamaños (S, M, L).",
+            "dateCreated": "2024-01-14T10:20:00Z"
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev_006",
+          "rating": 5,
+          "comment": "Excelente calidad de sonido y cancelación de ruido. Muy cómodos.",
+          "dateCreated": "2024-01-05T16:10:00Z",
+          "userId": "user_44444"
+        },
+        {
+          "id": "rev_007",
+          "rating": 4,
+          "comment": "Muy buenos, solo que la batería podría durar un poco más.",
+          "dateCreated": "2024-01-04T12:30:00Z",
+          "userId": "user_55555"
+        }
+      ]
+    }
+  ]
+}

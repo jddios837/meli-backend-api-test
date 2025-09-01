@@ -140,22 +140,38 @@ public static class SimpleProductMapper
         var productId = ProductId.From(dataModel.Id);
         var sellerId = SellerId.From(dataModel.SellerId);
         var price = Money.Create(dataModel.Price.Amount, dataModel.Price.Currency);
-        var condition = Enum.Parse<ProductCondition>(dataModel.Condition);
-        var listingType = Enum.Parse<ListingType>(dataModel.ListingType);
+        var condition = ParseProductCondition(dataModel.Condition);
+        var listingType = ParseListingType(dataModel.ListingType);
 
-        // Crear el producto usando el factory method disponible
-        var product = Product.Create(
-            dataModel.Title,
-            dataModel.Description,
-            price,
-            condition,
-            sellerId,
-            dataModel.CategoryId,
-            dataModel.CategoryName,
-            listingType
-        );
+        try
+        {
+            // Crear el producto usando el factory method disponible
+            var product = Product.Create(
+                dataModel.Title,
+                dataModel.Description,
+                price,
+                condition,
+                sellerId,
+                dataModel.CategoryId,
+                dataModel.CategoryName,
+                listingType
+            );
 
-        return product;
+            // Configurar el status desde el JSON
+            if (Enum.TryParse<ProductStatus>(dataModel.Status, true, out var status))
+            {
+                product.SetStatus(status);
+            }
+
+            // Mapear entidades relacionadas de forma segura
+            MapRelatedEntities(product, dataModel);
+
+            return product;
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException($"Error al mapear producto {dataModel.Id}: {ex.Message}", ex);
+        }
     }
 
     /// <summary>
@@ -195,5 +211,68 @@ public static class SimpleProductMapper
         tags.Add(categoryName.ToLower());
 
         return tags.Distinct().ToList();
+    }
+
+    /// <summary>
+    /// Parsea el tipo de publicación desde el JSON
+    /// </summary>
+    private static ListingType ParseListingType(string listingType)
+    {
+        return listingType.ToLower() switch
+        {
+            "free_market" => ListingType.FreeMarket,
+            "gold" => ListingType.Gold,
+            "gold_pro" => ListingType.GoldPro,
+            "gold_special" => ListingType.GoldSpecial,
+            "official_store" => ListingType.OfficialStore,
+            _ => Enum.TryParse<ListingType>(listingType, true, out var result) ? result : ListingType.FreeMarket
+        };
+    }
+
+    /// <summary>
+    /// Parsea la condición del producto desde el JSON
+    /// </summary>
+    private static ProductCondition ParseProductCondition(string condition)
+    {
+        return condition.ToLower() switch
+        {
+            "new" => ProductCondition.New,
+            "used" => ProductCondition.Used,
+            "refurbished" => ProductCondition.Refurbished,
+            _ => Enum.TryParse<ProductCondition>(condition, true, out var result) ? result : ProductCondition.New
+        };
+    }
+
+    /// <summary>
+    /// Mapea las entidades relacionadas de forma segura
+    /// </summary>
+    private static void MapRelatedEntities(Product product, ProductDataModel dataModel)
+    {
+        try
+        {
+            // Mapear imágenes
+            foreach (var imageData in dataModel.Images ?? new List<ProductImageDataModel>())
+            {
+                product.AddImage(imageData.Url, imageData.Alt, imageData.IsPrimary);
+            }
+
+            // Mapear atributos
+            foreach (var attrData in dataModel.Attributes ?? new List<ProductAttributeDataModel>())
+            {
+                product.AddAttribute(attrData.Name, attrData.Value);
+            }
+
+            // Mapear marca y modelo si están disponibles
+            if (!string.IsNullOrEmpty(dataModel.Brand) || !string.IsNullOrEmpty(dataModel.Model))
+            {
+                product.SetBrandAndModel(dataModel.Brand, dataModel.Model);
+            }
+        }
+        catch (Exception ex)
+        {
+            // Log el error pero no fallar el mapeo completo
+            // En un entorno de producción, esto debería usar un logger real
+            Console.WriteLine($"Warning: Error al mapear entidades relacionadas para producto {dataModel.Id}: {ex.Message}");
+        }
     }
 }

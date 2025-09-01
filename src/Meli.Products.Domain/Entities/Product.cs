@@ -289,6 +289,15 @@ public class Product : AggregateRoot<ProductId>
         LastModified = DateTimeOffset.UtcNow;
     }
 
+    /// <summary>
+    /// Establece el status del producto (para mapeo desde JSON)
+    /// </summary>
+    public void SetStatus(ProductStatus status)
+    {
+        Status = status;
+        LastModified = DateTimeOffset.UtcNow;
+    }
+
     // Propiedades calculadas útiles
     public bool IsAvailable => Status.IsAvailableForPurchase() && AvailableQuantity > 0;
     public bool IsVisible => Status.IsVisibleInSearch();

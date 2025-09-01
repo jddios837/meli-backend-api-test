@@ -53,7 +53,12 @@ builder.Services.AddSwaggerGen(c =>
     c.SwaggerDoc("v1", new() { 
         Title = "Meli Products API", 
         Version = "v1",
-        Description = "API para catálogo de productos estilo MercadoLibre (solo lectura)"
+        Description = "API para catálogo de productos estilo MercadoLibre (solo lectura)",
+        Contact = new Microsoft.OpenApi.Models.OpenApiContact
+        {
+            Name = "Meli Products Team",
+            Email = "products@meli.com"
+        }
     });
     
     // Include XML comments
@@ -63,6 +68,20 @@ builder.Services.AddSwaggerGen(c =>
     {
         c.IncludeXmlComments(xmlPath);
     }
+    
+    // Add examples and better documentation
+    c.UseInlineDefinitionsForEnums();
+    c.SchemaFilter<Meli.Products.API.Infrastructure.Swagger.SwaggerExamplesSchemaFilter>();
+    
+    // Add security scheme (for future use)
+    c.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    {
+        Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
+        Name = "Authorization",
+        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+        Type = Microsoft.OpenApi.Models.SecuritySchemeType.ApiKey,
+        Scheme = "Bearer"
+    });
 });
 
 var app = builder.Build();
@@ -73,7 +92,18 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "Meli Products API v1");
+        c.RoutePrefix = string.Empty; // Set Swagger UI at the app's root
+        c.DocumentTitle = "Meli Products API";
+        c.DefaultModelsExpandDepth(-1); // Hide models section
+        c.DisplayRequestDuration();
+        c.EnableDeepLinking();
+        c.EnableFilter();
+        c.ShowExtensions();
+        c.EnableValidator();
+    });
     app.UseCors("DevelopmentPolicy");
 }
 

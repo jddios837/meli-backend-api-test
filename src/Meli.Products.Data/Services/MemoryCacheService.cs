@@ -152,7 +152,8 @@ public class MemoryCacheService : ICacheService, IDisposable
             {
                 AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(expirationMinutes),
                 SlidingExpiration = TimeSpan.FromMinutes(Math.Min(expirationMinutes / 2, _options.MaxSlidingExpirationMinutes)),
-                Priority = CacheItemPriority.Normal
+                Priority = CacheItemPriority.Normal,
+                Size = 1 // Especificar tamaño para cada entrada cuando SizeLimit está configurado
             };
 
             // Callback para limpiar la clave cuando expire
@@ -189,7 +190,8 @@ public class MemoryCacheService : ICacheService, IDisposable
             var options = new MemoryCacheEntryOptions
             {
                 AbsoluteExpiration = absoluteExpiration,
-                Priority = CacheItemPriority.Normal
+                Priority = CacheItemPriority.Normal,
+                Size = 1 // Especificar tamaño para cada entrada cuando SizeLimit está configurado
             };
 
             // Callback para limpiar la clave cuando expire
