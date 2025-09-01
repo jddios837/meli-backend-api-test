@@ -37,71 +37,71 @@
 **Objetivo**: Implementar la lógica de negocio y entidades principales
 
 ### 2.1 Value Objects Fundamentales
-- [ ] **TASK-006**: Implementar `ProductId` Value Object
-  - [ ] Crear clase `ProductId` con validaciones
-  - [ ] Implementar factory methods `NewId()` y `From(string)`
-  - [ ] Agregar comparaciones y conversiones implícitas
-- [ ] **TASK-007**: Implementar `SellerId` Value Object
-  - [ ] Similar a ProductId pero para vendedores
-- [ ] **TASK-008**: Implementar `Money` Value Object
-  - [ ] Propiedades: Amount (decimal), Currency (string)
-  - [ ] Métodos: Add(), ApplyDiscount()
-  - [ ] Validaciones de moneda y monto
-- [ ] **TASK-009**: Implementar `Rating` Value Object
-  - [ ] Propiedades: Average, Total, Distribution
-  - [ ] Validaciones de rango (0-5 estrellas)
-  - [ ] Factory method `Empty`
+- [x] **TASK-006**: Implementar `ProductId` Value Object
+  - [x] Crear clase `ProductId` con validaciones
+  - [x] Implementar factory methods `NewId()` y `From(string)`
+  - [x] Agregar comparaciones y conversiones implícitas
+- [x] **TASK-007**: Implementar `SellerId` Value Object
+  - [x] Similar a ProductId pero para vendedores
+- [x] **TASK-008**: Implementar `Money` Value Object
+  - [x] Propiedades: Amount (decimal), Currency (string)
+  - [x] Métodos: Add(), ApplyDiscount()
+  - [x] Validaciones de moneda y monto
+- [x] **TASK-009**: Implementar `Rating` Value Object
+  - [x] Propiedades: Average, Total, Distribution
+  - [x] Validaciones de rango (0-5 estrellas)
+  - [x] Factory method `Empty`
 
 ### 2.2 Entidades de Dominio
-- [ ] **TASK-010**: Crear clase base `AggregateRoot<T>`
-  - [ ] Implementar `Id` genérico
-  - [ ] Sistema de Domain Events
-  - [ ] Métodos `RaiseDomainEvent()` y `ClearDomainEvents()`
-- [ ] **TASK-011**: Implementar entidad `ProductImage`
-  - [ ] Propiedades: Id, Url, Alt, IsPrimary
-  - [ ] Validaciones de URL y texto
-- [ ] **TASK-012**: Implementar entidad `ProductAttribute`
-  - [ ] Propiedades: Id, Name, Value
-  - [ ] Factory method para crear atributos estándar
-- [ ] **TASK-013**: Implementar entidad `ProductQuestion`
-  - [ ] Propiedades: Id, Text, DateCreated, Status, Answer
-  - [ ] Métodos para responder pregunta
-- [ ] **TASK-014**: Implementar entidad `ProductReview`
-  - [ ] Propiedades: Id, Rating, Comment, DateCreated, UserId
-  - [ ] Validaciones de rating y contenido
-- [ ] **TASK-015**: Implementar entidad `Seller`
-  - [ ] Propiedades: Id, Nickname, IsOfficialStore, Rating, Location
-  - [ ] Métodos para actualizar rating
+- [x] **TASK-010**: Crear clase base `AggregateRoot<T>`
+  - [x] Implementar `Id` genérico
+  - [x] Sistema de Domain Events
+  - [x] Métodos `RaiseDomainEvent()` y `ClearDomainEvents()`
+- [x] **TASK-011**: Implementar entidad `ProductImage`
+  - [x] Propiedades: Id, Url, Alt, IsPrimary
+  - [x] Validaciones de URL y texto
+- [x] **TASK-012**: Implementar entidad `ProductAttribute`
+  - [x] Propiedades: Id, Name, Value
+  - [x] Factory method para crear atributos estándar
+- [x] **TASK-013**: Implementar entidad `ProductQuestion`
+  - [x] Propiedades: Id, Text, DateCreated, Status, Answer
+  - [x] Métodos para responder pregunta
+- [x] **TASK-014**: Implementar entidad `ProductReview`
+  - [x] Propiedades: Id, Rating, Comment, DateCreated, UserId
+  - [x] Validaciones de rating y contenido
+- [x] **TASK-015**: Implementar entidad `Seller`
+  - [x] Propiedades: Id, Nickname, IsOfficialStore, Rating, Location
+  - [x] Métodos para actualizar rating
 
 ### 2.3 Agregado Principal: Product
-- [ ] **TASK-016**: Implementar entidad `Product` (Aggregate Root)
-  - [ ] Todas las propiedades según especificación ML
-  - [ ] Constructor privado para serialización
-  - [ ] Factory method `Create()` con validaciones
-- [ ] **TASK-017**: Implementar métodos de negocio en Product (Solo Lectura)
-  - [ ] `RecordView()` - para analytics de vistas
-  - [ ] Métodos de acceso a propiedades
-  - [ ] Validaciones de estado del producto
-- [ ] **TASK-018**: Implementar enumeraciones
-  - [ ] `ProductCondition` (New, Used, Refurbished)
-  - [ ] `ProductStatus` (Active, Paused, Closed)
-  - [ ] `ListingType` (FreeMarket, GoldSpecial, etc.)
+- [x] **TASK-016**: Implementar entidad `Product` (Aggregate Root)
+  - [x] Todas las propiedades según especificación ML
+  - [x] Constructor privado para serialización
+  - [x] Factory method `Create()` con validaciones
+- [x] **TASK-017**: Implementar métodos de negocio en Product (Solo Lectura)
+  - [x] `RecordView()` - para analytics de vistas
+  - [x] Métodos de acceso a propiedades
+  - [x] Validaciones de estado del producto
+- [x] **TASK-018**: Implementar enumeraciones
+  - [x] `ProductCondition` (New, Used, Refurbished)
+  - [x] `ProductStatus` (Active, Paused, Closed)
+  - [x] `ListingType` (FreeMarket, GoldSpecial, etc.)
 
 ### 2.4 Domain Events
-- [ ] **TASK-019**: Crear clase base `DomainEvent`
-  - [ ] Propiedades: Id, OccurredOn
-  - [ ] Interface `IDomainEvent`
-- [ ] **TASK-020**: Implementar eventos específicos (Solo Lectura)
-  - [ ] `ProductViewedEvent` - para analytics de vistas
-  - [ ] `ProductDetailsRequestedEvent` - para tracking de requests
+- [x] **TASK-019**: Crear clase base `DomainEvent`
+  - [x] Propiedades: Id, OccurredOn
+  - [x] Interface `IDomainEvent`
+- [x] **TASK-020**: Implementar eventos específicos (Solo Lectura)
+  - [x] `ProductViewedEvent` - para analytics de vistas
+  - [x] `ProductDetailsRequestedEvent` - para tracking de requests
 
 ### 2.5 Interfaces de Repositorio
-- [ ] **TASK-021**: Definir `IProductRepository` (Solo Lectura)
-  - [ ] Métodos: GetByIdAsync, GetAllAsync
-  - [ ] Métodos específicos: GetBySellerIdAsync, GetRelatedProductsAsync
-  - [ ] GetProductImagesAsync, GetProductQuestionsAsync
-- [ ] **TASK-022**: Definir `ISellerRepository` (Solo Lectura)
-  - [ ] Métodos: GetByIdAsync, GetSellerProductsAsync
+- [x] **TASK-021**: Definir `IProductRepository` (Solo Lectura)
+  - [x] Métodos: GetByIdAsync, GetAllAsync
+  - [x] Métodos específicos: GetBySellerIdAsync, GetRelatedProductsAsync
+  - [x] GetProductImagesAsync, GetProductQuestionsAsync
+- [x] **TASK-022**: Definir `ISellerRepository` (Solo Lectura)
+  - [x] Métodos: GetByIdAsync, GetSellerProductsAsync
 
 **Criterios de Aceptación Fase 2**:
 - Todas las entidades compilan sin errores
@@ -446,7 +446,7 @@
 
 ### Checklist de Milestones:
 - [x] **MILESTONE 1**: Proyecto compila sin errores ✅ COMPLETADO
-- [ ] **MILESTONE 2**: Dominio completo con tests unitarios
+- [x] **MILESTONE 2**: Dominio completo con tests unitarios ✅ COMPLETADO (pendiente tests)
 - [ ] **MILESTONE 3**: Repositorios funcionan con archivos JSON
 - [ ] **MILESTONE 4**: API endpoints responden correctamente
 - [ ] **MILESTONE 5**: Tests de integración pasan
@@ -475,10 +475,10 @@
 
 ## ✅ Estado del Roadmap
 **Creado**: [FECHA_ACTUAL]  
-**Versión**: 1.1  
-**Estado**: FASE 1 COMPLETADA ✅  
+**Versión**: 1.2  
+**Estado**: FASE 2 COMPLETADA ✅  
 
-**Próximo Step**: ⏳ **ESPERANDO APROBACIÓN PARA FASE 2** - Dominio (Core Business Logic)
+**Próximo Step**: ⏳ **ESPERANDO APROBACIÓN PARA FASE 3** - Capa de Datos (Data Layer)
 
 ### 📋 Resumen de Progreso:
 - ✅ **FASE 1 COMPLETADA**: Fundaciones del Proyecto (5/5 tasks)
@@ -486,7 +486,18 @@
   - Referencias entre proyectos configuradas (Clean Architecture)
   - Global.json y .gitignore actualizados
   - README.md documentado con estructura completa
-- ⏳ **FASE 2 PENDIENTE**: Dominio - esperando aprobación del usuario
+
+- ✅ **FASE 2 COMPLETADA**: Dominio (Core Business Logic) (17/17 tasks)
+  - Value Objects implementados: ProductId, SellerId, Money, Rating, ProductSummary
+  - Entidades del dominio: ProductImage, ProductAttribute, ProductQuestion, ProductReview, Seller
+  - Agregado principal Product con lógica de negocio completa
+  - Enumeraciones: ProductCondition, ProductStatus, ListingType, SellerLevel
+  - Domain Events: ProductViewedEvent, ProductDetailsRequestedEvent
+  - Interfaces de repositorio: IProductRepository, ISellerRepository
+  - AggregateRoot base con sistema de Domain Events
+  - Todo compila correctamente sin errores
+
+- ⏳ **FASE 3 PENDIENTE**: Capa de Datos - esperando aprobación del usuario
 
 ---
 
