@@ -1,0 +1,6 @@
+@Meli.Products.API_HostAddress = http://localhost:5281
+
+GET {{Meli.Products.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

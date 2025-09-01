@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{889C64D5-98F0-4802-8EDC-B5F1CFF646B5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{A68C462E-6076-4014-B183-8FFBDC763D36}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meli.Products.API", "src\Meli.Products.API\Meli.Products.API.csproj", "{C488B14D-45ED-4272-98C3-51E90D1A8709}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meli.Products.Data", "src\Meli.Products.Data\Meli.Products.Data.csproj", "{CEBAFD1E-F70B-42B8-AA95-8142AA1BEF5C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meli.Products.Domain", "src\Meli.Products.Domain\Meli.Products.Domain.csproj", "{4BA90A54-CC73-4F8B-A97B-FC83658A8763}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meli.Products.API.IntegrationTests", "test\Meli.Products.API.IntegrationTests\Meli.Products.API.IntegrationTests.csproj", "{BED6697B-9721-464C-907E-1E124D6D6C53}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Meli.Products.API.UnitTests", "test\Meli.Products.API.UnitTests\Meli.Products.API.UnitTests.csproj", "{41A014FB-3499-4670-A615-D4251A6162FE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C488B14D-45ED-4272-98C3-51E90D1A8709}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C488B14D-45ED-4272-98C3-51E90D1A8709}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C488B14D-45ED-4272-98C3-51E90D1A8709}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C488B14D-45ED-4272-98C3-51E90D1A8709}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CEBAFD1E-F70B-42B8-AA95-8142AA1BEF5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CEBAFD1E-F70B-42B8-AA95-8142AA1BEF5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CEBAFD1E-F70B-42B8-AA95-8142AA1BEF5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CEBAFD1E-F70B-42B8-AA95-8142AA1BEF5C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4BA90A54-CC73-4F8B-A97B-FC83658A8763}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BA90A54-CC73-4F8B-A97B-FC83658A8763}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BA90A54-CC73-4F8B-A97B-FC83658A8763}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BA90A54-CC73-4F8B-A97B-FC83658A8763}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BED6697B-9721-464C-907E-1E124D6D6C53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BED6697B-9721-464C-907E-1E124D6D6C53}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BED6697B-9721-464C-907E-1E124D6D6C53}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BED6697B-9721-464C-907E-1E124D6D6C53}.Release|Any CPU.Build.0 = Release|Any CPU
+		{41A014FB-3499-4670-A615-D4251A6162FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41A014FB-3499-4670-A615-D4251A6162FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41A014FB-3499-4670-A615-D4251A6162FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41A014FB-3499-4670-A615-D4251A6162FE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C488B14D-45ED-4272-98C3-51E90D1A8709} = {889C64D5-98F0-4802-8EDC-B5F1CFF646B5}
+		{CEBAFD1E-F70B-42B8-AA95-8142AA1BEF5C} = {889C64D5-98F0-4802-8EDC-B5F1CFF646B5}
+		{4BA90A54-CC73-4F8B-A97B-FC83658A8763} = {889C64D5-98F0-4802-8EDC-B5F1CFF646B5}
+		{BED6697B-9721-464C-907E-1E124D6D6C53} = {A68C462E-6076-4014-B183-8FFBDC763D36}
+		{41A014FB-3499-4670-A615-D4251A6162FE} = {A68C462E-6076-4014-B183-8FFBDC763D36}
+	EndGlobalSection
+EndGlobal
