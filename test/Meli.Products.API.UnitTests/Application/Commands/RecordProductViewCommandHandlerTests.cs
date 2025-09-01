@@ -43,7 +43,7 @@ public class RecordProductViewCommandHandlerTests
         var initialViewCount = product.ViewCount;
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(product);
 
         // Act
@@ -55,7 +55,7 @@ public class RecordProductViewCommandHandlerTests
         product.DomainEvents.Should().HaveCount(1);
         product.DomainEvents.First().Should().BeOfType<Meli.Products.Domain.Events.ProductViewedEvent>();
 
-        _mockProductRepository.Verify(x => x.GetByIdAsync(productId), Times.Once);
+        _mockProductRepository.Verify(x => x.GetByIdAsync(productId, It.IsAny<CancellationToken>()), Times.Once);
         
         // Verify logging
         _mockLogger.Verify(
@@ -75,7 +75,7 @@ public class RecordProductViewCommandHandlerTests
         var command = new RecordProductViewCommand("MLB999999999", "Mozilla/5.0");
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Product?)null);
 
         // Act
@@ -84,7 +84,7 @@ public class RecordProductViewCommandHandlerTests
         // Assert
         result.Should().BeFalse();
 
-        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Once);
         
         // Verify warning log
         _mockLogger.Verify(
@@ -116,7 +116,7 @@ public class RecordProductViewCommandHandlerTests
         );
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(product);
 
         // Act
@@ -145,7 +145,7 @@ public class RecordProductViewCommandHandlerTests
         var exception = new InvalidOperationException("Database connection failed");
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(exception);
 
         // Act
@@ -154,7 +154,7 @@ public class RecordProductViewCommandHandlerTests
         // Assert
         result.Should().BeFalse();
 
-        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Once);
         
         // Verify error log
         _mockLogger.Verify(
@@ -182,7 +182,7 @@ public class RecordProductViewCommandHandlerTests
         // Assert
         result.Should().BeFalse();
 
-        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>()), Times.Never);
+        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Never);
         
         // Verify error log
         _mockLogger.Verify(
@@ -214,7 +214,7 @@ public class RecordProductViewCommandHandlerTests
         );
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(product);
 
         // Act
@@ -225,7 +225,7 @@ public class RecordProductViewCommandHandlerTests
         
         var domainEvent = product.DomainEvents.First() as Meli.Products.Domain.Events.ProductViewedEvent;
         domainEvent.Should().NotBeNull();
-        domainEvent!.ProductId.Should().Be(productId);
+        domainEvent!.ProductId.Should().Be(product.Id);
         domainEvent.SellerId.Should().Be(sellerId);
         domainEvent.ViewSource.Should().Be("direct"); // Default value
         domainEvent.OccurredOn.Should().BeCloseTo(DateTimeOffset.UtcNow, TimeSpan.FromSeconds(5));
@@ -255,7 +255,7 @@ public class RecordProductViewCommandHandlerTests
         var initialViewCount = product.ViewCount; // Should be 2
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(product);
 
         // Act

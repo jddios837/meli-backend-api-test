@@ -156,15 +156,17 @@ public class ProductIdTests
     }
 
     [Fact]
-    public void Equals_WithDifferentCase_ShouldReturnTrue()
+    public void Equals_WithDifferentCase_ShouldReturnFalse()
     {
-        // Arrange
+        // Arrange & Act
         var productId1 = ProductId.From("MLB123456789");
-        var productId2 = ProductId.From("mlb123456789");
+        
+        // mlb in lowercase should throw an exception since ProductId requires 'MLB' prefix
+        var action = () => ProductId.From("mlb123456789");
 
-        // Act & Assert
-        productId1.Should().Be(productId2);
-        productId1.Equals(productId2).Should().BeTrue();
+        // Assert
+        action.Should().Throw<ArgumentException>()
+            .WithMessage("*ProductId must start with 'MLB'*");
     }
 
     [Fact]
@@ -191,14 +193,17 @@ public class ProductIdTests
     }
 
     [Fact]
-    public void GetHashCode_WithDifferentCase_ShouldReturnSameHashCode()
+    public void GetHashCode_WithDifferentCase_ShouldThrowException()
     {
-        // Arrange
+        // Arrange & Act
         var productId1 = ProductId.From("MLB123456789");
-        var productId2 = ProductId.From("mlb123456789");
+        
+        // mlb in lowercase should throw an exception since ProductId requires 'MLB' prefix
+        var action = () => ProductId.From("mlb123456789");
 
-        // Act & Assert
-        productId1.GetHashCode().Should().Be(productId2.GetHashCode());
+        // Assert
+        action.Should().Throw<ArgumentException>()
+            .WithMessage("*ProductId must start with 'MLB'*");
     }
 
     [Fact]

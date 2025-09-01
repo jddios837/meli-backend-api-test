@@ -34,12 +34,12 @@ public class GetAllProductsQueryHandlerTests
         
         var expectedDtos = new List<ProductSummaryDto>
         {
-            new() { Id = "MLB123456789", Title = "iPhone 15 Pro" },
-            new() { Id = "MLB123456790", Title = "Samsung Galaxy S24" }
+            new() { Id = "MLB123456789", Title = "iPhone 15 Pro", Seller = new SellerSummaryDto { Id = "123456789", Nickname = "TechStore" } },
+            new() { Id = "MLB123456790", Title = "Samsung Galaxy S24", Seller = new SellerSummaryDto { Id = "987654321", Nickname = "ElectroShop" } }
         };
 
         _mockProductRepository
-            .Setup(x => x.GetAllAsync())
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(products);
 
         _mockMapper
@@ -57,7 +57,7 @@ public class GetAllProductsQueryHandlerTests
         result.PageSize.Should().Be(2);
         result.TotalPages.Should().Be(2); // 3 items / 2 per page = 2 pages
 
-        _mockProductRepository.Verify(x => x.GetAllAsync(), Times.Once);
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -70,12 +70,12 @@ public class GetAllProductsQueryHandlerTests
         // Only products with CAT1 should be returned
         var expectedDtos = new List<ProductSummaryDto>
         {
-            new() { Id = "MLB123456789", Title = "iPhone 15 Pro" },
-            new() { Id = "MLB123456790", Title = "Samsung Galaxy S24" }
+            new() { Id = "MLB123456789", Title = "iPhone 15 Pro", Seller = new SellerSummaryDto { Id = "123456789", Nickname = "TechStore" } },
+            new() { Id = "MLB123456790", Title = "Samsung Galaxy S24", Seller = new SellerSummaryDto { Id = "987654321", Nickname = "ElectroShop" } }
         };
 
         _mockProductRepository
-            .Setup(x => x.GetAllAsync())
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(products);
 
         _mockMapper
@@ -90,7 +90,7 @@ public class GetAllProductsQueryHandlerTests
         result.Items.Should().HaveCount(2);
         result.TotalItems.Should().Be(2); // Only filtered products
 
-        _mockProductRepository.Verify(x => x.GetAllAsync(), Times.Once);
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -103,12 +103,12 @@ public class GetAllProductsQueryHandlerTests
         
         var expectedDtos = new List<ProductSummaryDto>
         {
-            new() { Id = "MLB123456789", Title = "iPhone 15 Pro" },
-            new() { Id = "MLB123456791", Title = "MacBook Pro" }
+            new() { Id = "MLB123456789", Title = "iPhone 15 Pro", Seller = new SellerSummaryDto { Id = "123456789", Nickname = "TechStore" } },
+            new() { Id = "MLB123456791", Title = "MacBook Pro", Seller = new SellerSummaryDto { Id = "123456789", Nickname = "TechStore" } }
         };
 
         _mockProductRepository
-            .Setup(x => x.GetAllAsync())
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(products);
 
         _mockMapper
@@ -123,7 +123,7 @@ public class GetAllProductsQueryHandlerTests
         result.Items.Should().HaveCount(2);
         result.TotalItems.Should().Be(2); // Only products from the specified seller
 
-        _mockProductRepository.Verify(x => x.GetAllAsync(), Times.Once);
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -135,11 +135,11 @@ public class GetAllProductsQueryHandlerTests
         
         var expectedDtos = new List<ProductSummaryDto>
         {
-            new() { Id = "MLB123456789", Title = "iPhone 15 Pro" }
+            new() { Id = "MLB123456789", Title = "iPhone 15 Pro", Seller = new SellerSummaryDto { Id = "123456789", Nickname = "TechStore" } }
         };
 
         _mockProductRepository
-            .Setup(x => x.GetAllAsync())
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(products);
 
         _mockMapper
@@ -154,7 +154,7 @@ public class GetAllProductsQueryHandlerTests
         result.Items.Should().HaveCount(1);
         result.TotalItems.Should().Be(1); // Only one product matches both filters
 
-        _mockProductRepository.Verify(x => x.GetAllAsync(), Times.Once);
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -166,11 +166,11 @@ public class GetAllProductsQueryHandlerTests
         
         var expectedDtos = new List<ProductSummaryDto>
         {
-            new() { Id = "MLB123456790", Title = "Samsung Galaxy S24" }
+            new() { Id = "MLB123456790", Title = "Samsung Galaxy S24", Seller = new SellerSummaryDto { Id = "987654321", Nickname = "ElectroShop" } }
         };
 
         _mockProductRepository
-            .Setup(x => x.GetAllAsync())
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(products);
 
         _mockMapper
@@ -188,7 +188,7 @@ public class GetAllProductsQueryHandlerTests
         result.TotalItems.Should().Be(3);
         result.TotalPages.Should().Be(3);
 
-        _mockProductRepository.Verify(x => x.GetAllAsync(), Times.Once);
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -199,7 +199,7 @@ public class GetAllProductsQueryHandlerTests
         var emptyProducts = new List<Product>();
 
         _mockProductRepository
-            .Setup(x => x.GetAllAsync())
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(emptyProducts);
 
         _mockMapper
@@ -216,7 +216,7 @@ public class GetAllProductsQueryHandlerTests
         result.PageNumber.Should().Be(1);
         result.TotalPages.Should().Be(0);
 
-        _mockProductRepository.Verify(x => x.GetAllAsync(), Times.Once);
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -227,7 +227,7 @@ public class GetAllProductsQueryHandlerTests
         var products = CreateTestProducts();
 
         _mockProductRepository
-            .Setup(x => x.GetAllAsync())
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(products);
 
         _mockMapper
@@ -242,11 +242,10 @@ public class GetAllProductsQueryHandlerTests
         result.Items.Should().BeEmpty();
         result.TotalItems.Should().Be(0);
 
-        _mockProductRepository.Verify(x => x.GetAllAsync(), Times.Once);
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Theory]
-    [InlineData("")]
     [InlineData("INVALID")]
     [InlineData("123")]
     public async Task Handle_WithInvalidSellerIdFormat_ShouldThrowArgumentException(string invalidSellerId)
@@ -256,7 +255,7 @@ public class GetAllProductsQueryHandlerTests
         var products = CreateTestProducts();
 
         _mockProductRepository
-            .Setup(x => x.GetAllAsync())
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(products);
 
         // Act & Assert
@@ -264,7 +263,38 @@ public class GetAllProductsQueryHandlerTests
         
         await action.Should().ThrowAsync<ArgumentException>();
 
-        _mockProductRepository.Verify(x => x.GetAllAsync(), Times.Once);
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task Handle_WithEmptySellerIdFilter_ShouldNotApplyFilter()
+    {
+        // Arrange
+        var query = new GetAllProductsQuery(SellerId: "");
+        var products = CreateTestProducts();
+        
+        var expectedDtos = new List<ProductSummaryDto>
+        {
+            new() { Id = "MLB123456789", Title = "iPhone 15 Pro", Seller = new SellerSummaryDto { Id = "123456789", Nickname = "TechStore" } },
+            new() { Id = "MLB123456790", Title = "Samsung Galaxy S24", Seller = new SellerSummaryDto { Id = "987654321", Nickname = "ElectroShop" } }
+        };
+
+        _mockProductRepository
+            .Setup(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(products);
+
+        _mockMapper
+            .Setup(x => x.Map<List<ProductSummaryDto>>(It.IsAny<IEnumerable<Product>>()))
+            .Returns(expectedDtos);
+
+        // Act
+        var result = await _handler.Handle(query, CancellationToken.None);
+
+        // Assert
+        result.Should().NotBeNull();
+        result.Items.Should().HaveCount(2);
+        
+        _mockProductRepository.Verify(x => x.GetAllAsync(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     private static List<Product> CreateTestProducts()

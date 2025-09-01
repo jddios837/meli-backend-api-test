@@ -35,7 +35,7 @@ public class GetProductQuestionsQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(questions);
 
         _mockMapper
@@ -52,7 +52,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.PageNumber.Should().Be(1);
         result.PageSize.Should().Be(2);
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
         _mockMapper.Verify(x => x.Map<List<ProductQuestionDto>>(It.IsAny<IEnumerable<ProductQuestion>>()), Times.Once);
     }
 
@@ -68,7 +68,7 @@ public class GetProductQuestionsQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(questions);
 
         _mockMapper
@@ -83,7 +83,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.Items.Should().HaveCount(1);
         result.Items.First().Answer.Should().NotBeNull();
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public class GetProductQuestionsQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(questions);
 
         _mockMapper
@@ -113,7 +113,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.Items.Should().HaveCount(1);
         result.Items.First().Answer.Should().BeNull();
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -124,7 +124,7 @@ public class GetProductQuestionsQueryHandlerTests
         var emptyQuestions = new List<ProductQuestion>();
 
         _mockProductRepository
-            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(emptyQuestions);
 
         _mockMapper
@@ -140,7 +140,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.TotalItems.Should().Be(0);
         result.TotalPages.Should().Be(0);
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
@@ -155,7 +155,7 @@ public class GetProductQuestionsQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(questions);
 
         _mockMapper
@@ -172,7 +172,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.PageSize.Should().Be(1);
         result.TotalPages.Should().Be(2);
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Theory]
@@ -189,7 +189,7 @@ public class GetProductQuestionsQueryHandlerTests
         
         await action.Should().ThrowAsync<ArgumentException>();
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()), Times.Never);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
@@ -214,7 +214,7 @@ public class GetProductQuestionsQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(questions);
 
         _mockMapper
@@ -242,7 +242,7 @@ public class GetProductQuestionsQueryHandlerTests
         var question2 = ProductQuestion.Create("Question 2", "user2");
         
         // Simulate answered question
-        question2.Answer("Answer 2", "seller1");
+        question2.ProvideAnswer("Answer 2", "seller1");
         
         return new List<ProductQuestion> { question1, question2 };
     }

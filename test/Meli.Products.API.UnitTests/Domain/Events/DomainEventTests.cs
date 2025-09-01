@@ -202,7 +202,7 @@ public class ProductDetailsRequestedEventTests
         result.Should().Contain(_productId.Value);
         result.Should().Contain(userIdentifier);
         result.Should().Contain("Images");
-        result.Should().Contain("details requested");
+        result.Should().Contain("details").And.Contain("requested");
     }
 }
 

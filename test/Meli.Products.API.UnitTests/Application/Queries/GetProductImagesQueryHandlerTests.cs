@@ -35,7 +35,7 @@ public class GetProductImagesQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetProductImagesAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductImagesAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(images);
 
         _mockMapper
@@ -51,7 +51,7 @@ public class GetProductImagesQueryHandlerTests
         result.First().IsPrimary.Should().BeTrue();
         result.Last().IsPrimary.Should().BeFalse();
 
-        _mockProductRepository.Verify(x => x.GetProductImagesAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductImagesAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Once);
         _mockMapper.Verify(x => x.Map<List<ProductImageDto>>(It.IsAny<IEnumerable<ProductImage>>()), Times.Once);
     }
 
@@ -63,7 +63,7 @@ public class GetProductImagesQueryHandlerTests
         var emptyImages = new List<ProductImage>();
 
         _mockProductRepository
-            .Setup(x => x.GetProductImagesAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductImagesAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(emptyImages);
 
         _mockMapper
@@ -77,7 +77,7 @@ public class GetProductImagesQueryHandlerTests
         result.Should().NotBeNull();
         result.Should().BeEmpty();
 
-        _mockProductRepository.Verify(x => x.GetProductImagesAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductImagesAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Theory]
@@ -94,7 +94,7 @@ public class GetProductImagesQueryHandlerTests
         
         await action.Should().ThrowAsync<ArgumentException>();
 
-        _mockProductRepository.Verify(x => x.GetProductImagesAsync(It.IsAny<ProductId>()), Times.Never);
+        _mockProductRepository.Verify(x => x.GetProductImagesAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 
     [Fact]
@@ -110,7 +110,7 @@ public class GetProductImagesQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetProductImagesAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetProductImagesAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(images);
 
         _mockMapper
@@ -124,7 +124,7 @@ public class GetProductImagesQueryHandlerTests
         result.Should().NotBeNull();
         result.First().IsPrimary.Should().BeTrue();
 
-        _mockProductRepository.Verify(x => x.GetProductImagesAsync(It.IsAny<ProductId>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductImagesAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     private static List<ProductImage> CreateTestImages()

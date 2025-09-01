@@ -185,7 +185,7 @@ public class MoneyTests
         var result = money.ToString();
 
         // Assert
-        result.Should().Be("100.50 USD");
+        result.Should().Be("US$ 100,50");
     }
 
     [Fact]

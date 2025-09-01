@@ -43,12 +43,8 @@ public class GetProductQueryHandlerTests
             "Electronics"
         );
 
-        var seller = Seller.Create(
-            sellerId,
-            "TechStore",
-            "tech@store.com",
-            isOfficialStore: true
-        );
+        var location = new SellerLocation("Argentina", "Buenos Aires", "CABA");
+        var seller = Seller.Create("TechStore", true, location);
 
         var expectedProductDto = new ProductDetailDto
         {
@@ -65,11 +61,11 @@ public class GetProductQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(product);
 
         _mockSellerRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<SellerId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<SellerId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(seller);
 
         _mockMapper
@@ -94,8 +90,8 @@ public class GetProductQueryHandlerTests
         product.ViewCount.Should().Be(1);
         product.DomainEvents.Should().HaveCount(1);
 
-        _mockProductRepository.Verify(x => x.GetByIdAsync(productId), Times.Once);
-        _mockSellerRepository.Verify(x => x.GetByIdAsync(sellerId), Times.Once);
+        _mockProductRepository.Verify(x => x.GetByIdAsync(productId, It.IsAny<CancellationToken>()), Times.Once);
+        _mockSellerRepository.Verify(x => x.GetByIdAsync(sellerId, It.IsAny<CancellationToken>()), Times.Once);
         _mockMapper.Verify(x => x.Map<ProductDetailDto>(product), Times.Once);
         _mockMapper.Verify(x => x.Map<SellerDto>(seller), Times.Once);
     }
@@ -107,7 +103,7 @@ public class GetProductQueryHandlerTests
         var query = new GetProductQuery("MLB999999999");
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Product?)null);
 
         // Act
@@ -116,8 +112,8 @@ public class GetProductQueryHandlerTests
         // Assert
         result.Should().BeNull();
 
-        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>()), Times.Once);
-        _mockSellerRepository.Verify(x => x.GetByIdAsync(It.IsAny<SellerId>()), Times.Never);
+        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mockSellerRepository.Verify(x => x.GetByIdAsync(It.IsAny<SellerId>(), It.IsAny<CancellationToken>()), Times.Never);
         _mockMapper.Verify(x => x.Map<ProductDetailDto>(It.IsAny<Product>()), Times.Never);
     }
 
@@ -148,11 +144,11 @@ public class GetProductQueryHandlerTests
         };
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(product);
 
         _mockSellerRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<SellerId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<SellerId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync((Seller?)null);
 
         _mockMapper
@@ -170,8 +166,8 @@ public class GetProductQueryHandlerTests
         // Verify that RecordView was called
         product.ViewCount.Should().Be(1);
 
-        _mockProductRepository.Verify(x => x.GetByIdAsync(productId), Times.Once);
-        _mockSellerRepository.Verify(x => x.GetByIdAsync(sellerId), Times.Once);
+        _mockProductRepository.Verify(x => x.GetByIdAsync(productId, It.IsAny<CancellationToken>()), Times.Once);
+        _mockSellerRepository.Verify(x => x.GetByIdAsync(sellerId, It.IsAny<CancellationToken>()), Times.Once);
         _mockMapper.Verify(x => x.Map<ProductDetailDto>(product), Times.Once);
         _mockMapper.Verify(x => x.Map<SellerDto>(It.IsAny<Seller>()), Times.Never);
     }
@@ -197,7 +193,7 @@ public class GetProductQueryHandlerTests
         var initialViewCount = product.ViewCount;
 
         _mockProductRepository
-            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>()))
+            .Setup(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(product);
 
         _mockMapper
@@ -227,6 +223,6 @@ public class GetProductQueryHandlerTests
         
         await action.Should().ThrowAsync<ArgumentException>();
 
-        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>()), Times.Never);
+        _mockProductRepository.Verify(x => x.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 }

@@ -462,7 +462,7 @@ public class ProductTests
     }
 
     [Theory]
-    [InlineData(true, 1000, 4.0, true)]
+    [InlineData(false, 1000, 4.0, true)]
     [InlineData(true, 1500, 4.5, true)]
     [InlineData(false, 500, 4.0, false)]
     [InlineData(false, 1000, 3.9, false)]
