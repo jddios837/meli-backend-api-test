@@ -362,6 +362,30 @@ if (!string.IsNullOrEmpty(request.SellerId))
 - ✅ **Configuración simple**
 - ❌ **No distribuido** (single instance)
 
+### 6. ¿Por qué Docker con Volume Mounting?
+**Decisión**: Usar Docker con volúmenes persistentes para datos
+**Razones**:
+- ✅ **Containerización** completa de la aplicación
+- ✅ **Persistencia** de datos entre reinicios
+- ✅ **Configuración flexible** de entornos
+- ✅ **Fácil deployment** y distribución
+- ✅ **Aislamiento** del entorno de ejecución
+
+**Configuración Docker**:
+```yaml
+# docker-compose.yml
+volumes:
+  - ./data-volume:/app/Data  # Persistir datos JSON
+```
+
+**Estructura de datos**:
+```
+data-volume/
+├── products.json     # 5 productos de desarrollo
+├── sellers.json      # 3 vendedores de desarrollo
+└── Backups/         # Respaldos automáticos
+```
+
 ### 4. ¿Por qué AutoMapper?
 **Decisión**: Usar AutoMapper para mapping
 **Razones**:
@@ -377,6 +401,25 @@ if (!string.IsNullOrEmpty(request.SellerId))
 - ✅ **Separación de concerns**
 - ✅ **Testeable** independientemente
 - ✅ **Integración** excelente con MediatR
+
+### 7. ¿Por qué Swagger en Production?
+**Decisión**: Habilitar Swagger UI tanto en Development como Production
+**Problema Original**: Swagger solo funcionaba en Development, causando Error 404 en Docker
+**Razones**:
+- ✅ **Facilita testing** y demostración del POC
+- ✅ **Documentación interactiva** siempre disponible
+- ✅ **Compatibilidad** con entornos containerizados
+- ⚠️ **Nota**: En producción real, se debería restringir por seguridad
+
+**Implementación**:
+```csharp
+// Program.cs - Swagger habilitado en ambos entornos
+if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c => { ... });
+}
+```
 
 ## 📈 Métricas de Arquitectura
 

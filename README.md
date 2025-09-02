@@ -87,24 +87,30 @@ src/
 
 ## 🚦 Prerrequisitos
 
+### Para Desarrollo Local
 - **.NET 8 SDK** o superior
 - **Visual Studio 2022** / **VS Code** / **Rider**
 - **Git** para clonar el repositorio
 
+### Para Docker
+- **Docker** y **Docker Compose** instalados
+
 ## ⚡ Inicio Rápido
 
-### 1. Clonar el Repositorio
+### 🔧 Opción 1: Desarrollo Local
+
+#### 1. Clonar el Repositorio
 ```bash
 git clone <repository-url>
 cd Meli.Products.API
 ```
 
-### 2. Restaurar Dependencias
+#### 2. Restaurar Dependencias
 ```bash
 dotnet restore
 ```
 
-### 3. Ejecutar la Aplicación
+#### 3. Ejecutar la Aplicación
 ```bash
 # Desde la raíz del proyecto
 dotnet run --project src/Meli.Products.API
@@ -114,10 +120,33 @@ cd src/Meli.Products.API
 dotnet run
 ```
 
-### 4. Acceder a la API
-- **API Base URL**: `https://localhost:7001` / `http://localhost:5001`
-- **Swagger UI**: `https://localhost:7001/swagger`
-- **Health Check**: `https://localhost:7001/health`
+#### 4. Acceder a la API
+- **API Base URL**: `https://localhost:7145` / `http://localhost:5281`
+- **Swagger UI**: `https://localhost:7145/swagger`
+- **Health Check**: `https://localhost:7145/health`
+
+### 🐳 Opción 2: Docker
+
+#### 1. Ejecutar con Docker Compose
+```bash
+# Desde la raíz del proyecto
+docker-compose up -d
+
+# Ver logs (opcional)
+docker-compose logs -f meli-products-api
+```
+
+#### 2. Acceder a la API
+- **API Base URL**: `http://localhost:8080`
+- **Swagger UI**: `http://localhost:8080/swagger`
+- **Health Check**: `http://localhost:8080/health`
+
+#### 3. Detener los Servicios
+```bash
+docker-compose down
+```
+
+> **📝 Nota**: Los datos se persisten en `./data-volume/` y se mantienen entre reinicios del contenedor.
 
 ## 📡 Endpoints Disponibles
 
@@ -187,8 +216,14 @@ dotnet test --collect:"XPlat Code Coverage"
 
 El proyecto incluye datos de ejemplo en formato JSON:
 
-- **`src/Meli.Products.API/Data/products.json`** - 5 productos de ejemplo
-- **`src/Meli.Products.API/Data/sellers.json`** - 3 vendedores de ejemplo
+### Para Desarrollo Local
+- **`src/Meli.Products.API/Data/Development/products.json`** - 5 productos de ejemplo
+- **`src/Meli.Products.API/Data/Development/sellers.json`** - 3 vendedores de ejemplo
+
+### Para Docker
+- **`data-volume/products.json`** - 5 productos de desarrollo (persistente)
+- **`data-volume/sellers.json`** - 3 vendedores de desarrollo (persistente)
+- **`data-volume/Backups/`** - Respaldos automáticos
 
 ### Productos Disponibles
 - **MLB123456789** - iPhone 15 Pro Max 256GB
@@ -226,11 +261,11 @@ El proyecto incluye datos de ejemplo en formato JSON:
 ```
 FileNotFoundException: Could not find file 'products.json'
 ```
-**Solución**: Verificar que los archivos JSON existan en `src/Meli.Products.API/Data/`
+**Solución**: Verificar que los archivos JSON existan en `src/Meli.Products.API/Data/` (desarrollo local) o `data-volume/` (Docker)
 
 #### 2. Puerto en uso
 ```
-Unable to bind to https://localhost:7001
+Unable to bind to https://localhost:7145
 ```
 **Solución**: Cambiar el puerto en `launchSettings.json` o terminar el proceso que usa el puerto
 
@@ -239,6 +274,12 @@ Unable to bind to https://localhost:7001
 JsonException: The JSON value could not be converted
 ```
 **Solución**: Verificar formato del archivo JSON y modelos de datos
+
+#### 4. Swagger UI no carga en Docker
+```
+Request reached the end of middleware pipeline: GET /swagger, Response: 404
+```
+**✅ Solución Aplicada**: Swagger ahora está habilitado tanto en Development como Production para facilitar testing del POC
 
 ### Logs y Debugging
 - Los logs se escriben en la consola durante desarrollo

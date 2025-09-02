@@ -127,6 +127,18 @@ docker-compose logs -f meli-products-api
 docker-compose down
 ```
 
+#### 4. Datos Persistentes
+Los datos se almacenan en `./data-volume/` y persisten entre reinicios:
+```bash
+# Ver datos actuales
+ls -la data-volume/
+# products.json (5 productos de desarrollo)
+# sellers.json (3 vendedores de desarrollo)
+# Backups/ (respaldos automáticos)
+```
+
+> **💡 Tip**: Puedes modificar los archivos en `data-volume/` y reiniciar el contenedor para ver los cambios.
+
 ---
 
 ## 🧪 Probar la API
@@ -217,9 +229,19 @@ $products.data | Format-Table title, price, condition
 ## ⚙️ Configuración de Desarrollo
 
 ### 📁 Archivos de Datos
+
+#### Para Desarrollo Local
 Los datos se cargan automáticamente desde:
 - **Productos**: `src/Meli.Products.API/Data/Development/products.json`
 - **Vendedores**: `src/Meli.Products.API/Data/Development/sellers.json`
+
+#### Para Docker
+Los datos se almacenan en el directorio persistente `data-volume/`:
+- **Productos**: `data-volume/products.json` (5 productos de desarrollo)
+- **Vendedores**: `data-volume/sellers.json` (3 vendedores de desarrollo)
+- **Respaldos**: `data-volume/Backups/` (copias de seguridad automáticas)
+
+> **📝 Nota**: Docker monta `./data-volume:/app/Data` para persistir datos entre reinicios del contenedor.
 
 ### 🔧 Configuración (appsettings.Development.json)
 ```json
@@ -256,6 +278,21 @@ Los datos se cargan automáticamente desde:
 cd src/Meli.Products.API
 dotnet run
 ```
+
+#### "Swagger UI no carga en Docker (Error 404)"
+**Problema**: Swagger UI solo estaba habilitado para el entorno Development, pero Docker ejecuta en Production.
+
+**✅ Solución Aplicada**: Se modificó `Program.cs` para habilitar Swagger en ambos entornos:
+```csharp
+// Swagger habilitado en Development Y Production (para demo/testing)
+if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c => { ... });
+}
+```
+
+**Resultado**: Swagger UI ahora funciona correctamente en Docker en http://localhost:8080/swagger
 
 #### "Puerto ya en uso"
 **Solución**: Cambiar el puerto en `launchSettings.json` o matar el proceso:
