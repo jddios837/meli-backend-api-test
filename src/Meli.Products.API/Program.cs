@@ -6,11 +6,22 @@ using Meli.Products.API.Infrastructure.HealthChecks;
 using Meli.Products.API.Infrastructure.Middleware;
 using Meli.Products.Data.Extensions;
 using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+        options.JsonSerializerOptions.WriteIndented = false;
+        options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+        options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
+        options.JsonSerializerOptions.NumberHandling = JsonNumberHandling.AllowReadingFromString;
+        options.JsonSerializerOptions.ReadCommentHandling = JsonCommentHandling.Skip;
+    });
 
 // Add MediatR with behaviors
 builder.Services.AddMediatR(cfg => {
@@ -33,7 +44,8 @@ builder.Services.AddProblemDetails();
 
 // Add Health Checks
 builder.Services.AddHealthChecks()
-    .AddCheck<FileStorageHealthCheck>("file_storage");
+    .AddCheck<FileStorageHealthCheck>("file_storage")
+    .AddCheck<DetailedHealthCheck>("system_metrics");
 
 // Add CORS
 builder.Services.AddCors(options =>
@@ -87,6 +99,9 @@ builder.Services.AddSwaggerGen(c =>
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+// Add request logging middleware (before exception handling)
+app.UseMiddleware<RequestLoggingMiddleware>();
+
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())

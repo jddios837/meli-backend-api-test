@@ -1,0 +1,86 @@
+# 🐳 Docker Compose para Meli Products API
+version: '3.8'
+
+services:
+  # Aplicación principal
+  meli-products-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: meli-products-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - FileStorage__ProductsFilePath=/app/Data/products.json
+      - FileStorage__SellersFilePath=/app/Data/sellers.json
+      - Cache__DefaultExpirationMinutes=60
+      - Logging__LogLevel__Default=Information
+      - Logging__LogLevel__Microsoft.AspNetCore=Warning
+    volumes:
+      # Montar directorio de datos para persistencia
+      - ./data-volume:/app/Data
+      # Montar logs (opcional)
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - meli-network
+
+  # Redis para cache distribuido (opcional - para escalabilidad futura)
+  redis:
+    image: redis:7-alpine
+    container_name: meli-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    networks:
+      - meli-network
+    profiles:
+      - with-redis
+
+  # Nginx como reverse proxy (opcional)
+  nginx:
+    image: nginx:alpine
+    container_name: meli-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - meli-products-api
+    restart: unless-stopped
+    networks:
+      - meli-network
+    profiles:
+      - with-nginx
+
+# Volumes para persistencia
+volumes:
+  redis-data:
+    driver: local
+  data-volume:
+    driver: local
+
+# Red personalizada
+networks:
+  meli-network:
+    driver: bridge
+
+# Configuraciones adicionales
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"

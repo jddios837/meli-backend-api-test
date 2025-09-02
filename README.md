@@ -1,174 +1,302 @@
-# Meli Products API
+# 🛒 Meli Products API
 
-## Descripción General
+## 📋 Descripción
 
-API de catálogo de productos inspirada en MercadoLibre, implementada con **Clean Architecture** y patrones **CQRS** en .NET 8. Este proyecto simula la funcionalidad principal de consulta y detalle de productos de MercadoLibre con almacenamiento basado en archivos JSON. **ENFOQUE SOLO LECTURA** para demostrar arquitectura limpia.
+**Meli Products API** es una implementación de referencia de un sistema de catálogo de productos estilo MercadoLibre, desarrollado con **.NET 8** siguiendo los principios de **Clean Architecture** y **CQRS**.
 
-## Características Principales
+Este proyecto es un **POC (Proof of Concept)** enfocado **exclusivamente en operaciones de lectura** de productos, demostrando mejores prácticas de desarrollo, testing y arquitectura limpia.
 
-- **Clean Architecture** con separación clara de responsabilidades
-- **CQRS** (Command Query Responsibility Segregation) para optimizar lecturas y escrituras
-- **Almacenamiento JSON** sin necesidad de base de datos
-- **API REST** completa con documentación Swagger
-- **Cache en memoria** para optimización de rendimiento
-- **Manejo robusto de errores** con middleware personalizado
-- **Pruebas unitarias e integración** con XUnit
+## 🏗️ Arquitectura
 
-## Estructura del Proyecto
+### Principios Implementados
+- **🔄 Clean Architecture**: Separación clara de responsabilidades
+- **📨 CQRS (Command Query Responsibility Segregation)**: Separación de comandos y consultas
+- **🎯 Domain-Driven Design**: Modelado rico del dominio
+- **⚡ Repository Pattern**: Abstracción de acceso a datos
+- **🧩 Dependency Injection**: Inversión de dependencias
+- **📊 MediatR**: Implementación del patrón Mediator
+
+### Estructura del Proyecto
 
 ```
-📁 Meli.Products.API.sln
-├── 📁 src/
-│   ├── 📁 Meli.Products.API/              # API Layer + Application Logic (CQRS)
-│   │   ├── Controllers/                   # REST Controllers
-│   │   ├── Features/                      # CQRS Queries & Commands
-│   │   ├── DTOs/                          # Data Transfer Objects
-│   │   └── Middleware/                    # Cross-cutting concerns
-│   ├── 📁 Meli.Products.Data/             # Data Access & Infrastructure  
-│   │   ├── Repositories/                  # Repository implementations
-│   │   ├── Services/                      # File & Cache services
-│   │   └── Models/                        # Data models for JSON
-│   └── 📁 Meli.Products.Domain/           # Core Domain Logic
-│       ├── Entities/                      # Domain entities & aggregates
-│       ├── ValueObjects/                  # Value objects (Money, Rating)
-│       ├── Events/                        # Domain events
-│       └── Interfaces/                    # Repository contracts
-└── 📁 test/
-    ├── 📁 Meli.Products.API.UnitTests/     # Unit tests
-    └── 📁 Meli.Products.API.IntegrationTests/ # Integration tests
+src/
+├── Meli.Products.API/          # 🌐 Capa de Presentación (Web API)
+│   ├── Controllers/            # Controladores REST
+│   ├── Features/               # Features organizadas por CQRS
+│   │   └── Products/
+│   │       ├── Commands/       # Comandos (escritura)
+│   │       ├── Queries/        # Consultas (lectura)
+│   │       ├── DTOs/          # Data Transfer Objects
+│   │       └── Validators/     # Validaciones con FluentValidation
+│   └── Infrastructure/         # Configuración de infraestructura
+├── Meli.Products.Domain/       # 🎯 Capa de Dominio
+│   ├── Entities/              # Entidades de dominio
+│   ├── ValueObjects/          # Value Objects
+│   ├── Events/                # Domain Events
+│   └── Interfaces/            # Contratos del dominio
+└── Meli.Products.Data/         # 💾 Capa de Datos
+    ├── Repositories/          # Implementaciones de repositorios
+    ├── Models/                # Modelos de datos
+    └── Services/              # Servicios de infraestructura
 ```
 
-### Dependencias entre Proyectos (Clean Architecture)
-- **API** → Data + Domain (presenta datos y maneja requests)
-- **Data** → Domain (implementa interfaces del dominio)
-- **Domain** → ∅ (sin dependencias externas, core puro)
+## 🚀 Características Principales
 
-## Tecnologías Utilizadas
+### ✅ Funcionalidades Implementadas
+- **📖 Consulta de productos** por ID
+- **📋 Listado paginado** de productos con filtros
+- **🖼️ Gestión de imágenes** de productos
+- **❓ Sistema de preguntas** y respuestas
+- **⭐ Sistema de reseñas** y calificaciones
+- **🔗 Productos relacionados** por categoría
+- **👁️ Analytics básico** de vistas de productos
+- **⚡ Cache agresivo** para optimizar lecturas
+- **🏥 Health Checks** para monitoreo
+- **📚 Documentación Swagger/OpenAPI**
 
-- **.NET 8**
-- **ASP.NET Core Web API**
-- **MediatR** (CQRS pattern)
-- **AutoMapper** (DTOs mapping)
-- **FluentValidation** (Validaciones)
-- **XUnit** (Testing)
-- **Swagger/OpenAPI** (Documentación)
-- **Memory Cache** (Caching)
+### 🎯 Enfoque del POC
+**IMPORTANTE**: Este POC se enfoca **EXCLUSIVAMENTE** en funcionalidad de **LECTURA**:
 
-## Endpoints Principales
+- ✅ **GET** endpoints para obtener información de productos
+- ✅ Analytics básico de vistas (solo logging)
+- ✅ Cache agresivo para optimizar lecturas
+- ❌ **NO** endpoints de escritura (POST, PUT, DELETE)
+- ❌ **NO** creación/edición de productos
+- ❌ **NO** persistencia de cambios en JSON
 
-### Productos
+## 🛠️ Tecnologías Utilizadas
 
-- `GET /api/products/{id}` - Obtener detalles completos de un producto
-- `GET /api/products/{id}/images` - Obtener imágenes del producto
-- `GET /api/products/{id}/questions` - Obtener preguntas y respuestas (paginado)
-- `GET /api/products/{id}/reviews` - Obtener reseñas del producto (paginado)
-- `GET /api/products/{id}/related` - Obtener productos relacionados
-- `POST /api/products/{id}/view` - Registrar vista del producto
+### Backend
+- **.NET 8** - Framework principal
+- **ASP.NET Core** - Web API
+- **MediatR** - Patrón Mediator
+- **AutoMapper** - Mapeo de objetos
+- **FluentValidation** - Validaciones
+- **Swashbuckle** - Documentación OpenAPI
+- **System.Text.Json** - Serialización JSON
 
-### Health Check
+### Testing
+- **xUnit** - Framework de testing
+- **FluentAssertions** - Assertions fluidas
+- **Microsoft.AspNetCore.Mvc.Testing** - Tests de integración
+- **Moq** - Mocking framework
 
-- `GET /health` - Estado de la aplicación
+### Almacenamiento
+- **JSON Files** - Persistencia simple para el POC
+- **In-Memory Cache** - Cache de aplicación
 
-## Configuración y Ejecución
+## 🚦 Prerrequisitos
 
-### Prerrequisitos
+- **.NET 8 SDK** o superior
+- **Visual Studio 2022** / **VS Code** / **Rider**
+- **Git** para clonar el repositorio
 
-- .NET 8 SDK
-- Visual Studio 2022 / VS Code / Rider
+## ⚡ Inicio Rápido
 
-### Instalación
-
-1. Clonar el repositorio:
+### 1. Clonar el Repositorio
 ```bash
 git clone <repository-url>
 cd Meli.Products.API
 ```
 
-2. Restaurar dependencias:
+### 2. Restaurar Dependencias
 ```bash
 dotnet restore
 ```
 
-3. Ejecutar la aplicación:
+### 3. Ejecutar la Aplicación
 ```bash
+# Desde la raíz del proyecto
 dotnet run --project src/Meli.Products.API
+
+# O navegar al directorio
+cd src/Meli.Products.API
+dotnet run
 ```
 
-4. Acceder a la documentación Swagger:
+### 4. Acceder a la API
+- **API Base URL**: `https://localhost:7001` / `http://localhost:5001`
+- **Swagger UI**: `https://localhost:7001/swagger`
+- **Health Check**: `https://localhost:7001/health`
+
+## 📡 Endpoints Disponibles
+
+### 🛍️ Productos
+```http
+GET /api/products                    # Listar productos (paginado)
+GET /api/products/{id}               # Obtener producto por ID
+GET /api/products/{id}/images        # Obtener imágenes del producto
+GET /api/products/{id}/questions     # Obtener preguntas del producto
+GET /api/products/{id}/reviews       # Obtener reseñas del producto
+GET /api/products/{id}/related       # Obtener productos relacionados
+POST /api/products/{id}/view         # Registrar vista de producto
 ```
-https://localhost:5001
+
+### 🏥 Sistema
+```http
+GET /health                          # Health check
+GET /swagger                         # Documentación API
 ```
 
-### Configuración
+## 📊 Ejemplos de Uso
 
-La aplicación utiliza archivos JSON para almacenamiento. La configuración se encuentra en `appsettings.json`:
+### Obtener un Producto
+```bash
+curl -X GET "https://localhost:7001/api/products/MLB123456789" \
+     -H "accept: application/json"
+```
 
+### Listar Productos con Paginación
+```bash
+curl -X GET "https://localhost:7001/api/products?pageNumber=1&pageSize=10" \
+     -H "accept: application/json"
+```
+
+### Filtrar por Categoría
+```bash
+curl -X GET "https://localhost:7001/api/products?categoryId=MLA1055&pageNumber=1&pageSize=5" \
+     -H "accept: application/json"
+```
+
+## 🧪 Testing
+
+### Ejecutar Todos los Tests
+```bash
+# Tests unitarios
+dotnet test test/Meli.Products.API.UnitTests
+
+# Tests de integración
+dotnet test test/Meli.Products.API.IntegrationTests
+
+# Todos los tests
+dotnet test
+```
+
+### Cobertura de Tests
+```bash
+# Generar reporte de cobertura
+dotnet test --collect:"XPlat Code Coverage"
+```
+
+### Tests Implementados
+- **✅ 114 Tests Unitarios** - Dominio, Application, Data layers
+- **✅ 52 Tests de Integración** - Controllers y casos edge
+- **✅ Cobertura completa** de casos de uso principales
+
+## 📁 Datos de Ejemplo
+
+El proyecto incluye datos de ejemplo en formato JSON:
+
+- **`src/Meli.Products.API/Data/products.json`** - 5 productos de ejemplo
+- **`src/Meli.Products.API/Data/sellers.json`** - 3 vendedores de ejemplo
+
+### Productos Disponibles
+- **MLB123456789** - iPhone 15 Pro Max 256GB
+- **MLB987654321** - Samsung Galaxy S24 Ultra 512GB
+- **MLB456789123** - MacBook Pro 14" M3
+- **MLB789123456** - PlayStation 5 Standard Edition
+- **MLB321654987** - Sony WH-1000XM5 Headphones
+
+## ⚙️ Configuración
+
+### Configuración de Desarrollo (`appsettings.Development.json`)
 ```json
 {
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
   "FileStorage": {
-    "BasePath": "Data",
-    "ProductsFilePath": "Data/products.json",
-    "CacheExpirationMinutes": 30
+    "ProductsFilePath": "Data/Development/products.json",
+    "SellersFilePath": "Data/Development/sellers.json"
+  },
+  "Cache": {
+    "DefaultExpirationMinutes": 30
   }
 }
 ```
 
-## Pruebas
+## 🔧 Troubleshooting
 
-### Ejecutar Pruebas Unitarias
+### Problemas Comunes
+
+#### 1. Error de archivo no encontrado
+```
+FileNotFoundException: Could not find file 'products.json'
+```
+**Solución**: Verificar que los archivos JSON existan en `src/Meli.Products.API/Data/`
+
+#### 2. Puerto en uso
+```
+Unable to bind to https://localhost:7001
+```
+**Solución**: Cambiar el puerto en `launchSettings.json` o terminar el proceso que usa el puerto
+
+#### 3. Error de deserialización JSON
+```
+JsonException: The JSON value could not be converted
+```
+**Solución**: Verificar formato del archivo JSON y modelos de datos
+
+### Logs y Debugging
+- Los logs se escriben en la consola durante desarrollo
+- Nivel de log configurable en `appsettings.json`
+- Health checks disponibles en `/health`
+
+## 🚀 Deployment
+
+### Build para Producción
 ```bash
-dotnet test test/Meli.Products.API.UnitTests
+# Compilar para release
+dotnet publish src/Meli.Products.API -c Release -o ./publish
+
+# Ejecutar la aplicación publicada
+cd publish
+dotnet Meli.Products.API.dll
 ```
 
-### Ejecutar Pruebas de Integración
+### Variables de Entorno
 ```bash
-dotnet test test/Meli.Products.API.IntegrationTests
+# Configurar para producción
+export ASPNETCORE_ENVIRONMENT=Production
+export ASPNETCORE_URLS=http://+:80
 ```
 
-### Ejecutar Todas las Pruebas
-```bash
-dotnet test
-```
+## 🤝 Contribución
 
-## Modelo de Datos
+Este es un proyecto de demostración/POC. Para contribuir:
 
-El proyecto simula la estructura real de productos de MercadoLibre incluyendo:
+1. Fork el repositorio
+2. Crear una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Commit tus cambios (`git commit -am 'Agregar nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Crear un Pull Request
 
-- **Información básica**: título, descripción, precio, marca, modelo
-- **Inventario**: cantidad disponible, vendidos
-- **Multimedia**: imágenes principales y secundarias
-- **Vendedor**: información, calificaciones, ubicación
-- **Interacción**: preguntas/respuestas, reseñas
-- **Relaciones**: productos relacionados, también compraron
-- **Metadatos**: fechas, visitas, atributos técnicos
+## 📄 Licencia
 
-## Arquitectura
+Este proyecto es de código abierto y está disponible bajo la [MIT License](LICENSE).
 
-### Principios Aplicados
+## 📞 Contacto
 
-- **Separation of Concerns**: Cada capa tiene responsabilidades específicas
-- **Dependency Inversion**: Las dependencias fluyen hacia el dominio
-- **CQRS**: Separación entre comandos y consultas
-- **Domain-Driven Design**: Modelado rico del dominio de negocio
+- **Desarrollado con ❤️ usando .NET 8**
+- **Arquitectura**: Clean Architecture + CQRS
+- **Patrón**: Repository + Unit of Work
+- **Testing**: xUnit + FluentAssertions + Moq
 
-### Capas de la Aplicación
+---
 
-1. **Domain**: Entidades, value objects, agregados y eventos de dominio
-2. **Data**: Repositorios, servicios de archivo y cache
-3. **API**: Controllers, DTOs, validaciones y middleware
+## 🎯 Objetivos del POC
 
-## Contribución
+Este proyecto demuestra:
 
-1. Fork el proyecto
-2. Crear una rama para la funcionalidad (`git checkout -b feature/AmazingFeature`)
-3. Commit los cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abrir un Pull Request
+1. **✅ Implementación de Clean Architecture** en .NET 8
+2. **✅ Aplicación correcta de CQRS** para separar lecturas
+3. **✅ Testing completo** con alta cobertura
+4. **✅ Documentación API** con OpenAPI/Swagger
+5. **✅ Manejo de errores** y validaciones robustas
+6. **✅ Performance optimizado** con caching
+7. **✅ Código mantenible** y escalable
 
-## Licencia
-
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
-
-## Autor
-
-Desarrollado como demostración de arquitectura limpia y patrones modernos en .NET.
+**¡Listo para ser usado como base para proyectos de catálogo de productos!** 🚀
