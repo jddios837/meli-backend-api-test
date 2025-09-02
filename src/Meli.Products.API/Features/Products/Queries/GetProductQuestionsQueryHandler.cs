@@ -23,27 +23,27 @@ public class GetProductQuestionsQueryHandler : IRequestHandler<GetProductQuestio
     public async Task<PagedResult<ProductQuestionDto>> Handle(GetProductQuestionsQuery request, CancellationToken cancellationToken)
     {
         var productId = ProductId.From(request.ProductId);
-        var questions = await _productRepository.GetProductQuestionsAsync(productId);
         
-        // Filtrar si se especifica solo respondidas o no respondidas
-        if (request.OnlyAnswered.HasValue)
-        {
-            questions = request.OnlyAnswered.Value 
-                ? questions.Where(q => q.Answer != null).ToList()
-                : questions.Where(q => q.Answer == null).ToList();
-        }
+        // Delegar paginación y filtrado al repositorio
+        var questions = await _productRepository.GetProductQuestionsAsync(
+            productId, 
+            request.PageNumber, 
+            request.PageSize, 
+            request.OnlyAnswered ?? false, 
+            cancellationToken);
 
-        // Ordenar por fecha de creación (más recientes primero)
-        var orderedQuestions = questions.OrderByDescending(q => q.DateCreated).ToList();
-        
-        // Aplicar paginación
-        var totalItems = orderedQuestions.Count;
-        var pagedQuestions = orderedQuestions
-            .Skip((request.PageNumber - 1) * request.PageSize)
-            .Take(request.PageSize)
-            .ToList();
+        var questionsDto = _mapper.Map<List<ProductQuestionDto>>(questions);
 
-        var questionsDto = _mapper.Map<List<ProductQuestionDto>>(pagedQuestions);
+        // Para obtener el total, necesitamos hacer una consulta sin paginación
+        // Esto es necesario para calcular totalPages correctamente
+        var allQuestions = await _productRepository.GetProductQuestionsAsync(
+            productId, 
+            1, 
+            int.MaxValue, 
+            request.OnlyAnswered ?? false, 
+            cancellationToken);
+
+        var totalItems = allQuestions.Count;
 
         return new PagedResult<ProductQuestionDto>
         {

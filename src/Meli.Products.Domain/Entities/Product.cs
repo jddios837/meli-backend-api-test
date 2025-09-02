@@ -298,6 +298,28 @@ public class Product : AggregateRoot<ProductId>
         LastModified = DateTimeOffset.UtcNow;
     }
 
+    /// <summary>
+    /// Agrega una pregunta al producto (para mapeo desde JSON)
+    /// </summary>
+    public void AddQuestionFromMapping(ProductQuestion question)
+    {
+        if (question == null)
+            throw new ArgumentNullException(nameof(question));
+            
+        _questions.Add(question);
+    }
+
+    /// <summary>
+    /// Agrega una reseña al producto (para mapeo desde JSON)
+    /// </summary>
+    public void AddReviewFromMapping(ProductReview review)
+    {
+        if (review == null)
+            throw new ArgumentNullException(nameof(review));
+            
+        _reviews.Add(review);
+    }
+
     // Propiedades calculadas útiles
     public bool IsAvailable => Status.IsAvailableForPurchase() && AvailableQuantity > 0;
     public bool IsVisible => Status.IsVisibleInSearch();

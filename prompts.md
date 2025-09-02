@@ -71,3 +71,23 @@ verifica el Checklist de Milestones y el Estado del Roadmap
 -Necesito que hagas una revision a detalle entre los archivos JSON en data y el proyecto API y tambien @Meli.Products.Domain/ y @Meli.Products.Data/ ya que la data de ejemplo para las pruebas debe cumplir a detalles con las propiedades que se definieron en el Dominio y la Data, tabmien para la parte de la @Infrastructure/ y @Features/ 
 
 Ajusta los archivos JSON con data de prueba para cumplir los requerimientos definidos previamente
+
+
+** Verificacion y pruebas Manuales **
+
+
+
+**CLAUDE CODE**
+
+- Actualiza el documento @Claude.md con la informacion de en la carpeta @ai-docs\ @docs @PROJECT-SUMMARY.md y @README.md que consideres de importancia para programar y testear el      
+  proyecto
+-  Quiero que verifiques el siguiente bug, estoy consultando este endpoint curl -X 'GET' \
+   'https://localhost:7145/api/Products/MLB123456789/questions?pageNumber=1&pageSize=10&onlyAnswered=true' \
+   -H 'accept: application/json' me esta retornando 200 OK con este body {
+   "items": [],
+   "totalItems": 0,
+   "pageNumber": 1,
+   "pageSize": 10,
+   "totalPages": 0,
+   "hasPreviousPage": false,
+   "hasNex

@@ -344,6 +344,43 @@ public static class SimpleProductMapper
                 product.AddAttribute(attrData.Name, attrData.Value);
             }
 
+            // Mapear preguntas
+            foreach (var questionData in dataModel.Questions ?? new List<ProductQuestionDataModel>())
+            {
+                var userNickname = !string.IsNullOrWhiteSpace(questionData.UserNickname) 
+                    ? questionData.UserNickname 
+                    : "Usuario";
+                    
+                var question = ProductQuestion.Create(questionData.Text, userNickname);
+                
+                // Si tiene respuesta, agregarla
+                if (questionData.Answer != null && !string.IsNullOrEmpty(questionData.Answer.Text))
+                {
+                    var sellerNickname = !string.IsNullOrWhiteSpace(questionData.Answer.AnsweredBy)
+                        ? questionData.Answer.AnsweredBy
+                        : "Vendedor";
+                    question.ProvideAnswer(questionData.Answer.Text, sellerNickname);
+                }
+                
+                product.AddQuestionFromMapping(question);
+            }
+
+            // Mapear reseñas
+            foreach (var reviewData in dataModel.Reviews ?? new List<ProductReviewDataModel>())
+            {
+                var userNickname = !string.IsNullOrWhiteSpace(reviewData.UserNickname)
+                    ? reviewData.UserNickname
+                    : "Usuario";
+                    
+                var review = ProductReview.Create(
+                    reviewData.Rating,
+                    reviewData.Comment ?? "Sin comentarios",
+                    userNickname
+                );
+                
+                product.AddReviewFromMapping(review);
+            }
+
             // Mapear marca y modelo si están disponibles
             if (!string.IsNullOrEmpty(dataModel.Brand) || !string.IsNullOrEmpty(dataModel.Model))
             {

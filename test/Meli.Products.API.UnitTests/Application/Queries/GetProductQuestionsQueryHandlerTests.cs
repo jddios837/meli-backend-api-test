@@ -52,7 +52,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.PageNumber.Should().Be(1);
         result.PageSize.Should().Be(2);
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
         _mockMapper.Verify(x => x.Map<List<ProductQuestionDto>>(It.IsAny<IEnumerable<ProductQuestion>>()), Times.Once);
     }
 
@@ -83,7 +83,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.Items.Should().HaveCount(1);
         result.Items.First().Answer.Should().NotBeNull();
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
     }
 
     [Fact]
@@ -113,7 +113,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.Items.Should().HaveCount(1);
         result.Items.First().Answer.Should().BeNull();
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
     }
 
     [Fact]
@@ -140,7 +140,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.TotalItems.Should().Be(0);
         result.TotalPages.Should().Be(0);
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
     }
 
     [Fact]
@@ -172,7 +172,7 @@ public class GetProductQuestionsQueryHandlerTests
         result.PageSize.Should().Be(1);
         result.TotalPages.Should().Be(2);
 
-        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mockProductRepository.Verify(x => x.GetProductQuestionsAsync(It.IsAny<ProductId>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<bool>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
     }
 
     [Theory]
