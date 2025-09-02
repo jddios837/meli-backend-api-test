@@ -68,12 +68,12 @@ verifica el Checklist de Milestones y el Estado del Roadmap
 
 
 
--Necesito que hagas una revision a detalle entre los archivos JSON en data y el proyecto API y tambien @Meli.Products.Domain/ y @Meli.Products.Data/ ya que la data de ejemplo para las pruebas debe cumplir a detalles con las propiedades que se definieron en el Dominio y la Data, tabmien para la parte de la @Infrastructure/ y @Features/ 
+- Necesito que hagas una revision a detalle entre los archivos JSON en data y el proyecto API y tambien @Meli.Products.Domain/ y @Meli.Products.Data/ ya que la data de ejemplo para las pruebas debe cumplir a detalles con las propiedades que se definieron en el Dominio y la Data, tabmien para la parte de la @Infrastructure/ y @Features/ 
 
 Ajusta los archivos JSON con data de prueba para cumplir los requerimientos definidos previamente
 
-
-** Verificacion y pruebas Manuales **
+- Quiero que revises el @3 road-map-by-ai.md y verifiques la tarea de crear el archivo @run.md que sirva como guia para ejecutar la aplicacion con data la data que esta en @Development/ .
+Este archivo esta actualmente vacio
 
 
 
@@ -91,3 +91,7 @@ Ajusta los archivos JSON con data de prueba para cumplir los requerimientos defi
    "totalPages": 0,
    "hasPreviousPage": false,
    "hasNex
+
+(se realizo iteraciones para verificar solo los primeros endpoints)
+
+

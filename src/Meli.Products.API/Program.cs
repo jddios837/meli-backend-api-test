@@ -104,13 +104,15 @@ app.UseMiddleware<RequestLoggingMiddleware>();
 
 app.UseExceptionHandler();
 
-if (app.Environment.IsDevelopment())
+// Enable Swagger in Development and Production (for demo/testing purposes)
+// In a real production environment, you might want to restrict this
+if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
 {
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Meli Products API v1");
-        c.RoutePrefix = string.Empty; // Set Swagger UI at the app's root
+        c.RoutePrefix = "swagger"; // Set Swagger UI at /swagger
         c.DocumentTitle = "Meli Products API";
         c.DefaultModelsExpandDepth(-1); // Hide models section
         c.DisplayRequestDuration();
@@ -119,11 +121,15 @@ if (app.Environment.IsDevelopment())
         c.ShowExtensions();
         c.EnableValidator();
     });
+}
+
+// Enable CORS for Development
+if (app.Environment.IsDevelopment())
+{
     app.UseCors("DevelopmentPolicy");
 }
 
-// Add Request Logging Middleware
-app.UseMiddleware<RequestLoggingMiddleware>();
+// Request logging middleware already added above
 
 app.UseHttpsRedirection();
 
