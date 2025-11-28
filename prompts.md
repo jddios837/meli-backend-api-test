@@ -14,6 +14,10 @@ El resultado debe ser un documento sencillo y simple en markdown, podras usar me
 Puedes usar como referencia basica en siguiente enlace para conceptos bases de clean arquitecture https://medium.com/@diego.coder/introducci%C3%B3n-a-las-clean-architectures-723fe9fe17fa. Tambien puedes revisar documentacion online para mejorar la propuesta inicial.
 (Claude con Research y Extendep Thinking)
 
+- Actua como un desarollador backend, con gran amor por la documentacion sencilla y clara en sus proyectos.
+
+A partir de la informacion relacionada con una prueba tecnica para Mercado Libre, quiero que generes una documentacion sencilla a nivel tecnico de lo que es y hace la aplicacion.
+
 Preguntas del LLM
 1 Por ahora quisiera manejar un listado simple de productos, y enfocar el esfuerzo en obtener los detalles del producto, este endpoint de obtener detalles del productos podria manejar una consulta para obtener informacion basica como titulo, descripcion, precio y podemos agregar otros endpoints para cargar imagenes, y comentarios
 2 Por ahora funciones avanzandas no se agregaran, el enfoque seria solo en el endpoint de obtener productos.
@@ -42,7 +46,6 @@ Meli.Products.API (.NET Soluction estructure)
         - Meli.Products.API.UnitTests (Project .NET 9 Xunit)
 
 
-**CLAUDE CODE**
 
 
 **CURSOR**     
